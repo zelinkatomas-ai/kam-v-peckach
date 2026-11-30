@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-11-29 13:26",
+ "aktualizovano": "2026-11-30 15:30",
  "akce": [
   {
    "id": "mesto-461147",
@@ -14,7 +14,7 @@
    "obrazek": "https://pecky.cz/files/pecky/attachments/461147/ZS-vu3v-knihovna.png",
    "zdroj": "Město Pečky",
    "zverejneno": "2026-08-31T07:25",
-   "videno": "2026-11-29"
+   "videno": "2026-11-30"
   },
   {
    "id": "mesto-488003",
@@ -29,7 +29,7 @@
    "obrazek": "https://pecky.cz/files/pecky/attachments/488003/Vedomy-dech-2026-pdzm-page-001.jpeg",
    "zdroj": "Město Pečky",
    "zverejneno": "2026-09-29T08:57",
-   "videno": "2026-11-29"
+   "videno": "2026-11-30"
   },
   {
    "id": "mesto-502232",
@@ -59,39 +59,7 @@
    "obrazek": "",
    "zdroj": "Město Pečky",
    "zverejneno": "2026-11-18T08:57",
-   "videno": "2026-11-29"
-  },
-  {
-   "id": "region-542",
-   "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/zkouska-es-kids-542_481cs2703.html",
-   "nazev": "Zkouška Es-kids",
-   "misto": "Komunitní centrum",
-   "kategorie": [
-    "ostatní"
-   ],
-   "obrazek": "",
-   "zacatek": "2026-11-27T18:00",
-   "konec": null,
-   "obec": "Ratenice",
-   "popis": "",
-   "vhodne": [],
-   "zdroj": "Pečecký region",
-   "videno": "2026-11-27"
-  },
-  {
-   "id": "mesto-503588",
-   "url": "https://pecky.cz/default/report/503588_divadlo-pro-dospele-vzpominky-zustanou",
-   "nazev": "Divadlo pro dospělé - Vzpomínky zůstanou",
-   "zacatek": "2026-11-27T19:30",
-   "konec": "2026-11-27T21:00",
-   "misto": "Pečky",
-   "obec": "Pečky",
-   "kategorie": [],
-   "popis": "„Vzpomínky zůstanou“ – divadelní představení od Bernarda Sladea v kulturním domě dne 27.11.2026 od 19.30 hodin. Čeká vás hořkosladký příběh plný emocí, lásky, rodiny a druhých šancí. Příběh, který vás pobaví, dojme a možná přiměje i k zamyšlení. Vstupné 100,–Kč. Předprodej vstupenek je již k dispozici v kanceláři KD Pečky. Dopřejte si příjemný kulturní večer a přijďte si užít divadelní příběh, na který jen tak nezapomenete. Těšíme se na vás.",
-   "obrazek": "https://pecky.cz/files/pecky/attachments/503588/Divadelni-plakat-Vzpominky-zustanou.png",
-   "zdroj": "Město Pečky",
-   "zverejneno": "2026-11-23T10:21",
-   "videno": "2026-11-27"
+   "videno": "2026-11-30"
   },
   {
    "id": "region-2428",
@@ -305,23 +273,6 @@
    "videno": "2026-11-29"
   },
   {
-   "id": "region-933",
-   "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/cesta-svetla-adventni-hvezdy-v-tatcich-933_237cs346.html",
-   "nazev": "Cesta světla - Adventní hvězdy v Tatcích",
-   "misto": "",
-   "kategorie": [
-    "ostatní"
-   ],
-   "obrazek": "http://www.tatce.cz/evt_image.php?img=5999&width=500&v=1795163341",
-   "zacatek": "2026-11-29T17:00",
-   "konec": null,
-   "obec": "Tatce",
-   "popis": "každou adventní neděli se rozzáří hvězda Cesta světla - Adventní hvězdy v Tatcích Typ: PDF dokument, Velikost: 765.55 kB Cesta světla Adventní hvězdy v Tatcích",
-   "vhodne": [],
-   "zdroj": "Pečecký region",
-   "videno": "2026-11-29"
-  },
-  {
    "id": "region-399",
    "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/setkani-v-obecni-knihovne-399_94cs60.html",
    "nazev": "Setkání v obecní knihovně",
@@ -336,7 +287,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-11-29"
+   "videno": "2026-11-30"
   },
   {
    "id": "region-823",
@@ -353,7 +304,7 @@
    "popis": "Komunitní centrum Ratenice",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-11-29"
+   "videno": "2026-11-30"
   },
   {
    "id": "region-446",
@@ -371,7 +322,22 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-11-29"
+   "videno": "2026-11-30"
+  },
+  {
+   "id": "mesto-493075",
+   "url": "https://pecky.cz/default/report/493075_prednaska-michala-plavce-okridlena-svatba",
+   "nazev": "Přednáška Michala Plavce - Okřídlená svatba",
+   "zacatek": "2026-12-01T18:30",
+   "konec": "2026-12-01T20:00",
+   "misto": "Pečky",
+   "obec": "Pečky",
+   "kategorie": [],
+   "popis": "1. 7. 2026 12:00 Když 4. srpna 1923 provdával pečecký starosta Otakar Hrázský své dvě dcery, Věnceslavu a Vladimíru, prolétlo nad poděbradskou radnicí, kde se obřady konaly, vojenské letadlo, shodilo věnec s gratulací a provedlo několik akrobatických prvků. Nebylo ani divu, neboť Věnceslava si brala bývalého rakousko-uherského stíhacího pilota Josefa Nováka, úspěšné letecké eso a tehdejšího zalétávacího pilota továrny Aero. Josef Novák se narodil 8. července 1893 v Dobřichově u Peček. Pestrá a bohatá životní kariéra Josefa Nováka skončila v říjnu 1933. Léčil se neúspěšně s tuberkulózou a zemře",
+   "obrazek": "https://pecky.cz/files/pecky/attachments/493075/POS-Michal-Plavec-2026.jpeg",
+   "zdroj": "Město Pečky",
+   "zverejneno": null,
+   "videno": "2026-11-30"
   },
   {
    "id": "region-474",
@@ -388,7 +354,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-11-29"
+   "videno": "2026-11-30"
   },
   {
    "id": "region-444",
@@ -406,7 +372,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-11-29"
+   "videno": "2026-11-30"
   },
   {
    "id": "region-445",
@@ -425,7 +391,7 @@
    "popis": "Komunitní centrum Ratenice",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-11-29"
+   "videno": "2026-11-30"
   },
   {
    "id": "region-318",
@@ -442,7 +408,7 @@
    "popis": "Rozsvícení vánočního stromečku Sadská",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-11-29"
+   "videno": "2026-11-30"
   },
   {
    "id": "region-448",
@@ -459,7 +425,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-11-29"
+   "videno": "2026-11-30"
   },
   {
    "id": "region-882",
@@ -476,7 +442,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-11-29"
+   "videno": "2026-11-30"
   },
   {
    "id": "region-1494",
@@ -493,7 +459,7 @@
    "popis": "Farní společenství římskokatolické církve",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-11-29"
+   "videno": "2026-11-30"
   },
   {
    "id": "region-724",
@@ -510,7 +476,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-11-29"
+   "videno": "2026-11-30"
   },
   {
    "id": "region-535",
@@ -527,7 +493,7 @@
    "popis": "Mikuláš, anděl i čert jsou na cestě! I letos se Mikuláš, anděl a čert vydají za dětmi až k Vám domů, aby společně vykouzlili tu pravou mikulášskou atmosféru. Máte zájem o jejich návštěvu? Přihlášky můžete podávat osobně na obecním úřadě nebo zasílat e-mailem na adresu podatelna@krechor.cz",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-11-29"
+   "videno": "2026-11-30"
   },
   {
    "id": "region-2420",
@@ -544,7 +510,7 @@
    "popis": "JUNÁK A HASIČI PLAŇANY",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-11-29"
+   "videno": "2026-11-30"
   },
   {
    "id": "region-725",
@@ -561,7 +527,7 @@
    "popis": "Přejete si, aby k vám zavítal 5. prosince večer Mikuláš se svou družinou? Můžete mu také letos zanechat vzkaz v obchodě Olinka a zároveň si zajistit nadílku dobrot, případně kontaktovat pana Patrika Jánského ml. https://www.facebook.com/patrik.jansky.509",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-11-29"
+   "videno": "2026-11-30"
   },
   {
    "id": "region-878",
@@ -579,7 +545,7 @@
    "popis": "5.12.2026 od 17:30 v KC Ratenice",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-11-29"
+   "videno": "2026-11-30"
   },
   {
    "id": "region-879",
@@ -596,7 +562,24 @@
    "popis": "5.12.2026 od 17:30",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-11-29"
+   "videno": "2026-11-30"
+  },
+  {
+   "id": "region-933",
+   "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/cesta-svetla-adventni-hvezdy-v-tatcich-933_238cs346.html",
+   "nazev": "Cesta světla - Adventní hvězdy v Tatcích",
+   "misto": "",
+   "kategorie": [
+    "ostatní"
+   ],
+   "obrazek": "http://www.tatce.cz/evt_image.php?img=5999&width=500&v=1795163341",
+   "zacatek": "2026-12-06T17:00",
+   "konec": null,
+   "obec": "Tatce",
+   "popis": "každou adventní neděli se rozzáří hvězda Cesta světla - Adventní hvězdy v Tatcích Typ: PDF dokument, Velikost: 765.55 kB Cesta světla Adventní hvězdy v Tatcích",
+   "vhodne": [],
+   "zdroj": "Pečecký region",
+   "videno": "2026-11-30"
   },
   {
    "id": "mesto-504853",
@@ -611,7 +594,7 @@
    "obrazek": "https://pecky.cz/files/pecky/attachments/504853/Vanocni-vystava-VO.jpeg",
    "zdroj": "Město Pečky",
    "zverejneno": "2026-11-26T08:46",
-   "videno": "2026-11-29"
+   "videno": "2026-11-30"
   },
   {
    "id": "region-2422",
@@ -628,7 +611,7 @@
    "popis": "Plné vstupné: 300 Kč",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-11-29"
+   "videno": "2026-11-30"
   },
   {
    "id": "mesto-496608",
@@ -660,7 +643,7 @@
    "popis": "vánoční stromečky, handmade výrobky, dobroty a spousta dalších Vánoční jarmark - 12.12.2026 Typ: PDF dokument, Velikost: 424.39 kB Vánoční jarmark - 12.12.2026.PDF",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-11-29"
+   "videno": "2026-11-30"
   },
   {
    "id": "region-1493",
@@ -679,7 +662,7 @@
    "popis": "Plné vstupné: 100 Kč",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-11-29"
+   "videno": "2026-11-30"
   },
   {
    "id": "mesto-500578",
@@ -694,7 +677,7 @@
    "obrazek": "https://pecky.cz/files/pecky/attachments/500578/vanocni-koncert-15.12.2026.jpeg",
    "zdroj": "Město Pečky",
    "zverejneno": "2026-11-10T13:38",
-   "videno": "2026-11-22"
+   "videno": "2026-11-30"
   },
   {
    "id": "mesto-500582",
@@ -743,7 +726,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-11-29"
+   "videno": "2026-11-30"
   },
   {
    "id": "region-409",
@@ -760,7 +743,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-11-29"
+   "videno": "2026-11-30"
   },
   {
    "id": "region-2405",
@@ -777,7 +760,7 @@
    "popis": "Dne 20. února 2027 se koná hasičský ples. Hasičský ples se uskuteční 20. února 2027 v kulturním domě v Radimi. Jako každý rok na vás čeká příjemná atmosféra, tanec a zábava pro všechny. Připravena bude i bohatá tombola. Podrobnosti a program akce budou zveřejněny později, proto si nezapomeňte zapsat datum do kalendáře.",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-11-29"
+   "videno": "2026-11-30"
   }
  ]
 }
