@@ -127,9 +127,11 @@ styl `leaflet.css` v repozitáři). Akce souřadnice nemají, tam je mapa vypnut
 
 ## Praktické Pečky
 
-Úvodní stránka webu (`/`), bez lišty s filtry: akce na příštích 7 dní po dnech, tabulka nejbližších svozů pro
+Úvodní stránka webu (`/`): akce na příštích 7 dní po dnech, tabulka nejbližších svozů pro
 všechny části města s odkazy na kalendáře, aktuální uzavírky a odstávky, telefony na poruchy. Podniky se
 otevírají přes záložku nebo `/?podniky`.
+Z lišty má jen pole hledání, bez filtrů. Hledá v celém webu: poruchy, uzavírky, svoz, akce, podniky i výlety.
+Delší seznamy zkrátí (12 podniků, 6 akcí, 6 výletů) a tlačítkem pod nimi otevře stejný dotaz v plné sekci.
 Sběrný dvůr je v Podnicích (kategorie Město a instituce) s hodinami ověřenými u Pečeckých služeb.
 
 - `data/prakticke.json`: svoz jako **pravidla** (den v týdnu, interval `tydne` / `sude-tydny` / `liche-tydny` /

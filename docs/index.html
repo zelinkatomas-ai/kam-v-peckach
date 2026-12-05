@@ -147,7 +147,7 @@ select{padding:9px 32px 9px 10px;border:1px solid var(--line-strong);border-radi
 .next .rel.today{color:var(--warn)}
 .next .more{font-size:13px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
 .cal{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:14.5px}
-.cal .btn{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:6px;padding:8px 14px;font:600 15px/1 var(--display);text-transform:uppercase;letter-spacing:.05em}
+.cal .btn{display:inline-block;background:none;cursor:pointer;border:1px solid var(--accent);color:var(--accent);border-radius:6px;padding:8px 14px;font:600 15px/1 var(--display);text-transform:uppercase;letter-spacing:.05em}
 .cal .btn:hover{background:var(--accent-soft);text-decoration:none}
 .status{display:inline-block;border-radius:4px;padding:2px 8px;font-size:13px;font-weight:600}
 .status.open{background:var(--accent-soft);color:var(--accent)}.status.closed{background:var(--warn-soft);color:var(--warn)}
@@ -240,8 +240,8 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
 <div class="toolbar"><div class="wrap">
   <div class="row">
     <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Hledat název, ulici, telefon, činnost…" autocomplete="off" aria-label="Hledat"></label>
-    <span id="tbPodniky" class="row" style="display:contents">
+      <input id="q" type="search" placeholder="Hledat na celém webu: podnik, lékař, akce, porucha…" autocomplete="off" aria-label="Hledat"></label>
+    <span id="tbPodniky" class="row" style="display:contents" hidden>
       <select id="sub" aria-label="Podkategorie"><option value="">Všechny podkategorie</option></select>
       <select id="sort" aria-label="Řazení"><option value="nazev">Podle názvu</option><option value="ulice">Podle ulice</option></select>
       <button class="toggle" id="openNow" aria-pressed="false" type="button" title="Zobrazí jen podniky, které mají uvedenou otevírací dobu a právě mají otevřeno">Otevřeno teď</button>
@@ -254,12 +254,9 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
       <select id="vylKat" aria-label="Druh místa"><option value="">Všechny druhy míst</option></select>
       <select id="vylKm" aria-label="Vzdálenost"><option value="2">Do 2 km, pěšky</option><option value="4">Do 4 km</option><option value="99" selected>Vše, i na kolo</option></select>
     </span>
-    <span id="tbPrakticke" class="row" style="display:contents" hidden>
-      <select id="prZona" aria-label="Svozová zóna"></select>
-    </span>
-    <button class="toggle" id="mapToggle" aria-pressed="false" type="button" title="Zobrazí vybrané záznamy na mapě">Mapa</button>
+    <button class="toggle" id="mapToggle" aria-pressed="false" type="button" hidden title="Zobrazí vybrané záznamy na mapě">Mapa</button>
   </div>
-  <div class="row"><div class="tabs" id="tabs" role="group" aria-label="Kategorie"></div><div class="count" id="count"></div></div>
+  <div class="row" id="tbRow2" hidden><div class="tabs" id="tabs" role="group" aria-label="Kategorie"></div><div class="count" id="count"></div></div>
 </div></div>
 
 <main><div class="wrap"><div id="map" hidden role="region" aria-label="Mapa"></div><div id="list"></div></div></main>
@@ -314,6 +311,8 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
   const norm = s => (s||"").toString().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
   const esc = s => (s||"").toString().replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const state = {q:"", kat:"", sub:"", sort:"nazev", open:false};
+  // každé slovo dotazu musí být někde v textu záznamu
+  const hitText = (q, ...txt) => { const hay = norm(txt.join(" ")); return q.split(" ").every(w => hay.includes(w)); };
 
   // hours: {po:[["8:00","12:00"],["13:00","17:00"]], ..., pozn:"..."} or null
   const toMin = t => { const [h,m] = t.split(":").map(Number); return h*60+(m||0); };
@@ -384,13 +383,14 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
       if(state.kat && p.kategorie!==state.kat) return false;
       if(state.sub && !(p.podkategorie||[]).includes(state.sub)) return false;
       if(state.open && isOpenNow(p.otevreno)!==true) return false;
-      if(q){
-        const hay = norm([p.nazev,p.adresa,p.popis,p.kontakt,p.email,p.web,(p.telefony||[]).join(" "),(p.podkategorie||[]).join(" ")].join(" ")).replace(/\s+/g," ");
-        const hayNoSpace = hay.replace(/\s/g,"");
-        if(!q.split(" ").every(w => hay.includes(w) || hayNoSpace.includes(w.replace(/\s/g,"")))) return false;
-      }
+      if(q && !hitP(p, q)) return false;
       return true;
     });
+  }
+  function hitP(p, q){
+    const hay = norm([p.nazev,p.adresa,p.popis,p.kontakt,p.email,p.web,(p.telefony||[]).join(" "),(p.podkategorie||[]).join(" ")].join(" ")).replace(/\s+/g," ");
+    const hayNoSpace = hay.replace(/\s/g,"");   // telefon napsaný bez mezer
+    return q.split(" ").every(w => hay.includes(w) || hayNoSpace.includes(w));
   }
   const streetOf = a => (a||"").replace(/\s*\d.*$/,"").trim() || "￿";
   function render(){
@@ -487,10 +487,11 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
       if(a.zacatek.slice(0,10) > lim) return false;
       if(ak.kde==="pecky" && !jePecky(a)) return false;
       if(ak.kat && !(a.kategorie||[]).includes(ak.kat)) return false;
-      if(q){ const hay = norm([a.nazev,a.misto,a.obec,a.popis,(a.kategorie||[]).join(" ")].join(" ")); if(!q.split(" ").every(w=>hay.includes(w))) return false; }
+      if(q && !hitA(a, q)) return false;
       return true;
     }).sort((a,b)=>a.zacatek.localeCompare(b.zacatek));
   }
+  const hitA = (a, q) => hitText(q, a.nazev, a.misto, a.obec, a.popis, (a.kategorie||[]).join(" "));
   function akceCard(a, compact){
     const hasTime = a.zacatek.length > 10 && !(a.zacatek.endsWith("T00:00") && a.konec && a.konec.slice(0,10)!==a.zacatek.slice(0,10));
     const end = a.konec ? (a.konec.slice(0,10)!==a.zacatek.slice(0,10) ? `do ${+a.konec.slice(8,10)}. ${+a.konec.slice(5,7)}.` : (a.konec.length>10 ? `do ${a.konec.slice(11)}` : "")) : "";
@@ -539,10 +540,11 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
     return VM.filter(m => {
       if(vy.kat && m.kategorie!==vy.kat) return false;
       if(m.km!=null && m.km > vy.km) return false;
-      if(q){ const hay = norm([m.nazev,m.obec,m.popis,m.kategorie].join(" ")); if(!q.split(" ").every(w=>hay.includes(w))) return false; }
+      if(q && !hitV(m, q)) return false;
       return true;
     }).sort((a,b)=>(a.km??99)-(b.km??99));
   }
+  const hitV = (m, q) => hitText(q, m.nazev, m.obec, m.popis, m.kategorie);
   const fmtKm = k => k==null ? "" : k<1 ? `${Math.round(k*100)*10} m` : `${k.toFixed(1).replace(".",",")} km`;
   function tripCard(m){
     const mapy = `https://mapy.cz/turisticka?q=${encodeURIComponent(m.nazev+", "+m.obec)}${m.gps?`&x=${m.gps[1]}&y=${m.gps[0]}&z=16`:""}`;
@@ -606,7 +608,6 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
   });
 
   // ================= PRAKTICKÉ =================
-  const pr = {zona: (()=>{ try { return localStorage.getItem("svozZona") || ""; } catch(e){ return ""; } })()};
   const DAYN = ["neděle","pondělí","úterý","středa","čtvrtek","pátek","sobota"];
   const DKEY = ["ne","po","út","st","čt","pá","so"];
   const relDay = (iso) => { const t = today(); if(iso===t) return "dnes"; if(iso===addDays(t,1)) return "zítra"; const d = Math.round((new Date(iso+"T12:00") - new Date(t+"T12:00"))/86400000); if(d<7) return `za ${d} dny`; return `za ${d} dní`; };
@@ -618,22 +619,15 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
     if(!spans.length) return `<span class="status closed">dnes zavřeno</span>`;
     return `<span class="status ${open?"open":"closed"}">${open?"teď otevřeno":"teď zavřeno"}</span> <span class="today">dnes ${esc(spans.map(s=>s.join("–")).join(", "))}</span>`;
   }
-  function renderPrZona(){
-    if(!PR) return;
-    const sel = $("#prZona");
-    if(!pr.zona || !PR.svoz.zony.some(z=>z.id===pr.zona)) pr.zona = PR.svoz.zony[0].id;
-    sel.innerHTML = PR.svoz.zony.map(z=>`<option value="${esc(z.id)}"${z.id===pr.zona?" selected":""}>Svoz: ${esc(z.nazev)}</option>`).join("");
-  }
   function renderPrakticke(){
     const el = $("#list");
     if(!PR){ el.innerHTML = `<div class="empty">Praktické informace se zatím nenačetly.</div>`; $("#count").textContent=""; return; }
-    const sv = PR.svoz, t = today();
-    const blocks = [];
+    const sv = PR.svoz, t = today(), q = norm(state.q).trim();
     // tento týden: akce v příštích 7 dnech, po dnech jako v záložce Akce (probíhající kurzy a výstavy spadnou pod dnešek)
     const lim7 = addDays(t, 7);
     const budouci = AK.filter(a => (a.konec||a.zacatek).slice(0,10) >= t);
     const tydenAkce = budouci.filter(a => a.zacatek.slice(0,10) <= lim7).sort((a,b)=>a.zacatek.localeCompare(b.zacatek));
-    blocks.push(`<section class="prak" id="tyden"><h2 class="group-h">Tento týden v Pečkách a okolí</h2>
+    const hTyden = (`<section class="prak" id="tyden"><h2 class="group-h">Tento týden v Pečkách a okolí</h2>
       ${tydenAkce.length ? akceByDay(tydenAkce) : `<div class="empty" style="padding:16px 0">V příštích sedmi dnech zatím nic nahlášeného.</div>`}
       <div class="cal"><a class="btn" href="/?akce">Všechny akce (${budouci.length})</a><span class="muted">Z kalendáře Pečeckého regionu a aktualit města, staženo ${esc(A.aktualizovano||"")}.</span></div></section>`);
     // svoz: nejbližší termíny pro všechny části města v jedné tabulce
@@ -643,24 +637,45 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
     // některý druh odpadu už letos další termín nemá = pokračování je až v harmonogramu na další rok
     const svozKonci = sv.zony.some(z => sv.druhy.some(dr => !nextOf(z.id, dr.id))) ? `Harmonogram svozu na rok ${sv.rok+1} město zatím nezveřejnilo. Termíny doplníme, jakmile vyjde.` : "";
     const pravidla = sv.druhy.map(dr => `<li><strong>${esc(dr.nazev)}:</strong> ${esc([...new Set(dr.pravidla.map(x => (x.zony.length < sv.zony.length ? x.zony.map(id => (sv.zony.find(z=>z.id===id)||{}).nazev).join(" a ") + ": " : "") + x.popis))].join("; "))}</li>`).join("");
-    blocks.push(`<section class="prak" id="svoz"><h2 class="group-h">Svoz odpadu: nejbližší termíny</h2>
+    const hSvoz = (`<section class="prak" id="svoz"><h2 class="group-h">Svoz odpadu: nejbližší termíny</h2>
       <div class="svoz-wrap"><table class="svoz"><thead><tr><th>Část města</th>${sv.druhy.map(dr=>`<th style="--c:${dr.barva}"><span class="dot"></span>${esc(dr.nazev.split(" (")[0])}</th>`).join("")}<th>Kalendář</th></tr></thead><tbody>${rows}</tbody></table></div>
       ${svozKonci ? `<p class="notice" style="margin:10px 0 0"><strong>${esc(svozKonci)}</strong> Sledujte <a href="https://pecky.cz/default/default/21193_harmonogram-svozu-odpadu" target="_blank" rel="noopener">stránku města</a>.</p>` : ""}
       <p class="desc" style="margin:10px 0 0">Kalendář pro vaši část města si stáhněte nebo odebírejte v telefonu, připomínka přijde večer před svozem. Plast a papír se sváží v pytlích od domu.</p>
       <details class="desc" style="margin:8px 0 0"><summary style="cursor:pointer">Pravidla svozu ${sv.rok}</summary><ul style="margin:8px 0 0;padding-left:18px">${pravidla}</ul><p style="margin:8px 0 0">${esc(sv.poznamka)}</p></details>
       <p class="src">Zdroj: <a href="${esc(sv.zdrojUrl)}" target="_blank" rel="noopener">${esc(sv.zdroj)}</a> · ověřeno ${esc(sv.overeno)}</p></section>`);
     // uzavírky a odstávky
-    const q = "";
-    const oz = (PR.oznameni.polozky||[]);
-    blocks.push(`<section class="prak" id="omezeni"><h2 class="group-h">Aktuální uzavírky a odstávky</h2>${oz.length ? oz.map(o=>`<article class="notice"><h3><a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.nazev)}</a></h3><div class="meta">${o.od?`od ${esc(fmtCz(o.od.slice(0,10)))}${o.do?` do ${esc(fmtCz(o.do.slice(0,10)))}`:""} · `:""}zveřejněno ${esc(fmtCz((o.zverejneno||"").slice(0,10)))} · ${esc(o.zdroj)}</div><p>${esc(o.text.slice(0,320))}${o.text.length>320?"…":""}</p></article>`).join("") : `<div class="empty" style="padding:16px 0">Město teď žádné omezení nehlásí.</div>`}
+    const oz = (PR.oznameni.polozky||[]).filter(o => !q || hitText(q, o.nazev, o.text));
+    const hOmezeni = (`<section class="prak" id="omezeni"><h2 class="group-h">Aktuální uzavírky a odstávky</h2>${oz.length ? oz.map(o=>`<article class="notice"><h3><a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.nazev)}</a></h3><div class="meta">${o.od?`od ${esc(fmtCz(o.od.slice(0,10)))}${o.do?` do ${esc(fmtCz(o.do.slice(0,10)))}`:""} · `:""}zveřejněno ${esc(fmtCz((o.zverejneno||"").slice(0,10)))} · ${esc(o.zdroj)}</div><p>${esc(o.text.slice(0,320))}${o.text.length>320?"…":""}</p></article>`).join("") : `<div class="empty" style="padding:16px 0">Město teď žádné omezení nehlásí.</div>`}
       <p class="src">Automaticky z aktualit města Pečky, kontrolováno denně${PR.oznameni.aktualizovano?`, naposledy ${esc(PR.oznameni.aktualizovano)}`:""}. Plánované odstávky elektřiny hlásí ČEZ Distribuce jen ve svém vyhledávání, odkaz je níže u poruch.</p></section>`);
     // poruchy
-    blocks.push(`<section class="prak" id="poruchy"><h2 class="group-h">Poruchy a odstávky: kam volat</h2><div class="grid">${PR.poruchy.map(p=>`<article class="card"><h3>${esc(p.co)}</h3><div>${esc(p.kdo)}</div><div style="font:600 22px/1.1 var(--display)"><a href="tel:${p.telefon.replace(/\s+/g,"")}">${esc(p.telefon)}</a></div><p class="desc">${esc(p.pozn)}</p><div class="foot"><span>zdroj: ${p.web?`<a href="${esc(p.web)}" target="_blank" rel="noopener">${esc(p.zdroj)}</a>`:esc(p.zdroj)}, ověřeno ${esc(p.overeno)}</span></div></article>`).join("")}</div></section>`);
-    el.innerHTML = blocks.join("");
+    const por = PR.poruchy.filter(p => !q || hitText(q, p.co, p.kdo, p.pozn, p.telefon));
+    const hPoruchy = (`<section class="prak" id="poruchy"><h2 class="group-h">Poruchy a odstávky: kam volat</h2><div class="grid">${por.map(p=>`<article class="card"><h3>${esc(p.co)}</h3><div>${esc(p.kdo)}</div><div style="font:600 22px/1.1 var(--display)"><a href="tel:${p.telefon.replace(/\s+/g,"")}">${esc(p.telefon)}</a></div><p class="desc">${esc(p.pozn)}</p><div class="foot"><span>zdroj: ${p.web?`<a href="${esc(p.web)}" target="_blank" rel="noopener">${esc(p.zdroj)}</a>`:esc(p.zdroj)}, ověřeno ${esc(p.overeno)}</span></div></article>`).join("")}</div></section>`);
     $("#count").textContent = "";
+    if(!q){ el.innerHTML = hTyden + hSvoz + hOmezeni + hPoruchy; return; }
+    // s dotazem úvodní stránka prohledá celý web; delší seznamy zkrátí a odkáže do příslušné sekce
+    const akc = budouci.filter(a => hitA(a, q)).sort((a,b)=>a.zacatek.localeCompare(b.zacatek));
+    const pod = P.filter(p => hitP(p, q)).sort((a,b)=>a.nazev.localeCompare(b.nazev,"cs"));
+    const vyl = VM.filter(m => hitV(m, q)).sort((a,b)=>(a.km??99)-(b.km??99));
+    const vic = (n, lim, mode, co) => n > lim ? `<div class="cal"><button type="button" class="btn" data-go="${mode}">${co} (${n})</button></div>` : "";
+    const out = [
+      por.length && hPoruchy,
+      oz.length && hOmezeni,
+      hitText(q, "svoz odpadu odpad popelnice kalendář", sv.druhy.map(d=>d.nazev).join(" "), sv.zony.map(z=>z.nazev).join(" ")) && hSvoz,
+      akc.length && `<section class="prak"><h2 class="group-h">Akce</h2>${akceByDay(akc.slice(0,6))}${vic(akc.length, 6, "akce", "Všechny nalezené akce")}</section>`,
+      pod.length && `<section class="prak"><h2 class="group-h">Podniky a služby</h2><div class="grid">${pod.slice(0,12).map(card).join("")}</div>${vic(pod.length, 12, "podniky", "Všechny nalezené podniky")}</section>`,
+      vyl.length && `<section class="prak"><h2 class="group-h">Výlety</h2><div class="grid">${vyl.slice(0,6).map(tripCard).join("")}</div>${vic(vyl.length, 6, "vylety", "Všechna nalezená místa")}</section>`
+    ].filter(Boolean);
+    el.innerHTML = out.length ? out.join("") : `<div class="empty">Nic se nenašlo. Zkuste kratší dotaz.</div>`;
   }
+  // tlačítko pod zkráceným seznamem: stejný dotaz v plné sekci, bez dříve nastavených filtrů
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-go]"); if(!b) return;
+    state.kat = state.sub = ak.kat = vy.kat = ""; ak.kde = "okoli";
+    state.open = false; $("#openNow").setAttribute("aria-pressed", "false");
+    $("#akceKdy").value = ak.kdy = "vse"; vy.km = 99; $("#vylKm").value = "99";
+    setMode(b.dataset.go); window.scrollTo(0, 0);
+  });
   function renderPrTabs(){ $("#tabs").innerHTML = ""; }
-  $("#prZona").addEventListener("change", e => { pr.zona = e.target.value; try { localStorage.setItem("svozZona", pr.zona); } catch(err){} renderPrakticke(); });
   tabs.addEventListener("click", e => { const a = e.target.closest("a[data-anchor]"); if(!a) return; e.preventDefault(); const t = document.getElementById(a.dataset.anchor); if(t) t.scrollIntoView({behavior:"smooth", block:"start"}); });
 
   // ================= PŘEPÍNÁNÍ SEKCÍ =================
@@ -668,19 +683,19 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
     podniky: {sub:"obchody, služby, řemeslníci, restaurace a lékaři v Pečkách a nejbližším okolí", ph:"Hledat název, ulici, telefon, činnost…", src:"Data pocházejí z katalogu firem na webu města Pečky, z Firmy.cz a z webu OC Pečky. Údaje průběžně ověřujeme, ale mohou být zastaralé. Když najdete chybu nebo tu něco chybí, použijte odkaz „Nahlásit změnu“ u záznamu."},
     akce: {sub:"co se děje v Pečkách a v okolních obcích: kultura, sport, spolky, město", ph:"Hledat akci, místo, obec…", src:"Akce se každý den stahují z kalendáře Pečeckého regionu a z aktualit města Pečky. Pořadatelé, přidejte svou akci do kalendáře na pececkyregion.cz a objeví se i tady."},
     vylety: {sub:"kam se vydat z Peček pěšky, na kole nebo vlakem o jednu stanici dál", ph:"Hledat místo, obec, popis…", src:"Místa jsou vybraná ručně. Souřadnice pocházejí z OpenStreetMap, údaje z Wikipedie a webů obcí. Otevírací doby zámku nebo koupaliště ověřte před cestou u provozovatele."},
-    prakticke: {sub:"co se děje tento týden, kdy je svoz, co je zavřené a kam volat, když něco nefunguje", ph:"Hledat v uzavírkách a odstávkách…", src:"Praktické údaje mají vždy uvedený zdroj a datum ověření. Svoz vychází z harmonogramu města, akce a omezení se denně stahují z kalendáře Pečeckého regionu a z aktualit města Pečky. Když se něco změnilo, dejte vědět přes Nahlásit změnu."}
+    prakticke: {sub:"co se děje tento týden, kdy je svoz, co je zavřené a kam volat, když něco nefunguje", ph:"Hledat na celém webu: podnik, lékař, akce, porucha…", src:"Praktické údaje mají vždy uvedený zdroj a datum ověření. Svoz vychází z harmonogramu města, akce a omezení se denně stahují z kalendáře Pečeckého regionu a z aktualit města Pečky. Když se něco změnilo, dejte vědět přes Nahlásit změnu."}
   };
   function setMode(m){
     ak.mode = m;
-    for(const k of ["podniky","akce","vylety","prakticke"]){ $("#mode"+k[0].toUpperCase()+k.slice(1)).setAttribute("aria-pressed", k===m); $("#tb"+k[0].toUpperCase()+k.slice(1)).hidden = k!==m; }
+    for(const k of ["podniky","akce","vylety","prakticke"]){ $("#mode"+k[0].toUpperCase()+k.slice(1)).setAttribute("aria-pressed", k===m); const tb = $("#tb"+k[0].toUpperCase()+k.slice(1)); if(tb) tb.hidden = k!==m; }
     $("#q").placeholder = TEXTS[m].ph; $("#sub-title").textContent = TEXTS[m].sub; $("#srcnote").textContent = TEXTS[m].src;
     $("#meta").textContent = m==="akce" ? (A.aktualizovano ? `akce staženy ${A.aktualizovano}` : "") : m==="podniky" ? (D.aktualizovano ? `data k ${D.aktualizovano}` : "") : m==="vylety" ? `${VM.length} míst do ${Math.ceil(Math.max(...VM.map(x=>x.km||0)))} km` : (PR ? `svoz ${PR.svoz.rok}, ověřeno ${PR.svoz.overeno}` : "");
     const noMap = m==="akce" || m==="prakticke";
     $("#mapToggle").disabled = noMap; $("#mapToggle").title = noMap ? "Tato sekce mapu nemá" : "Zobrazí vybrané záznamy na mapě";
     $("#map").hidden = !mapOn || noMap;
-    document.querySelector(".toolbar").hidden = m==="prakticke";   // úvodní stránka je bez filtrů
+    $("#tbRow2").hidden = $("#mapToggle").hidden = m==="prakticke";   // úvodní stránka má z lišty jen hledání
     const url = new URL(location); for(const k of ["akce","vylety","prakticke","podniky"]) url.searchParams.delete(k); if(m!=="prakticke") url.searchParams.set(m,""); history.replaceState(null,"",url);
-    if(m==="akce"){ renderAkceTabs(); renderAkce(); } else if(m==="vylety"){ renderVylTabs(); renderVylety(); } else if(m==="prakticke"){ renderPrZona(); renderPrTabs(); renderPrakticke(); } else { renderTabs(); renderSubs(); render(); }
+    if(m==="akce"){ renderAkceTabs(); renderAkce(); } else if(m==="vylety"){ renderVylTabs(); renderVylety(); } else if(m==="prakticke"){ renderPrTabs(); renderPrakticke(); } else { renderTabs(); renderSubs(); render(); }
   }
   $("#modePodniky").addEventListener("click", ()=>setMode("podniky"));
   $("#modeAkce").addEventListener("click", ()=>setMode("akce"));
@@ -694,7 +709,6 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
   const u = new URLSearchParams(location.search);
   if(u.get("kat") && cats.includes(u.get("kat"))) state.kat = u.get("kat");
   if(u.get("q")){ state.q = u.get("q"); $("#q").value = state.q; }
-  if(u.get("zona")) pr.zona = u.get("zona");
   const h = location.hash.slice(1);
   // úvodní stránka = Praktické; Podniky přes ?podniky, ?kat=…, ?q=… nebo odkaz na kartu #p…
   if(u.has("akce") || h.startsWith("a")) setMode("akce");
