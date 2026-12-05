@@ -634,9 +634,12 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
     const nextOf = (z, dr) => (sv.dny[z][dr]||[]).find(d=>d>=t);
     const cell = d => { if(!d) return `<td>–</td>`; const rel = relDay(d); return `<td><strong>${esc(fmtCz(d))}</strong><small class="${rel==="dnes"||rel==="zítra"?"soon":""}">${esc(rel)}</small></td>`; };
     const rows = sv.zony.map(z => `<tr><th>${esc(z.nazev)}</th>${sv.druhy.map(dr=>cell(nextOf(z.id, dr.id))).join("")}<td class="ics"><a href="/svoz-${esc(z.id)}.ics" download title="Stáhnout kalendář">stáhnout</a> · <a href="webcal://${location.host}/svoz-${esc(z.id)}.ics" title="Odebírat v telefonu, připomínka večer před svozem">odebírat</a></td></tr>`).join("");
+    // některý druh odpadu už letos další termín nemá = pokračování je až v harmonogramu na další rok
+    const svozKonci = sv.zony.some(z => sv.druhy.some(dr => !nextOf(z.id, dr.id))) ? `Harmonogram svozu na rok ${sv.rok+1} město zatím nezveřejnilo. Termíny doplníme, jakmile vyjde.` : "";
     const pravidla = sv.druhy.map(dr => `<li><strong>${esc(dr.nazev)}:</strong> ${esc([...new Set(dr.pravidla.map(x => (x.zony.length < sv.zony.length ? x.zony.map(id => (sv.zony.find(z=>z.id===id)||{}).nazev).join(" a ") + ": " : "") + x.popis))].join("; "))}</li>`).join("");
     blocks.push(`<section class="prak" id="svoz"><h2 class="group-h">Svoz odpadu: nejbližší termíny</h2>
       <div class="svoz-wrap"><table class="svoz"><thead><tr><th>Část města</th>${sv.druhy.map(dr=>`<th style="--c:${dr.barva}"><span class="dot"></span>${esc(dr.nazev.split(" (")[0])}</th>`).join("")}<th>Kalendář</th></tr></thead><tbody>${rows}</tbody></table></div>
+      ${svozKonci ? `<p class="notice" style="margin:10px 0 0"><strong>${esc(svozKonci)}</strong> Sledujte <a href="https://pecky.cz/default/default/21193_harmonogram-svozu-odpadu" target="_blank" rel="noopener">stránku města</a>.</p>` : ""}
       <p class="desc" style="margin:10px 0 0">Kalendář pro vaši část města si stáhněte nebo odebírejte v telefonu, připomínka přijde večer před svozem. Plast a papír se sváží v pytlích od domu.</p>
       <details class="desc" style="margin:8px 0 0"><summary style="cursor:pointer">Pravidla svozu ${sv.rok}</summary><ul style="margin:8px 0 0;padding-left:18px">${pravidla}</ul><p style="margin:8px 0 0">${esc(sv.poznamka)}</p></details>
       <p class="src">Zdroj: <a href="${esc(sv.zdrojUrl)}" target="_blank" rel="noopener">${esc(sv.zdroj)}</a> · ověřeno ${esc(sv.overeno)}</p></section>`);

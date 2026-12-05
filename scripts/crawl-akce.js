@@ -15,7 +15,7 @@ const paras = h => (h || "").replace(/<br\s*\/?>/gi, "\n").replace(/<\/(p|div|li
 let n = 0;
 async function get(url) {
   for (let i = 0; i < 3; i++) {
-    try { const r = await fetch(url, { headers: { "User-Agent": UA, "Accept-Language": "cs" } }); n++; if (r.ok) { await sleep(400); return (await r.text()).replace(/\r?\n/g, " "); } if (r.status === 404) return ""; } catch (e) { }
+    try { const r = await fetch(url, { headers: { "User-Agent": UA, "Accept-Language": "cs" } }); n++; if (r.ok) { await sleep(url.startsWith(REGION) ? 3000 : 400); return (await r.text()).replace(/\r?\n/g, " "); } if (r.status === 404) return ""; } catch (e) { }
     await sleep(2000);
   }
   return "";

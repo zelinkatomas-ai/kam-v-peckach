@@ -85,13 +85,11 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(
 
 function businessCard(p) {
   const tel = (p.telefony || []).map(t => `<a href="tel:${t.replace(/\s+/g, "")}">${esc(t)}</a>`).join(", ");
-  const today = DAYS[(new Date().getDay() + 6) % 7];
-  const hToday = p.otevreno && p.otevreno[today] !== undefined ? (p.otevreno[today].length ? "dnes " + p.otevreno[today].map(s => s.join("–")).join(", ") : "dnes zavřeno") : "";
   return `<li class="card"><h3><a href="/podnik/${p.slug}/">${esc(p.nazev)}</a></h3>
   <div class="muted">${esc((p.podkategorie || []).join(", "))}</div>
   ${p.adresa ? `<div>${esc(p.adresa)}</div>` : ""}
   ${tel ? `<div>${tel}</div>` : ""}
-  ${hToday ? `<div class="muted">${esc(hToday)}</div>` : ""}</li>`;
+</li>`;
 }
 
 function businessPage(p, cats) {
@@ -134,6 +132,12 @@ function listPage({ heading, lead, canonical, items, crumbs, extra }) {
   return page({ title, description, canonical, body, jsonld, crumbs });
 }
 
+// Když některý druh odpadu nemá žádný další termín, vrátí větu pro čtenáře; jinak "".
+// Harmonogram na další rok město vydává až koncem roku, do té doby nemáme co ukázat (audit A-04).
+function svozKonci(sv, dnes) {
+  const chybi = Object.values(sv.dny).some(z => Object.values(z).some(dny => !dny.some(d => d >= dnes)));
+  return chybi ? `Harmonogram svozu na rok ${sv.rok + 1} město zatím nezveřejnilo. Termíny doplníme, jakmile vyjde.` : "";
+}
 module.exports = function buildPages(data, akce, vylety, prakticke) {
   const podniky = data.podniky.filter(p => p.nazev);
   const used = new Set();
@@ -199,7 +203,7 @@ module.exports = function buildPages(data, akce, vylety, prakticke) {
 <h2>Tento týden v Pečkách a okolí</h2>${tyden.length ? `<ul class="list">${tyden.slice(0, 8).map(a => `<li class="card"><h3>${a.url ? `<a href="${esc(a.url)}" rel="noopener" target="_blank">${esc(a.nazev)}</a>` : esc(a.nazev)}</h3><div><strong>${fmtA(a)}</strong> · ${esc([a.misto, a.obec].filter((x, i, arr) => x && arr.indexOf(x) === i).join(", "))}</div></li>`).join("")}</ul>` : `<p class="muted">V příštích sedmi dnech zatím nic nahlášeného.</p>`}<p><a class="btn" href="/akce/">Všechny akce</a></p>
 <h2>Svoz odpadu ${sv.rok}: nejbližší termíny</h2>
 <div style="overflow-x:auto"><table class="hours"><thead><tr><th>Zóna</th>${sv.druhy.map(dr => `<th>${esc(dr.nazev.split(" (")[0])}</th>`).join("")}<th></th></tr></thead><tbody>${zoneRows}</tbody></table></div>
-<ul>${pravidla}</ul><p class="muted">${esc(sv.poznamka)} Zdroj: <a href="${esc(sv.zdrojUrl)}" rel="noopener" target="_blank">${esc(sv.zdroj)}</a>, ověřeno ${esc(sv.overeno)}.</p>
+${svozKonci(sv, today) ? `<p><strong>${esc(svozKonci(sv, today))}</strong></p>` : ""}<ul>${pravidla}</ul><p class="muted">${esc(sv.poznamka)} Zdroj: <a href="${esc(sv.zdrojUrl)}" rel="noopener" target="_blank">${esc(sv.zdroj)}</a>, ověřeno ${esc(sv.overeno)}.</p>
 <p><a class="btn primary" href="/">Otevřít s výběrem zóny a připomínkami</a></p>
 <h2>Aktuální uzavírky a odstávky</h2>${oz ? `<ul class="list">${oz}</ul>` : `<p class="muted">Město teď žádné omezení nehlásí.</p>`}<p class="muted">Z aktualit města Pečky, kontrolováno denně${prakticke.oznameni.aktualizovano ? `, naposledy ${esc(prakticke.oznameni.aktualizovano)}` : ""}.</p>
 <h2>Poruchy a odstávky: kam volat</h2><ul class="list">${prakticke.poruchy.map(p => `<li class="card"><h3>${esc(p.co)}</h3><div>${esc(p.kdo)}</div><div><a href="tel:${p.telefon.replace(/\s+/g, "")}">${esc(p.telefon)}</a></div><p class="muted">${esc(p.pozn)}</p>${p.web ? `<a href="${esc(p.web)}" rel="noopener" target="_blank">web</a>` : ""}</li>`).join("")}</ul>

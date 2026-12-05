@@ -4,7 +4,8 @@ name: Aktualizace akcí
 
 on:
   schedule:
-    - cron: "15 4 * * *"   # 04:15 UTC = 06:15 letního času
+    # Dvakrát denně a mimo celou hodinu: GitHub plánované běhy ve špičce zpožďuje o hodiny, někdy je vynechá.
+    - cron: "17 3,10 * * *"   # 03:17 a 10:17 UTC
   workflow_dispatch:
 
 permissions:
@@ -26,4 +27,5 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/akce.json data/oznameni.json docs
           git diff --cached --quiet || git commit -m "Aktualizace akcí $(date -u +%Y-%m-%d)"
+          git pull --rebase origin main
           git push

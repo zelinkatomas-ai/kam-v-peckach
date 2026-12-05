@@ -3,6 +3,38 @@
 Krátké záznamy: datum, rozhodnutí, důvod, ověření. Nové přidávej nahoru. Záznamy do 2026-10-25 jsou doplněné
 zpětně 2026-12-05 z historie repa a poznámek k projektu.
 
+## D-019 · 2026-12-05 · Firmy.cz: OTEVŘENÉ, čeká na rozhodnutí
+**Zjištění (audit A-06):**
+- `https://www.firmy.cz/robots.txt` povoluje jmenované vyhledávače a končí pravidlem `User-agent: *` /
+  `Disallow: /`. Náš `scripts/crawl-firmy.js` mezi povolenými není a hlásil se jako prohlížeč Chrome.
+- Smluvní podmínky Firmy.cz, bod 7.3: užití obsahu serveru jinak než k účelu, k němuž je určen, zejména
+  neoprávněné šíření obsahu, je zakázáno (https://napoveda.firmy.cz/obecna-pravidla-pro-profily/smluvni-podminky/).
+  Podmínky jsou psané pro firmy s profilem, záměr provozovatele je z nich ale zřejmý.
+- Rozsah: 209 z 281 záznamů katalogu je jen z Firmy.cz, všech 209 má převzatý popis, 43 otevírací dobu.
+  Dalších 32 záznamů z jiných zdrojů si z Firmy.cz doplnilo telefon, hodiny nebo souřadnice.
+  Surový výpis `data/zdroj-firmy-cz.json` (780 kB) leží ve veřejném repozitáři.
+**Do rozhodnutí platí:** `crawl-firmy.js` se nespouští. Nic se nemaže.
+**Možnosti:** viz zpráva Tomášovi z 2026-12-05; výsledek zapsat sem.
+
+## D-018 · 2026-12-05 · Denní běh dvakrát denně, statické stránky bez „dnes“
+**Rozhodnutí:** Workflow běží v 03:17 a 10:17 UTC a před pushem dělá `git pull --rebase`. Statické karty
+podniků už neobsahují „dnes 9:00–18:00“; stav „teď otevřeno“ zůstává jen v aplikaci, kde se počítá v prohlížeči.
+**Důvod:** Plánované běhy GitHubu startovaly většinou o 8 až 11 hodin později, jednou o 18, a 2. 12. 2026 běh vypadl, takže stránky
+pro vyhledávače ukazovaly včerejší den (audit A-05). Zapečené „dnes“ navíc měnilo denně desítky souborů (A-10).
+**Ověření:** V `docs/` není mimo aplikaci žádné „dnes“ s časem; ruční běh workflow po úpravě proběhl.
+
+## D-017 · 2026-12-05 · Konec harmonogramu svozu: věta místo prázdné tabulky
+**Rozhodnutí:** Jakmile některý druh odpadu nemá v aktuálním harmonogramu další termín, úvodní stránka
+i `/prakticke/` ukážou větu „Harmonogram svozu na rok N+1 město zatím nezveřejnilo“ s odkazem na stránku města.
+Termíny na další rok se neodhadují.
+**Důvod:** Město k 2026-12-05 harmonogram 2027 nevydalo (na pecky.cz je jen PDF 2026, úvodní stránka pececkesluzby.cz ho nezmiňuje).
+Pravidla se mezi roky mění (bioodpad, sudé a liché týdny), odhad by byl vymyšlený údaj (audit A-04).
+**Ověření:** V náhledu s datem 10. 12. 2026 a 3. 1. 2027 se věta zobrazuje, tabulka ukazuje pomlčky.
+**Zbývá:** po zveřejnění PDF 2027 přepsat pravidla a `rok` v `data/prakticke.json` a test v `scripts/test.js`.
+
+Pozn. k ohleduplnosti: pececkyregion.cz má v robots.txt `Crawl-Delay: 3`, crawler akcí ho od 2026-12-05 dodržuje.
+pecky.cz a pecky.as4u.cz obecné stahování nezakazují.
+
 ## D-016 · 2026-12-05 · Crawler akcí při prázdném zdroji končí chybou
 **Rozhodnutí:** Když pececkyregion.cz nevrátí žádnou akci nebo pecky.cz žádnou aktualitu, `crawl-akce.js` skončí
 s chybou a nic nezapíše. Workflow zčervená a GitHub pošle e-mail.
