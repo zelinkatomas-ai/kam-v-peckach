@@ -167,3 +167,12 @@ přes DNS TXT záznam v Cloudflare, poté odeslat `https://kamvpeckach.cz/sitema
 `index.html?akce` otevře rovnou záložku Akce.
 
 `index.html?kat=Obchody` otevře rovnou kategorii, `index.html?q=kadeřnictví` předvyplní hledání.
+
+## Pravidla, rozhodnutí, audity a skilly
+
+- `CLAUDE.md`: pravidla práce na projektu pro Claude Code.
+- `DECISIONS.md`: rozhodnutí o zdrojích dat a metodice (datum, důvod, ověření). Nové záznamy nahoru.
+- `audity/`: auditní zprávy podle `audity/SABLONA.md`. Ne do `docs/`, ta složka je veřejný web.
+- `.claude/skills/`: `ponytail` (nejmenší změna), `ponytail-review`, `ponytail-audit`, `humanizer-cs`
+  (revize vlastních českých textů). Všechny MIT, licence přiložené.
+- Testy: `node --test scripts/test.js`.

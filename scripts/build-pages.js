@@ -14,7 +14,8 @@ const DAY_SCHEMA = { po: "Monday", "út": "Tuesday", st: "Wednesday", "čt": "Th
 const slug = s => (s || "").toString().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const esc = s => (s || "").toString().replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const write = (rel, html) => { const f = path.join(DOCS, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html, "utf8"); };
-const clean = dir => { const f = path.join(DOCS, dir); if (fs.existsSync(f)) fs.rmSync(f, { recursive: true }); };
+// Prázdné jméno by znamenalo smazat celý docs/ (stane se, když záznamu chybí kategorie) – raději build shodit.
+const clean = dir => { if (!dir) throw new Error("build-pages: prázdný název složky – některému záznamu chybí kategorie nebo má název bez písmen"); const f = path.join(DOCS, dir); if (fs.existsSync(f)) fs.rmSync(f, { recursive: true }); };
 
 // Skloňování pro titulky: "Obchody v Pečkách", "Kadeřnictví v Pečkách"
 const SEO_NAMES = {
@@ -72,7 +73,7 @@ function page({ title, description, canonical, body, jsonld, crumbs }) {
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}"><meta property="og:type" content="website"><meta property="og:locale" content="cs_CZ">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap">
 <style>${CSS}</style>
-${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ""}
+${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, "\\u003c")}</script>` : ""}
 </head>
 <body>
 <header><div class="wrap"><a class="brand" href="/">Kam v <span>Pečkách</span></a><nav class="links"><a href="/">Podniky</a><a href="/?akce">Akce</a><a href="/?vylety">Výlety</a><a href="/?prakticke">Praktické</a></nav></div></header>
