@@ -3,6 +3,29 @@
 Krátké záznamy: datum, rozhodnutí, důvod, ověření. Nové přidávej nahoru. Záznamy do 2026-10-25 jsou doplněné
 zpětně 2026-12-05 z historie repa a poznámek k projektu.
 
+## D-016 · 2026-12-05 · Crawler akcí při prázdném zdroji končí chybou
+**Rozhodnutí:** Když pececkyregion.cz nevrátí žádnou akci nebo pecky.cz žádnou aktualitu, `crawl-akce.js` skončí
+s chybou a nic nezapíše. Workflow zčervená a GitHub pošle e-mail.
+**Důvod:** Dřív výpadek nebo změna HTML proběhly potichu a úvodní stránka by se během týdne vyprázdnila (audit A-07).
+**Ověření:** Běh s podvrženým výpadkem (všechny požadavky 503) vrátil kód 1 a `data/akce.json` zůstal beze změny;
+běžný běh stáhl 46 akcí.
+
+## D-015 · 2026-12-05 · Slučování duplicit podle ulice s číslem popisným
+**Rozhodnutí:** Pravidla v `scripts/import.js`:
+1. Shodná dvě významná slova názvu a shodná ulice včetně čísla popisného: tentýž podnik.
+2. Dva záznamy z Firmy.cz na různých adresách se neslučují nikdy, ani při stejném telefonu. Jsou to pobočky
+   nebo výdejní místa.
+3. Záznamy z různých zdrojů na stejné adrese s číslem se slučují při podobném názvu nebo zkratce
+   („ZŠ Pečky“ a „Základní škola“). Společný telefon bez podobného názvu nestačí.
+4. Adresa bez čísla („Tř. Jana Švermy“) se bere jako ulice, ne jako chybějící adresa.
+**Důvod:** Klíč tvořilo jedno slovo názvu a první dvě slova adresy. „Tř. Jana Švermy“ dávala vždy „tr jana“,
+takže Euro Autoškola splynula s Autoškolou Noháček a DPD Box se Z-BOXem (audit A-03).
+**Ověření:** Katalog má 281 záznamů místo 269. Třináct záznamů je nově samostatných (Euro Autoškola, DPD Box,
+ENERKOM Podlipansko, TETA drogerie, druhá dobíjecí stanice ČEZ a osm výdejních boxů), jeden nově sloučený
+(ZUŠ Pečky do Základní umělecké školy). Hlídá to čtvrtý test v `scripts/test.js`.
+**Otevřené:** Drogerie Milan Pečenka (Masarykovo nám. 42) a TETA drogerie (čp. 34) jsou teď dva záznamy
+s různými telefony. Jestli jde o jeden obchod, rozhodne místní znalost; sloučit jde záznamem v `data/upravy.json`.
+
 ## D-014 · 2026-12-05 · Skilly: čtyři převzaté, ne celá sada
 **Rozhodnutí:** Do `.claude/skills/` jdou `ponytail`, `ponytail-review`, `ponytail-audit` beze změny
 a `humanizer-cs` s výjimkami přepsanými pro tento web. Šablony jsou adaptované jako `CLAUDE.md`, `DECISIONS.md`
@@ -72,7 +95,7 @@ scraping porušuje podmínky. **Možnost:** role analytika na stránkách místn
 slučuje duplicity podle telefonu, webu nebo názvu a adresy. ARES je jen kontrolní seznam bez kontaktů.
 **Důvod:** Katalog města má 45 starých záznamů bez otevíracích dob; Firmy.cz mají hodiny a souřadnice.
 **Otevřené:** podmínky Firmy.cz k automatickému stahování a převzatým popisům nebyly prověřeny (viz audit
-2026-12-05, A-06). Slučování mylně spojuje různé podniky ve stejné ulici (A-03).
+2026-12-05, A-06). Slučování viz D-015.
 
 ## D-002 · 2026-09-13 · Podkategorie katalogu města ručně
 **Rozhodnutí:** Podkategorie záznamů z webu města jsou přiřazené ručně v `data/upravy.json`.

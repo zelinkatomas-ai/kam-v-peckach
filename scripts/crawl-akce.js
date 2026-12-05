@@ -83,9 +83,11 @@ async function region() {
 const OZNAMENI_OUT = path.join(__dirname, "..", "data", "oznameni.json");
 const KLICOVA = (() => { try { return require("../data/prakticke.json").oznameniKlicovaSlova || []; } catch (e) { return ["uzavírka", "odstávka", "porucha", "výpadek"]; } })();
 const oznameni = [];
+let aktualitMesta = 0;
 async function mesto() {
   const home = await get(MESTO + "/");
   const links = [...new Set([...home.matchAll(/href="(\/default\/report\/(\d+)_[^"]*)"/g)].map(m => m[1]))];
+  aktualitMesta = links.length;
   const out = [];
   for (const href of links) {
     const html = await get(MESTO + href);
@@ -119,7 +121,12 @@ async function mesto() {
 
 (async () => {
   const prev = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, "utf8")).akce : [];
-  const fresh = [...await region(), ...await mesto()];
+  const zRegionu = await region(), zMesta = await mesto();
+  // Oba zdroje mají akce vždy. Nula znamená výpadek nebo změnu HTML: skončit chybou, ať workflow zčervená
+  // a GitHub pošle e-mail. Dřív stažená data zůstávají beze změny.
+  if (!zRegionu.length) throw new Error("pececkyregion.cz nevrátil žádnou akci – výpadek, nebo se změnila stránka kalendáře");
+  if (!aktualitMesta) throw new Error("pecky.cz nevrátil žádnou aktualitu – výpadek, nebo se změnila úvodní stránka");
+  const fresh = [...zRegionu, ...zMesta];
   const byId = new Map(prev.map(e => [e.id, e]));
   for (const e of fresh) byId.set(e.id, { ...(byId.get(e.id) || {}), ...e, videno: new Date().toISOString().slice(0, 10) });
   const limit = new Date(Date.now() - 2 * 86400000).toISOString().slice(0, 10);

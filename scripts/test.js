@@ -31,3 +31,19 @@ test("build-pages: záznam bez kategorie shodí build a nesmaže docs/", () => {
   assert.strictEqual(slug(undefined), "");
   assert.strictEqual(slug("Lékaři a lékárny"), "lekari-a-lekarny");
 });
+
+test("import: slučování nespojuje různé podniky a spojuje tytéž z různých zdrojů", () => {
+  const p = require("../data/podniky.json").podniky;
+  const najdi = re => p.filter(x => re.test(x.nazev));
+  // různé podniky ve stejné ulici zůstávají zvlášť (audit 2026-12-05, A-03)
+  assert.strictEqual(najdi(/^Euro Autoškola$/).length, 1);
+  assert.strictEqual(najdi(/^Autoškola Noháček$/).length, 1);
+  assert.strictEqual(najdi(/^DPD Box$/).length, 1);
+  assert.ok(najdi(/^Z-BOX$/).length >= 3, "každé výdejní místo je vlastní záznam");
+  assert.strictEqual(najdi(/Hostinský/).length + najdi(/Švejnoha/).length, 2, "dva advokáti v jedné kanceláři");
+  // tentýž podnik z ručních dat a z Firmy.cz je jeden záznam
+  assert.strictEqual(najdi(/^billa$/i).length, 1);
+  assert.strictEqual(najdi(/traficon/i).length, 1);
+  assert.strictEqual(p.filter(x => /švermy 342/i.test(x.adresa) && /ZŠ|Základní škola/.test(x.nazev)).length, 1);
+  assert.strictEqual(najdi(/ZUŠ|Základní umělecká/).length, 1);
+});

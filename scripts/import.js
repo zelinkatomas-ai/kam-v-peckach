@@ -207,10 +207,14 @@ function keys(r) {
   if (r.web && host(r.web) && !/facebook|seznam\.cz|centrum\.cz|webnode|fler\.cz|eatbu/i.test(r.web)) k.push("web:" + host(r.web));
   if (r.email && !/seznam|centrum|gmail|quick|tiscali|raz-dva/i.test(r.email)) k.push("mail:" + r.email.toLowerCase());
   const nw = words(r.nazev).slice(0, 2).sort(); if (!nw.length) nw.push(norm(r.nazev));
-  k.push("nazev:" + nw[0] + "|" + norm(r.adresa).split(" ").slice(0, 2).join(" "));   // 1 významné slovo + ulice
+  k.push("nazev:" + nw.join(" ") + "|" + ulice(r));   // obě významná slova + ulice s číslem popisným
   k.push("nazevonly:" + nw.join(" "));   // použije se jen, když jedna ze stran nemá ulici (jen "Pečky")
   return k;
 }
+// "Tř. Jana Švermy 255, Pečky" -> "tr jana svermy 255"; dřív se brala jen první dvě slova ("tr jana"),
+// takže splývaly různé podniky ze stejné ulice (audit 2026-12-05, A-03)
+const ulice = r => norm((r.adresa || "").split(",")[0]);
+const zFirmy = r => String(r.id).startsWith("firmy-");
 function merge(base, extra) {
   for (const f of ["email", "web", "kontakt", "ico", "popis", "psc"]) if (!base[f] && extra[f]) base[f] = extra[f];
   base.telefony = [...new Set([...(base.telefony || []), ...(extra.telefony || [])])];
@@ -226,19 +230,26 @@ function merge(base, extra) {
 const index = new Map();
 const final = [];
 const similar = (a, b) => { const wa = words(a), wb = new Set(words(b)); return wa.some(w => wb.has(w)) || norm(a).includes(norm(b)) || norm(b).includes(norm(a)); };
+// má krátký název slovo, které je zkratkou začátku dlouhého? "zs pecky" -> "zs" jsou iniciály "zakladni skola"
+const zkratka = (kratky, dlouhy) => { const ini = norm(dlouhy).split(" ").map(w => w[0]).join(""); return norm(kratky).split(" ").some(w => w.length >= 2 && w.length <= 4 && ini.startsWith(w)); };
 function add(r) {
   const ks = keys(r);
   // shoda názvu+adresy stačí; jinak je třeba shoda telefonu/webu/e-mailu A zároveň podobný název
   // (sdílený telefon mívá třeba fotbalový klub a hospoda na hřišti)
   let hit = null;
-  const noStreet = a => !/\d/.test(a || "");
+  // bez ulice = adresa je jen název obce; "Tř. Jana Švermy" bez čísla ulice je (jinak splývaly výdejní boxy)
+  const noStreet = a => !/\d/.test(a || "") && (!(a || "").includes(",") || /^(pecky|velke chvalovice)$/.test(norm(a.split(",")[0])));
   const byName = index.get(ks.find(k => k.startsWith("nazev:")));
   const byNameOnly = index.get(ks.find(k => k.startsWith("nazevonly:")));
   if (byName) hit = byName;
   else if (byNameOnly && (noStreet(r.adresa) || noStreet(byNameOnly.adresa))) hit = byNameOnly;
   else {
     const cands = ks.filter(k => !k.startsWith("nazev")).map(k => index.get(k)).filter(Boolean);
-    hit = cands.find(c => similar(c.nazev, r.nazev)) || null;
+    // dva záznamy z Firmy.cz na různých adresách jsou různé provozovny (výdejní boxy, pobočky), i když sdílejí telefon
+    hit = cands.find(c => similar(c.nazev, r.nazev) && !(zFirmy(c) && zFirmy(r) && ulice(c) !== ulice(r))) || null;
+    // stejná adresa s číslem popisným + jiný zdroj: stačí podobný název ("Traficon – trafika" / "TRAFICON")
+    // nebo zkratka ("Základní škola Pečky" / "ZŠ Pečky"). Společný telefon nestačí: v jedné kanceláři sedí dva advokáti.
+    if (!hit && /\d/.test(ulice(r))) hit = final.find(c => !(zFirmy(c) && zFirmy(r)) && ulice(c) === ulice(r) && (similar(c.nazev, r.nazev) || zkratka(c.nazev, r.nazev) || zkratka(r.nazev, c.nazev))) || null;
   }
   if (hit) { merge(hit, r); for (const k of ks) index.set(k, hit); return; }
   final.push(r); for (const k of ks) index.set(k, r);

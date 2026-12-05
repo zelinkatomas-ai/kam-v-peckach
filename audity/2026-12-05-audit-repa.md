@@ -12,15 +12,17 @@ spouští stahování akcí jednou denně a výsledek commitne.
 Souběh a výkon proto nejsou téma; riziko je ve správnosti dat a v tom, že se web sám tiše rozbije.
 
 **Přečteno celé:** `scripts/*.js`, `docs/index.html`, `.github/workflows/akce.yml`, `wrangler.jsonc`,
-`docs/_headers`, struktura `data/`. **Stav:** dvě chyby opraveny hned (A-01, A-02), ostatní čekají na rozhodnutí.
+`docs/_headers`, struktura `data/`. **Stav:** A-01 a A-02 opraveny hned, A-03 a A-07 opraveny týž den na pokyn, ostatní čekají na rozhodnutí.
 
 ## Pokrytí a omezení
 
 | Kontrola | Stav | Důkaz |
 |---|---|---|
 | Build projde, 357 adres v sitemapě | PASS | `node scripts/build.js` |
-| Testy | PASS (3, nově přidané) | `node --test scripts/test.js` |
+| Testy | PASS (4, nově přidané) | `node --test scripts/test.js` |
 | Živý web vrací 200, interní soubory 404 | PASS | `curl` na `/`, `/sitemap.xml`, `/prakticke/` |
+| Slučování duplicit po opravě A-03 | PASS | 281 záznamů, 13 nově samostatných, test v `scripts/test.js` |
+| Crawler při výpadku zdroje po opravě A-07 | PASS | podvržený výpadek: kód 1, data beze změny |
 | Denní workflow | PASS s výhradou | 80 posledních běhů bez selhání, ale viz A-05 |
 | Vlastní texty proti vzorcům `humanizer-cs` | PASS | výlety, praktické, UI, ruční popisy: bez nálezu |
 | Manuální a11y průchod (klávesnice, zoom 200 %, kontrast) | NOT RUN | |
@@ -34,11 +36,11 @@ Souběh a výkon proto nejsou téma; riziko je ve správnosti dat a v tom, že s
 |---|---|---|---|---|---|---|
 | A-01 | P0 **opraveno** | Záznam bez kategorie smazal celý web. `build-pages.js:17`: `clean(slug(k))` s prázdným názvem dá `path.join(DOCS,"")` = `docs/` a smaže ho rekurzivně. `import.js:260` přidá `undefined` do seznamu kategorií, když záznamu v `rucni.json` chybí pole `kategorie`. | Jeden zapomenutý řádek v ručních datech smaže `index.html`, workflow to commitne a web je dole. | `clean()` teď při prázdném názvu shodí build. | S | `scripts/test.js`, třetí test. |
 | A-02 | P0 **opraveno** | Text z cizích dat mohl vložit skript do stránky. `build-pages.js:76` vkládal `JSON.stringify(jsonld)` do `<script>`; popis podniku z Firmy.cz obsahující `</script>` by značku ukončil. | Cizí web by mohl na kamvpeckach.cz spustit vlastní kód. Dnes žádný popis znak `<` neobsahuje. | `<` se v JSON-LD zapisuje jako `<`. | S | Popis `x</script><script>alert(1)</script>` dá stránku s jedním `<script>`. |
-| A-03 | P1 | Slučování duplicit spojuje různé podniky. `import.js` (funkce `keys`): klíč je jedno slovo z názvu + první dvě slova adresy. „Tř. Jana Švermy“ dá vždy `tr jana`, takže Euro Autoškola (čp. 141, jiný telefon) splynula s Autoškolou Noháček (čp. 255). Stejně DPD Box se Z-BOXem a tři PPL Parcelboxy s depem PPL. | V katalogu chybí nejméně Euro Autoškola a DPD Box; tři výdejní místa Z-BOX a tři PPL se ukazují jako jedno. | Do klíče dát číslo popisné; shodu podle telefonu brát jen při stejném čísle popisném. Po úpravě projít seznam sloučených. | M | Test: Euro Autoškola a Autoškola Noháček jsou dva záznamy; Billa z OC a z Firmy.cz jeden. |
+| A-03 | P1 **opraveno** (D-015) | Slučování duplicit spojuje různé podniky. `import.js` (funkce `keys`): klíč je jedno slovo z názvu + první dvě slova adresy. „Tř. Jana Švermy“ dá vždy `tr jana`, takže Euro Autoškola (čp. 141, jiný telefon) splynula s Autoškolou Noháček (čp. 255). Stejně DPD Box se Z-BOXem a tři PPL Parcelboxy s depem PPL. | V katalogu chybí nejméně Euro Autoškola a DPD Box; tři výdejní místa Z-BOX a tři PPL se ukazují jako jedno. | Do klíče dát číslo popisné; shodu podle telefonu brát jen při stejném čísle popisném. Po úpravě projít seznam sloučených. | M | Test: Euro Autoškola a Autoškola Noháček jsou dva záznamy; Billa z OC a z Firmy.cz jeden. |
 | A-04 | P1 | Svoz odpadu skončí 31. 12. 2026. `data/prakticke.json`: `"rok": 2026`, `build-prakticke.js` počítá jen tento rok. Po 2026-12-31 je 0 termínů. Město harmonogram 2027 k dnešku nezveřejnilo (na stránce je jen PDF 2026). | Od 1. 1. 2027 ukáže úvodní stránka v tabulce svozu pomlčky a kalendáře v telefonech zůstanou prázdné. | Hlídat stránku města; po zveřejnění přepsat pravidla a `rok`. Do té doby od poloviny prosince zobrazit větu „harmonogram 2027 město zatím nevydalo“. | S | Po 1. 1. tabulka ukazuje termíny 2027 nebo vysvětlující větu. |
 | A-05 | P1 | Denní běh není ráno a někdy vynechá den. Cron je `15 4 * * *` (UTC), skutečné starty za poslední dva týdny: 12:37 až 15:30 UTC, jednou 22:40, 2. 12. neproběhl vůbec. Statické stránky kategorií mají do HTML zapečené „dnes 9:00–18:00“ (`build-pages.js:88`). | Stránky pro vyhledávače ukazují „dnes“ podle včerejška, dokud build nedoběhne, tedy většinu dne. Akce a uzavírky se obnovují odpoledne, ne ráno. | Ze statických karet „dnes …“ vypustit (zůstane v aplikaci, kde se počítá v prohlížeči). Cron pustit dvakrát denně mimo celou hodinu, např. `17 3,10 * * *`. | S | Statická stránka neobsahuje slovo „dnes“; v historii běhů jsou dva běhy denně. |
 | A-06 | P1 | Popisy a otevírací doby z Firmy.cz se přebírají strojově a surový výpis je ve veřejném repu (`data/zdroj-firmy-cz.json`). Podmínky Firmy.cz jsem neprověřil. | Právní riziko vůči Seznamu; v krajním případě žádost o stažení dat. | Přečíst podmínky. Bezpečnější varianta: z Firmy.cz držet jen název, adresu a odkaz, popis a hodiny ověřovat u podniku (formulář, web podniku). | M | Záznam v `DECISIONS.md` s odkazem na podmínky. |
-| A-07 | P2 | Crawler akcí selže potichu. `crawl-akce.js:18–21`: při chybě sítě vrací prázdný text, `region()` skončí s nulou akcí a workflow je zelený. | Když pececkyregion.cz změní HTML, úvodní stránka se během týdne vyprázdní a nikdo se to nedozví. | Když region vrátí 0 akcí, skončit s chybou; GitHub pošle e-mail. | S | Běh s podvrženou prázdnou odpovědí skončí červeně. |
+| A-07 | P2 **opraveno** (D-016) | Crawler akcí selže potichu. `crawl-akce.js:18–21`: při chybě sítě vrací prázdný text, `region()` skončí s nulou akcí a workflow je zelený. | Když pececkyregion.cz změní HTML, úvodní stránka se během týdne vyprázdní a nikdo se to nedozví. | Když region vrátí 0 akcí, skončit s chybou; GitHub pošle e-mail. | S | Běh s podvrženou prázdnou odpovědí skončí červeně. |
 | A-08 | P2 | Riziková logika bez testu: slučování duplicit a převod otevírací doby (`parseOpening`) v `import.js`. | Chyba se pozná až na webu (viz A-03). | Vyčlenit obě funkce do exportu a přidat dva testy. | S | `node --test` má testy pro obě. |
 | A-09 | P2 | Soukromý Gmail je ve veřejném `docs/data.js` (`kontaktEmail`) jako záloha formuláře. | Adresu posbírají roboti na spam. | Zapnout Cloudflare Email Routing a dát tam `info@kamvpeckach.cz`. | S | `data.js` neobsahuje gmail.com. |
 | A-10 | P2 | Denní commit mění zhruba 33 souborů, hlavně kvůli zapečenému „dnes“ a seznamu akcí; repo má po 104 commitech 8,7 MB. | Repo roste a ruční push častěji narazí na konflikt (stalo se 2026-10-25). | Vyřeší z větší části A-05. Workflow před pushem `git pull --rebase`. | S | Denní commit mění jen `akce.*`, `oznameni.json`, `/akce/`, `/prakticke/`. |
@@ -48,11 +50,11 @@ Souběh a výkon proto nejsou téma; riziko je ve správnosti dat a v tom, že s
 
 ## Top 5 kroků
 
-1. **A-03** opravit slučování, protože v katalogu teď chybí skutečné podniky.
+1. ~~A-03~~ hotovo.
 2. **A-04** pohlídat harmonogram 2027, termín je pevný a blízko.
 3. **A-05 + A-10** vypustit zapečené „dnes“ a pustit cron dvakrát denně.
 4. **A-06** rozhodnout, co z Firmy.cz smíme držet.
-5. **A-07** nechat crawler spadnout nahlas.
+5. ~~A-07~~ hotovo.
 
 ## Otevřené otázky a neověřené kontroly
 
@@ -66,5 +68,5 @@ Souběh a výkon proto nejsou téma; riziko je ve správnosti dat a v tom, že s
 
 Čeká na Tomáše: které položky backlogu opravit.
 
-**Verdikt:** web běží a data se obnovují; nejdřív A-03 a A-04.
+**Verdikt:** web běží a data se obnovují; teď A-04 a A-05.
 **Úspora:** asi 40 řádků mrtvého kódu, žádná závislost k odebrání.
