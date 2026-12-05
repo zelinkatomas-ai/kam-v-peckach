@@ -23,8 +23,8 @@ takže Euro Autoškola splynula s Autoškolou Noháček a DPD Box se Z-BOXem (au
 **Ověření:** Katalog má 281 záznamů místo 269. Třináct záznamů je nově samostatných (Euro Autoškola, DPD Box,
 ENERKOM Podlipansko, TETA drogerie, druhá dobíjecí stanice ČEZ a osm výdejních boxů), jeden nově sloučený
 (ZUŠ Pečky do Základní umělecké školy). Hlídá to čtvrtý test v `scripts/test.js`.
-**Otevřené:** Drogerie Milan Pečenka (Masarykovo nám. 42) a TETA drogerie (čp. 34) jsou teď dva záznamy
-s různými telefony. Jestli jde o jeden obchod, rozhodne místní znalost; sloučit jde záznamem v `data/upravy.json`.
+**Potvrzeno 2026-12-05 (Tomáš):** Drogerie Milan Pečenka (Masarykovo nám. 42) a TETA drogerie (čp. 34) jsou
+dva různé obchody, oddělené záznamy jsou správně.
 
 ## D-014 · 2026-12-05 · Skilly: čtyři převzaté, ne celá sada
 **Rozhodnutí:** Do `.claude/skills/` jdou `ponytail`, `ponytail-review`, `ponytail-audit` beze změny
