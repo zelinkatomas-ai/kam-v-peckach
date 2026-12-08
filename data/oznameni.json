@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-07 13:25",
+ "aktualizovano": "2026-12-08 14:27",
  "polozky": [
   {
    "id": "mesto-497345",
@@ -36,18 +36,6 @@
    "do": null,
    "zdroj": "Město Pečky",
    "videno": "2026-11-08"
-  },
-  {
-   "id": "mesto-495458",
-   "nazev": "UZAVÍRKA SILNICE II/329, tř. Jana Švermy v Pečkách.",
-   "url": "https://pecky.cz/default/report/495458_uzavirka-silnice-ii-329-tr-jana-svermy-v-peckach",
-   "zverejneno": "2026-10-23T11:25",
-   "platiPro": "Celé město",
-   "text": "Město Pečky informuje občany, že od 2. do 15. 11. 2026 je plánovaná uzavírka silnice II/329 v Pečkách z důvodu opravy části komunikace poblíž OC Billa. Komunikace je ve správě KSÚS (Krajská správa a údržba silnic Středočeského kraje), která opravu zajišťuje a je jejím investorem. Město Pečky tuto opravu neprovádí ani nefinancuje. Průchod pro pěší k nedalekému OC Billa bude umožněn.",
-   "od": null,
-   "do": null,
-   "zdroj": "Město Pečky",
-   "videno": "2026-11-01"
   }
  ]
 }
