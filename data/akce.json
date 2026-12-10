@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-08 14:27",
+ "aktualizovano": "2026-12-10 05:58",
  "akce": [
   {
    "id": "mesto-461147",
@@ -14,7 +14,7 @@
    "obrazek": "https://pecky.cz/files/pecky/attachments/461147/ZS-vu3v-knihovna.png",
    "zdroj": "Město Pečky",
    "zverejneno": "2026-08-31T07:25",
-   "videno": "2026-12-08"
+   "videno": "2026-12-10"
   },
   {
    "id": "mesto-488003",
@@ -29,7 +29,7 @@
    "obrazek": "https://pecky.cz/files/pecky/attachments/488003/Vedomy-dech-2026-pdzm-page-001.jpeg",
    "zdroj": "Město Pečky",
    "zverejneno": "2026-09-29T08:57",
-   "videno": "2026-12-08"
+   "videno": "2026-12-10"
   },
   {
    "id": "mesto-502550",
@@ -44,40 +44,7 @@
    "obrazek": "",
    "zdroj": "Město Pečky",
    "zverejneno": "2026-11-18T08:57",
-   "videno": "2026-12-08"
-  },
-  {
-   "id": "mesto-506550",
-   "url": "https://pecky.cz/default/report/506550_mikulasske-promitani-grinch",
-   "nazev": "Mikulášské promítání - Grinch",
-   "zacatek": "2026-12-01T14:30",
-   "konec": "2026-12-06T16:00",
-   "misto": "Pečky",
-   "obec": "Pečky",
-   "kategorie": [],
-   "popis": "Mikulášské promítání v Pečkách, GRINCH. Přijďte si s dětmi užít předvánoční atmosféru a pobavit se u oblíbené animované komedie Grinch. Zelený mrzout se sice pokusí ukrást Vánoce, ale my si mikulášskou neděli rozhodně nenecháme zkazit. Dorazí i mikuláš s čertem. Kdy: Neděle 6. prosince 2026 od 14:30. Kde: Malý sál, KD Pečky. Vstupné: 100 Kč. Bonus: Každé dítě dostane malý sladký balíček. Vezměte děti, babičky i dědečky a přijďte se společně naladit na svátky. Těšíme se na vás.",
-   "obrazek": "",
-   "zdroj": "Město Pečky",
-   "zverejneno": "2026-12-04T10:49",
-   "videno": "2026-12-06"
-  },
-  {
-   "id": "region-1508",
-   "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/utkani-pianka-ligy-1508_244cs1036.html",
-   "nazev": "Utkání Pianka ligy",
-   "misto": "Sportovní areál Pianka",
-   "kategorie": [
-    "akce pro veřejnost",
-    "hokej"
-   ],
-   "obrazek": "http://www.velim.cz/evt_image.php?img=6265&width=500&v=1796384259",
-   "zacatek": "2026-12-06T17:00",
-   "konec": null,
-   "obec": "Velim",
-   "popis": "",
-   "vhodne": [],
-   "zdroj": "Pečecký region",
-   "videno": "2026-12-06"
+   "videno": "2026-12-10"
   },
   {
    "id": "mesto-504853",
@@ -92,25 +59,7 @@
    "obrazek": "https://pecky.cz/files/pecky/attachments/504853/Vanocni-vystava-VO.jpeg",
    "zdroj": "Město Pečky",
    "zverejneno": "2026-11-26T08:46",
-   "videno": "2026-12-08"
-  },
-  {
-   "id": "region-446",
-   "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/anglictina-446_102cs2703.html",
-   "nazev": "Angličtina",
-   "misto": "Komunitní centrum",
-   "kategorie": [
-    "kurz",
-    "školení"
-   ],
-   "obrazek": "",
-   "zacatek": "2026-12-08T14:30",
-   "konec": null,
-   "obec": "Ratenice",
-   "popis": "",
-   "vhodne": [],
-   "zdroj": "Pečecký region",
-   "videno": "2026-12-08"
+   "videno": "2026-12-10"
   },
   {
    "id": "region-2422",
@@ -125,23 +74,6 @@
    "konec": null,
    "obec": "Plaňany",
    "popis": "Plné vstupné: 300 Kč",
-   "vhodne": [],
-   "zdroj": "Pečecký region",
-   "videno": "2026-12-08"
-  },
-  {
-   "id": "region-474",
-   "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/hasici-474_139cs2703.html",
-   "nazev": "Hasiči",
-   "misto": "Komunitní centrum",
-   "kategorie": [
-    "hasičská soutěž"
-   ],
-   "obrazek": "",
-   "zacatek": "2026-12-09T16:00",
-   "konec": null,
-   "obec": "Ratenice",
-   "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
    "videno": "2026-12-08"
@@ -211,7 +143,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-08"
+   "videno": "2026-12-10"
   },
   {
    "id": "region-445",
@@ -230,7 +162,7 @@
    "popis": "Komunitní centrum Ratenice",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-08"
+   "videno": "2026-12-10"
   },
   {
    "id": "region-448",
@@ -247,7 +179,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-08"
+   "videno": "2026-12-10"
   },
   {
    "id": "region-2433",
@@ -265,7 +197,7 @@
    "popis": "Vstupné dobrovolné",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-08"
+   "videno": "2026-12-10"
   },
   {
    "id": "region-1502",
@@ -282,7 +214,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-08"
+   "videno": "2026-12-10"
   },
   {
    "id": "region-932",
@@ -299,7 +231,26 @@
    "popis": "vánoční stromečky, handmade výrobky, dobroty a spousta dalších Vánoční jarmark - 12.12.2026 Typ: PDF dokument, Velikost: 424.39 kB Vánoční jarmark - 12.12.2026.PDF",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-08"
+   "videno": "2026-12-10"
+  },
+  {
+   "id": "region-883",
+   "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/ratenicka-okynka-883_490cs2703.html",
+   "nazev": "Ratenická okýnka",
+   "misto": "Ratenice",
+   "kategorie": [
+    "akce pro celou rodinu",
+    "akce pro děti",
+    "akce pro veřejnost"
+   ],
+   "obrazek": "http://www.ratenice.cz/evt_image.php?img=3073&width=500&v=1796723430",
+   "zacatek": "2026-12-12T17:00",
+   "konec": null,
+   "obec": "Ratenice",
+   "popis": "",
+   "vhodne": [],
+   "zdroj": "Pečecký region",
+   "videno": "2026-12-10"
   },
   {
    "id": "region-1493",
@@ -318,7 +269,7 @@
    "popis": "Plné vstupné: 100 Kč",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-08"
+   "videno": "2026-12-10"
   },
   {
    "id": "region-933",
@@ -335,7 +286,24 @@
    "popis": "každou adventní neděli se rozzáří hvězda Cesta světla - Adventní hvězdy v Tatcích Typ: PDF dokument, Velikost: 765.55 kB Cesta světla Adventní hvězdy v Tatcích",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-08"
+   "videno": "2026-12-10"
+  },
+  {
+   "id": "region-1513",
+   "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/svetylkovy-beh-ve-velimi-1513_246cs1036.html",
+   "nazev": "Světýlkový běh ve Velimi",
+   "misto": "Mateřská škola Velim",
+   "kategorie": [
+    "akce pro veřejnost"
+   ],
+   "obrazek": "http://www.velim.cz/evt_image.php?img=6270&width=500&v=1796834834",
+   "zacatek": "2026-12-14T17:30",
+   "konec": null,
+   "obec": "Velim",
+   "popis": "V pondělí 14. prosince 2026 vás zveme na společný světýlkový běh ve Velimi. Společný světýlkový běh se uskuteční v pondělí 14. prosince 2026. Sraz účastníků je naplánován na 17:30 u mateřské školy. Trasa běhu měří 5 kilometrů a je otevřena pro všechny zájemce. Doporučujeme si vzít světýlka a pohodlné tenisky. Pro více informací se můžete obrátit na Marcelu Brdíčko Kotkovou na telefonním čísle 607 094 044. běh se světýlky v noci",
+   "vhodne": [],
+   "zdroj": "Pečecký region",
+   "videno": "2026-12-10"
   },
   {
    "id": "mesto-507439",
@@ -350,7 +318,7 @@
    "obrazek": "https://pecky.cz/files/pecky/attachments/507439/svetlejsi-0-3.jpeg",
    "zdroj": "Město Pečky",
    "zverejneno": "2026-12-04T10:23",
-   "videno": "2026-12-08"
+   "videno": "2026-12-10"
   },
   {
    "id": "region-823",
@@ -367,7 +335,7 @@
    "popis": "Komunitní centrum Ratenice",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-08"
+   "videno": "2026-12-10"
   },
   {
    "id": "mesto-500578",
@@ -385,6 +353,23 @@
    "videno": "2026-11-30"
   },
   {
+   "id": "region-474",
+   "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/hasici-474_140cs2703.html",
+   "nazev": "Hasiči",
+   "misto": "Komunitní centrum",
+   "kategorie": [
+    "hasičská soutěž"
+   ],
+   "obrazek": "",
+   "zacatek": "2026-12-16T16:00",
+   "konec": null,
+   "obec": "Ratenice",
+   "popis": "",
+   "vhodne": [],
+   "zdroj": "Pečecký region",
+   "videno": "2026-12-10"
+  },
+  {
    "id": "region-736",
    "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/3-utkani-milcickych-kojotu-736_207cs3394.html",
    "nazev": "3. utkání milčických Kojotů",
@@ -399,7 +384,7 @@
    "popis": "Sportovní areál Pianka, Hokejová soutěž Velim",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-08"
+   "videno": "2026-12-10"
   },
   {
    "id": "mesto-500582",
@@ -450,7 +435,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-08"
+   "videno": "2026-12-10"
   },
   {
    "id": "region-697",
@@ -467,7 +452,25 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-08"
+   "videno": "2026-12-10"
+  },
+  {
+   "id": "region-446",
+   "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/anglictina-446_103cs2703.html",
+   "nazev": "Angličtina",
+   "misto": "Komunitní centrum",
+   "kategorie": [
+    "kurz",
+    "školení"
+   ],
+   "obrazek": "",
+   "zacatek": "2026-12-22T14:30",
+   "konec": null,
+   "obec": "Ratenice",
+   "popis": "",
+   "vhodne": [],
+   "zdroj": "Pečecký region",
+   "videno": "2026-12-10"
   },
   {
    "id": "region-744",
@@ -485,7 +488,24 @@
    "popis": "Klub přátel Petrova cechu Milčice",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-08"
+   "videno": "2026-12-10"
+  },
+  {
+   "id": "region-940",
+   "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/tradicni-vanocni-koncert-kapely-toz-band-940_241cs346.html",
+   "nazev": "Tradiční vánoční koncert kapely Tož band",
+   "misto": "Kaple v Radimi",
+   "kategorie": [
+    "koncert"
+   ],
+   "obrazek": "http://www.tatce.cz/evt_image.php?img=6011&width=500&v=1796730181",
+   "zacatek": "2026-12-28T18:00",
+   "konec": null,
+   "obec": "Tatce",
+   "popis": "Vánoční koncert Typ: PDF dokument, Velikost: 694.42 kB Tož bank - Kaple v Radimi - 28.12.2026.pdf PDF dokument PDF dokument",
+   "vhodne": [],
+   "zdroj": "Pečecký region",
+   "videno": "2026-12-10"
   },
   {
    "id": "region-409",
@@ -502,7 +522,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-08"
+   "videno": "2026-12-10"
   },
   {
    "id": "region-737",
@@ -519,7 +539,7 @@
    "popis": "Sportovní areál Pianka, Hokejová soutěž Velim",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-08"
+   "videno": "2026-12-10"
   },
   {
    "id": "region-727",
@@ -536,7 +556,7 @@
    "popis": "Myslivecký spolek Pečky",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-08"
+   "videno": "2026-12-10"
   },
   {
    "id": "region-738",
@@ -553,7 +573,7 @@
    "popis": "Sportovní areál Pianka, Hokejová soutěž Velim",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-08"
+   "videno": "2026-12-10"
   },
   {
    "id": "region-739",
@@ -570,7 +590,7 @@
    "popis": "Sportovní areál Pianka, Hokejová soutěž Velim",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-08"
+   "videno": "2026-12-10"
   },
   {
    "id": "region-740",
@@ -587,7 +607,7 @@
    "popis": "Sportovní areál Pianka, Hokejová soutěž Velim",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-08"
+   "videno": "2026-12-10"
   },
   {
    "id": "mesto-506142",
@@ -619,7 +639,7 @@
    "popis": "Dne 20. února 2027 se koná hasičský ples. Hasičský ples se uskuteční 20. února 2027 v kulturním domě v Radimi. Jako každý rok na vás čeká příjemná atmosféra, tanec a zábava pro všechny. Připravena bude i bohatá tombola. Podrobnosti a program akce budou zveřejněny později, proto si nezapomeňte zapsat datum do kalendáře.",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-08"
+   "videno": "2026-12-10"
   }
  ]
 }
