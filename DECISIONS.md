@@ -41,6 +41,10 @@ s chybou a nic nezapíše. Workflow zčervená a GitHub pošle e-mail.
 **Důvod:** Dřív výpadek nebo změna HTML proběhly potichu a úvodní stránka by se během týdne vyprázdnila (audit A-07).
 **Ověření:** Běh s podvrženým výpadkem (všechny požadavky 503) vrátil kód 1 a `data/akce.json` zůstal beze změny;
 běžný běh stáhl 46 akcí.
+**Doplněk 2026-12-10:** Pojistka poprvé zasáhla 9. 12. 2026 v 16:43 UTC (běh č. 88): kalendář regionu nevrátil
+nic, data zůstala z 8. 12. Druhý den ráno zdroj vracel 30 akcí ve stejném HTML, šlo tedy o výpadek. Proč
+požadavek selhal, z logu nešlo zjistit. Crawler proto nově vypíše důvod (stav HTTP nebo síťovou chybu) a třetí
+pokus zkusí až po 15 s místo po 2 s.
 
 ## D-015 · 2026-12-05 · Slučování duplicit podle ulice s číslem popisným
 **Rozhodnutí:** Pravidla v `scripts/import.js`:

@@ -14,10 +14,12 @@ const strip = h => dec((h || "").replace(/<br\s*\/?>/gi, "\n").replace(/<\/(p|di
 const paras = h => (h || "").replace(/<br\s*\/?>/gi, "\n").replace(/<\/(p|div|li|h\d)>/gi, "\n").replace(/<[^>]+>/g, " ").split("\n").map(x => dec(x)).filter(Boolean);
 let n = 0;
 async function get(url) {
+  let proc = "";
   for (let i = 0; i < 3; i++) {
-    try { const r = await fetch(url, { headers: { "User-Agent": UA, "Accept-Language": "cs" } }); n++; if (r.ok) { await sleep(url.startsWith(REGION) ? 3000 : 400); return (await r.text()).replace(/\r?\n/g, " "); } if (r.status === 404) return ""; } catch (e) { }
-    await sleep(2000);
+    try { const r = await fetch(url, { headers: { "User-Agent": UA, "Accept-Language": "cs" } }); n++; if (r.ok) { await sleep(url.startsWith(REGION) ? 3000 : 400); return (await r.text()).replace(/\r?\n/g, " "); } if (r.status === 404) return ""; proc = "HTTP " + r.status; } catch (e) { proc = (e.cause && e.cause.code) || e.message; }
+    if (i < 2) await sleep([2000, 15000][i]);   // druhá pauza delší, krátký výpadek zdroje nemá shodit celý běh
   }
+  console.error(`nestaženo po 3 pokusech: ${url} (${proc})`);   // bez důvodu v logu se výpadek nedá dohledat
   return "";
 }
 // "13. 9. 2026 17:00" / "13. 9. 2026" -> "2026-09-13T17:00" / "2026-09-13"
