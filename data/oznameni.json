@@ -1,4 +1,17 @@
 {
- "aktualizovano": "2026-12-15 23:06",
- "polozky": []
+ "aktualizovano": "2026-12-16 14:24",
+ "polozky": [
+  {
+   "id": "mesto-510647",
+   "nazev": "ODSTÁVKA PITNÉ VODY – OPRAVA HAVARIJNÍHO STAVU",
+   "url": "https://pecky.cz/default/report/510647_odstavka-pitne-vody-oprava-havarijniho-stavu",
+   "zverejneno": "2026-12-16T12:42",
+   "platiPro": "Celé město",
+   "text": "Pečecké služby Z důvodu havárie na vodovodním řadu bude ve čtvrtek 17. 12­. 2026 od 8:00 do přibližně 12:00 hodin dočasně přerušena dodávka pitné vody v části Peček – sever. Odstávka se bude týkat oblasti od podchodu přes Masarykovo náměstí a části Třídy Jana Švermy až k Policii ČR. Omlouváme se za vzniklé komplikace a děkujeme za pochopení.",
+   "od": null,
+   "do": null,
+   "zdroj": "Město Pečky",
+   "videno": "2026-12-16"
+  }
+ ]
 }
