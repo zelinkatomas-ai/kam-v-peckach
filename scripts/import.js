@@ -175,11 +175,15 @@ for (const p of rucni) records.push({ gps: null, ...p });
 const unmapped = {};
 const firmy = [];
 if (rawFirmy) for (const e of rawFirmy.entries) {
-  const ld = (e.detail && e.detail.ld) || e.ld || {};
+  // Detail někdy nese prázdný objekt nebo nabídku akce (@type Offer) bez adresy: pak platí údaje z výpisu.
+  // Když má detail adresu bez ulice, doplní se z výpisu jen to, co výpis má.
+  const dl = e.detail && e.detail.ld, ll = e.ld || {};
+  const maUlici = x => x && x.address && x.address.streetAddress;
+  const ld = maUlici(dl) ? dl : (dl && dl.address) ? { ...dl, ...ll } : ll;
   const addr = ld.address || {};
   const nazev = (e.name || ld.name || "").replace(/\s+/g, " ").trim();
   if (!nazev) continue;
-  const street = addr.streetAddress || "";
+  const street = (addr.streetAddress || "").replace(/^Pečky(,\s*|$)/i, "");   // "Pečky, Velké Chvalovice 122" -> "Velké Chvalovice 122"; samotné "Pečky" není ulice
   const loc = addr.addressLocality || "Pečky";
   const { adresa, psc } = cleanAddress(street ? `${street}, ${loc}` : loc);
   let kategorie = null, podkategorie = [];
@@ -194,7 +198,8 @@ if (rawFirmy) for (const e of rawFirmy.entries) {
     otevreno: parseOpening(ld.openingHours, det.hoursNotes),
     gps: ld.geo ? [+(+ld.geo.latitude).toFixed(6), +(+ld.geo.longitude).toFixed(6)] : null,
     firmyTagy: e.tags, firmyUrl: e.url,
-    zdroj: "Firmy.cz", zkontrolovano: TODAY
+    // datum, kdy se údaje stáhly ze zdroje; den běhu importu by tvrdil ověření, které neproběhlo
+    zdroj: "Firmy.cz", zkontrolovano: (rawFirmy.fetched || "").slice(0, 10) || null
   });
 }
 

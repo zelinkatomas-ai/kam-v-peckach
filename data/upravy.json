@@ -216,7 +216,9 @@
   "podkategorie": [
    "Cukrárna"
   ],
-  "web": "https://www.facebook.com/Cukr%C3%A1rna-Kl%C3%A1ra-1822996701114573"
+  "web": "https://www.facebook.com/Cukr%C3%A1rna-Kl%C3%A1ra-1822996701114573",
+  "skryt": true,
+  "_duvod": "Hlášení čtenáře 2026-12-17. Cukrárna už podle něj neexistuje. Záznam ze starého katalogu města nebyl nikdy ověřen a na stejné adrese (Tř. Jana Švermy 48) uvádí Firmy.cz Pizza Maximo. Zavření není potvrzené z druhého zdroje."
  },
  "pecky-6535": {
   "podkategorie": [
@@ -449,8 +451,12 @@
    ],
    "pozn": "Ordinuje jen v úterý."
   },
-  "zdroj": "pecky.cz, sekce Zdravotnictví",
-  "zkontrolovano": "2026-09-13"
+  "zdroj": "pecky.cz, sekce Zdravotnictví; pevná linka z Firmy.cz",
+  "zkontrolovano": "2026-09-13",
+  "telefony": [
+   "605 409 010",
+   "321 712 868"
+  ]
  },
  "pecky-6493": {
   "kategorie": "Město a instituce",
@@ -688,5 +694,35 @@
   "popis": "Pro obyvatele Peček a Velkých Chvalovic zdarma: elektrospotřebiče, lednice, pračky, bojlery, sporáky, baterie, plast, papír, tetrapaky, sklo, železo, oleje, pneumatiky. Nebezpečný odpad nad 2 kg, stavební suť a zemina podle ceníku; obyvatelé jiných obcí a firmy platí předem v sídle Pečeckých služeb.",
   "zdroj": "pececkesluzby.cz",
   "zkontrolovano": "2026-10-24"
+ },
+ "firmy-13899064": {
+  "skryt": true,
+  "_duvod": "Hlášení čtenáře 2026-12-17. Pobočka je ve Vsetíně (OC Smetanova obchodní galerie, Žerotínova 1269), ověřeno na luxor.cz; Pečky v seznamu poboček Luxoru nejsou. Profil na Firmy.cz je špatně umístěný."
+ },
+ "firmy-2643613": {
+  "skryt": true,
+  "_duvod": "Hlášení čtenáře 2026-12-17. Duplicita záznamu pecky-10044 (Ostrov her a hlavolamů): stejná adresa, telefon i e-mail."
+ },
+ "firmy-2414251": {
+  "skryt": true,
+  "_duvod": "Hlášení čtenáře 2026-12-17. E-shop firmy KKcomp (pecky-6500): web kkshop.cz uvádí stejné IČO 66766621 a stejnou adresu."
+ },
+ "firmy-13293729": {
+  "skryt": true,
+  "_duvod": "Hlášení čtenáře 2026-12-17. Duplicita záznamu pecky-9830 (stejná osoba a adresa), pevná linka přenesena tam."
+ },
+ "firmy-358796": {
+  "nazev": "ZŠ Pečky – detašované pracoviště",
+  "popis": "Detašované pracoviště Základní školy Pečky.",
+  "zdroj": "Firmy.cz; zspecky.webnode.cz",
+  "_duvod": "Hlášení čtenáře 2026-12-17. Není duplicita, ale pracoviště téže školy na čp. 540 s vlastním telefonem a webem (zspecky.webnode.cz: „Detašované pracoviště ZŠ Pečky, příspěvkové organizace“, tel. 321 785 090). ARES zná v Pečkách jednu ZŠ. Popis z Firmy.cz o praktické škole pro 55 žáků vypuštěn jako neověřený."
+ },
+ "firmy-13936956": {
+  "ico": "23528265",
+  "_duvod": "Hlášení čtenáře 2026-12-17. Firma podle ARES existuje a sídlí na uvedené adrese (Bydli Pecky s.r.o., vznik 2025-07-28, aktivní), záznam zůstává."
+ },
+ "firmy-13727016": {
+  "skryt": true,
+  "_duvod": "Dva profily téhož podniku na Firmy.cz (stejný telefon i e-mail, různé adresy). Ponechán novější firmy-13967331; která adresa platí, není ověřeno."
  }
 }

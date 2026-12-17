@@ -10,7 +10,6 @@
   <url><loc>https://kamvpeckach.cz/obchody/jizdni-kola/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://kamvpeckach.cz/obchody/kadernictvi-kosmetika-a-nehty/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://kamvpeckach.cz/obchody/kancelar-a-nabytek/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://kamvpeckach.cz/obchody/knihy-a-papirnictvi/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://kamvpeckach.cz/obchody/krby-kominy-a-topeni/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://kamvpeckach.cz/obchody/kvetinarstvi/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://kamvpeckach.cz/obchody/odevy-a-domacnost/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -49,7 +48,6 @@
   <url><loc>https://kamvpeckach.cz/restaurace-a-obcerstveni/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://kamvpeckach.cz/restaurace-a-obcerstveni/bistro-a-rozvoz/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://kamvpeckach.cz/restaurace-a-obcerstveni/bowling/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://kamvpeckach.cz/restaurace-a-obcerstveni/cukrarna/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://kamvpeckach.cz/restaurace-a-obcerstveni/hospoda-a-bar/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://kamvpeckach.cz/restaurace-a-obcerstveni/kavarna-a-cukrarna/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://kamvpeckach.cz/restaurace-a-obcerstveni/restaurace/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -111,7 +109,6 @@
   <url><loc>https://kamvpeckach.cz/podnik/celestyn-cz/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://kamvpeckach.cz/podnik/centrum-levneho-nakupu-sonya-s-r-o/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://kamvpeckach.cz/podnik/co2shop-cz/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://kamvpeckach.cz/podnik/cukrarna-klara/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://kamvpeckach.cz/podnik/cykloservis-mojzis/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://kamvpeckach.cz/podnik/cerpaci-stanice-eto-corporation/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://kamvpeckach.cz/podnik/ceska-krestanska-akademie/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -191,9 +188,7 @@
   <url><loc>https://kamvpeckach.cz/podnik/karavany-zelenka/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://kamvpeckach.cz/podnik/kenast-s-r-o/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://kamvpeckach.cz/podnik/keramickecentrum-cz/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://kamvpeckach.cz/podnik/kkshop-cz/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://kamvpeckach.cz/podnik/klaro/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://kamvpeckach.cz/podnik/knihkupectvi-luxor/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://kamvpeckach.cz/podnik/kobra-formy-cz-spol-s-r-o/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://kamvpeckach.cz/podnik/kosmetika-make-up-patricie/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://kamvpeckach.cz/podnik/kovo-satek/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -247,9 +242,7 @@
   <url><loc>https://kamvpeckach.cz/podnik/oetech/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://kamvpeckach.cz/podnik/oldrich-svoboda-nastupci-s-r-o/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://kamvpeckach.cz/podnik/ostrov-her-a-hlavolamu/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://kamvpeckach.cz/podnik/ostrovherahlavolamu-cz/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://kamvpeckach.cz/podnik/oto-holy/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://kamvpeckach.cz/podnik/paeddr-nadezda-pacalova/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://kamvpeckach.cz/podnik/paeddr-pacalova-nadezda-logopedie/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://kamvpeckach.cz/podnik/papicar/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://kamvpeckach.cz/podnik/paringstav-s-r-o/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -361,9 +354,8 @@
   <url><loc>https://kamvpeckach.cz/podnik/zakladni-umelecka-skola-pecky/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://kamvpeckach.cz/podnik/zamecnictvi-chabera/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://kamvpeckach.cz/podnik/zamecnictvi-jan-horna-kovove-konstrukce-a-opravy/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://kamvpeckach.cz/podnik/zarijove-akce-zverokruh/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://kamvpeckach.cz/podnik/zpa-a-s-pecky/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://kamvpeckach.cz/podnik/zs-pecky/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://kamvpeckach.cz/podnik/zs-pecky-detasovane-pracoviste/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://kamvpeckach.cz/podnik/zverokruh/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://kamvpeckach.cz/podnik/zzn-polabi-a-s/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://kamvpeckach.cz/vylety/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>

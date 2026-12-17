@@ -3,6 +3,32 @@
 Krátké záznamy: datum, rozhodnutí, důvod, ověření. Nové přidávej nahoru. Záznamy do 2026-10-25 jsou doplněné
 zpětně 2026-12-05 z historie repa a poznámek k projektu.
 
+## D-021 · 2026-12-17 · Hlášení čtenáře: ověřit, pak skrýt přes `upravy.json`
+**Rozhodnutí:** Hlášení z formuláře se před úpravou ověří v nezávislém zdroji (ARES, web podniku, web řetězce).
+Záznam se nemaže, jen skrývá (`skryt` a `_duvod` v `data/upravy.json`). Osm hlášení ze 17. 12. 2026:
+- skryto jako duplicita: Ostrovherahlavolamu.cz, Kkshop.cz (e-shop KKcomp, stejné IČO), druhý záznam logopedie
+  PaedDr. Pácalové (pevná linka přenesena do záznamu z webu města);
+- skryto jako chybné: Knihkupectví LUXOR (pobočka je ve Vsetíně, Firmy.cz má profil špatně umístěný);
+- skryto bez druhého potvrzení: Cukrárna Klára (neověřený záznam ze starého katalogu města, na adrese je Pizza Maximo);
+- přejmenováno: „ZŠ Pečky“ na čp. 540 je detašované pracoviště téže školy, ne duplicita;
+- ponecháno: Bydli Pecky s.r.o. (ARES potvrzuje sídlo, doplněno IČO);
+- „Zářijové AKCE Zvěrokruh“ vyřešila oprava importu (D-020).
+**Důvod:** Hlásí to místní, ale jedno hlášení bez ověření nestačí; skrytí jde vrátit smazáním řádku.
+**Ověření:** `node scripts/import.js` dává 275 záznamů, skryté záznamy nejsou v `docs/data.js` ani na živém webu.
+
+## D-020 · 2026-12-17 · Import z Firmy.cz: adresa a název z výpisu, když je detail nemá
+**Rozhodnutí:** `scripts/import.js` bere strukturovaná data z detailu jen tehdy, když mají ulici. Jinak platí
+údaje z výpisu. Samotné „Pečky“ se nebere jako ulice a „Pečky, Velké Chvalovice 122“ se čte jako
+„Velké Chvalovice 122“.
+**Důvod:** U 13 záznamů nesl detail prázdný objekt nebo nabídku akce (`@type: Offer`). Import pak zahodil ulici,
+telefon i polohu a Zvěrokruh pojmenoval „Zářijové AKCE Zvěrokruh“, takže se nesloučil se záznamem z OC Pečky.
+**Ověření:** 12 záznamům se vrátila ulice s číslem (např. Pema Cyklo, EMERS, čerpací stanice ETO), Zvěrokruh je
+jeden záznam; dva asserty v `scripts/test.js`. Žádné nové stahování, pracuje se s daty staženými dřív (D-019).
+**Datum „ověřeno“:** Import dával záznamům z Firmy.cz dnešní datum, takže web tvrdil „ověřeno 2026-12-05“
+u údajů stažených 13. 9. 2026. Nově se bere datum stažení ze surového souboru (`fetched`).
+**Vedlejší nález:** Mobilní pedikúra Katy má na Firmy.cz dva profily se stejným telefonem a různou adresou.
+Ponechán novější, starší je skrytý; která adresa platí, není ověřeno.
+
 ## D-019 · 2026-12-05 · Firmy.cz: OTEVŘENÉ, čeká na rozhodnutí
 **Zjištění (audit A-06):**
 - `https://www.firmy.cz/robots.txt` povoluje jmenované vyhledávače a končí pravidlem `User-agent: *` /

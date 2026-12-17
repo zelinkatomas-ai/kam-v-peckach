@@ -46,4 +46,7 @@ test("import: slučování nespojuje různé podniky a spojuje tytéž z různý
   assert.strictEqual(najdi(/traficon/i).length, 1);
   assert.strictEqual(p.filter(x => /švermy 342/i.test(x.adresa) && /ZŠ|Základní škola/.test(x.nazev)).length, 1);
   assert.strictEqual(najdi(/ZUŠ|Základní umělecká/).length, 1);
+  // detail z Firmy.cz bez adresy (prázdný objekt, nabídka akce) nesmí přepsat název a adresu z výpisu (D-020)
+  assert.strictEqual(najdi(/zvěrokruh/i).length, 1);
+  assert.match(najdi(/^Pema Cyklo$/)[0].adresa, /\d/);
 });
