@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-17 16:36",
+ "aktualizovano": "2026-12-18 09:36",
  "akce": [
   {
    "id": "mesto-488003",
@@ -29,7 +29,7 @@
    "obrazek": "",
    "zdroj": "Město Pečky",
    "zverejneno": "2026-11-18T08:57",
-   "videno": "2026-12-17"
+   "videno": "2026-12-18"
   },
   {
    "id": "mesto-510097",
@@ -44,37 +44,7 @@
    "obrazek": "https://pecky.cz/files/pecky/attachments/510097/plakatek-divadlo-pro-dospele-18-12-2026-A4.png",
    "zdroj": "Město Pečky",
    "zverejneno": "2026-12-15T11:26",
-   "videno": "2026-12-17"
-  },
-  {
-   "id": "mesto-507439",
-   "url": "https://pecky.cz/default/report/507439_vanocni-bookstart-klubik-kotata",
-   "nazev": "Vánoční Bookstart - Klubík Koťata",
-   "zacatek": "2026-12-15T10:00",
-   "konec": "2026-12-15T12:00",
-   "misto": "Pečky",
-   "obec": "Pečky",
-   "kategorie": [],
-   "popis": "Přijďte si se svými nejmenšími užít kouzelné předvánoční dopoledne do knihovny. Čeká nás pohádka „Oslík a vánoční andělíček“, veselé hry a vánoční tvoření dne 15. 12. 2026 od 10:00 hodin v městské knihovně. Pro rodiče s dětmi do 3 let. Těšíme se na společné chvíle.",
-   "obrazek": "https://pecky.cz/files/pecky/attachments/507439/svetlejsi-0-3.jpeg",
-   "zdroj": "Město Pečky",
-   "zverejneno": "2026-12-04T10:23",
-   "videno": "2026-12-14"
-  },
-  {
-   "id": "mesto-500578",
-   "url": "https://pecky.cz/default/report/500578_vanocni-koncert-dne-15-12-2026-v-zus-pecky",
-   "nazev": "Vánoční koncert dne 15.12.2026 v ZUŠ Pečky",
-   "zacatek": "2026-12-15T17:30",
-   "konec": "2026-12-15T19:00",
-   "misto": "Pečky",
-   "obec": "Pečky",
-   "kategorie": [],
-   "popis": "Přijďte si poslechnout vánoční melodie v podání žáků ZUŠ a nasát vánoční atmosféru.",
-   "obrazek": "https://pecky.cz/files/pecky/attachments/500578/vanocni-koncert-15.12.2026.jpeg",
-   "zdroj": "Město Pečky",
-   "zverejneno": "2026-11-10T13:38",
-   "videno": "2026-12-14"
+   "videno": "2026-12-18"
   },
   {
    "id": "region-736",
@@ -131,23 +101,6 @@
    "videno": "2026-12-17"
   },
   {
-   "id": "region-448",
-   "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/joga-448_121cs2703.html",
-   "nazev": "",
-   "misto": "Komunitní centrum",
-   "kategorie": [
-    "ostatní"
-   ],
-   "obrazek": "",
-   "zacatek": "2026-12-17T18:45",
-   "konec": null,
-   "obec": "Ratenice",
-   "popis": "",
-   "vhodne": [],
-   "zdroj": "Pečecký region",
-   "videno": "2026-12-17"
-  },
-  {
    "id": "mesto-500582",
    "url": "https://pecky.cz/default/report/500582_vanocni-koncert-small-bandu-dne-18-12-2026-v-zus-pecky",
    "nazev": "Vánoční koncert Small Bandu dne 18.12.2026 v ZUŠ Pečky",
@@ -160,7 +113,7 @@
    "obrazek": "https://pecky.cz/files/pecky/attachments/500582/vanocni-koncert-Small-Bandu-18.12.2026.jpeg",
    "zdroj": "Město Pečky",
    "zverejneno": "2026-11-10T13:36",
-   "videno": "2026-12-17"
+   "videno": "2026-12-18"
   },
   {
    "id": "region-2442",
@@ -177,7 +130,7 @@
    "popis": "Dne 19. prosince 2026 se v Místní knihovně v Plaňanech uskuteční loutková pohádka O dvou princích. Úplně malé divadélko pro vás připravilo novou loutkovou pohádku O dvou princích. 19. prosince 2026 od 15:00 v Místní knihovně v Plaňanech. Přijďte si užít kouzelný příběh našich loutek.",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-17"
+   "videno": "2026-12-18"
   },
   {
    "id": "region-883",
@@ -196,7 +149,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-17"
+   "videno": "2026-12-18"
   },
   {
    "id": "region-2177",
@@ -232,7 +185,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-17"
+   "videno": "2026-12-18"
   },
   {
    "id": "region-697",
@@ -249,7 +202,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-17"
+   "videno": "2026-12-18"
   },
   {
    "id": "region-1520",
@@ -266,7 +219,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-17"
+   "videno": "2026-12-18"
   },
   {
    "id": "region-933",
@@ -283,7 +236,7 @@
    "popis": "každou adventní neděli se rozzáří hvězda Cesta světla - Adventní hvězdy v Tatcích Typ: PDF dokument, Velikost: 765.55 kB Cesta světla Adventní hvězdy v Tatcích",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-17"
+   "videno": "2026-12-18"
   },
   {
    "id": "region-823",
@@ -300,7 +253,7 @@
    "popis": "Komunitní centrum Ratenice",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-17"
+   "videno": "2026-12-18"
   },
   {
    "id": "region-446",
@@ -318,7 +271,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-17"
+   "videno": "2026-12-18"
   },
   {
    "id": "region-744",
@@ -336,7 +289,7 @@
    "popis": "Klub přátel Petrova cechu Milčice",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-17"
+   "videno": "2026-12-18"
   },
   {
    "id": "region-474",
@@ -353,7 +306,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-17"
+   "videno": "2026-12-18"
   },
   {
    "id": "region-2445",
@@ -370,7 +323,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-17"
+   "videno": "2026-12-18"
   },
   {
    "id": "region-940",
@@ -387,7 +340,27 @@
    "popis": "Vánoční koncert Typ: PDF dokument, Velikost: 694.42 kB Tož bank - Kaple v Radimi - 28.12.2026.pdf PDF dokument PDF dokument",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-17"
+   "videno": "2026-12-18"
+  },
+  {
+   "id": "region-1521",
+   "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/vanocni-diskoteka-na-lede-1521_249cs1036.html",
+   "nazev": "",
+   "misto": "Sportovní areál Pianka",
+   "kategorie": [
+    "diskotéka",
+    "akce pro celou rodinu",
+    "akce pro děti",
+    "bruslení"
+   ],
+   "obrazek": "http://www.velim.cz/evt_image.php?img=6277&width=500&v=1797524710",
+   "zacatek": "2026-12-29T15:00",
+   "konec": null,
+   "obec": "Velim",
+   "popis": "Vstupné se řídí ceníkem veřejného bruslení.",
+   "vhodne": [],
+   "zdroj": "Pečecký region",
+   "videno": "2026-12-18"
   },
   {
    "id": "region-409",
@@ -404,7 +377,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-17"
+   "videno": "2026-12-18"
   },
   {
    "id": "region-2444",
@@ -421,7 +394,7 @@
    "popis": "Ve středu 30.12.2026 od 17:00 se v Plaňanech uskuteční tradiční vyhánění vánočního ducha. Zveme na tradiční vyhánění vánočního ducha, které se uskuteční ve středu 30. prosince od 17 hodin v kostele Husova sboru v Plaňanech. Čeká nás příjemné posezení u svařeného vína a společné zpívání za doprovodu kytary Ondry Čendy Komárka.",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-17"
+   "videno": "2026-12-18"
   },
   {
    "id": "region-737",
@@ -438,7 +411,24 @@
    "popis": "Sportovní areál Pianka, Hokejová soutěž Velim",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-17"
+   "videno": "2026-12-18"
+  },
+  {
+   "id": "region-448",
+   "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/joga-448_164cs2703.html",
+   "nazev": "",
+   "misto": "Komunitní centrum",
+   "kategorie": [
+    "ostatní"
+   ],
+   "obrazek": "",
+   "zacatek": "2027-01-07T18:45",
+   "konec": null,
+   "obec": "Ratenice",
+   "popis": "",
+   "vhodne": [],
+   "zdroj": "Pečecký region",
+   "videno": "2026-12-18"
   },
   {
    "id": "region-727",
@@ -455,7 +445,7 @@
    "popis": "Myslivecký spolek Pečky",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-17"
+   "videno": "2026-12-18"
   },
   {
    "id": "region-738",
@@ -472,7 +462,7 @@
    "popis": "Sportovní areál Pianka, Hokejová soutěž Velim",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-17"
+   "videno": "2026-12-18"
   },
   {
    "id": "region-545",
@@ -490,7 +480,7 @@
    "popis": "Plné vstupné: 250 Kč",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-17"
+   "videno": "2026-12-18"
   },
   {
    "id": "region-739",
@@ -507,7 +497,7 @@
    "popis": "Sportovní areál Pianka, Hokejová soutěž Velim",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-17"
+   "videno": "2026-12-18"
   },
   {
    "id": "region-546",
@@ -524,7 +514,7 @@
    "popis": "Vstupné dobrovolné",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-17"
+   "videno": "2026-12-18"
   },
   {
    "id": "region-740",
@@ -541,7 +531,7 @@
    "popis": "Sportovní areál Pianka, Hokejová soutěž Velim",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-17"
+   "videno": "2026-12-18"
   },
   {
    "id": "mesto-506142",
@@ -556,7 +546,7 @@
    "obrazek": "https://pecky.cz/files/pecky/attachments/506142/MUZIKALOVY-KOKTEJL.jpeg",
    "zdroj": "Město Pečky",
    "zverejneno": "2026-11-30T17:39",
-   "videno": "2026-12-17"
+   "videno": "2026-12-18"
   },
   {
    "id": "region-2405",
@@ -573,7 +563,7 @@
    "popis": "Dne 20. února 2027 se koná hasičský ples. Hasičský ples se uskuteční 20. února 2027 v kulturním domě v Radimi. Jako každý rok na vás čeká příjemná atmosféra, tanec a zábava pro všechny. Připravena bude i bohatá tombola. Podrobnosti a program akce budou zveřejněny později, proto si nezapomeňte zapsat datum do kalendáře.",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-17"
+   "videno": "2026-12-18"
   }
  ]
 }
