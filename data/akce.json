@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-20 15:42",
+ "aktualizovano": "2026-12-21 10:34",
  "akce": [
   {
    "id": "mesto-502550",
@@ -14,37 +14,7 @@
    "obrazek": "",
    "zdroj": "Město Pečky",
    "zverejneno": "2026-11-18T08:57",
-   "videno": "2026-12-20"
-  },
-  {
-   "id": "mesto-510097",
-   "url": "https://pecky.cz/default/report/510097_zruseni-predstaveni-divadlo-pro-dospele-dne-18-12-2026-z-duvodu-nemoci-v-divadelnim-souboru",
-   "nazev": "Zrušení představení \"Divadlo pro dospělé\" dne 18.12.2026 z důvodu nemoci v divadelním souboru.",
-   "zacatek": "2026-12-14T19:30",
-   "konec": "2026-12-18T20:00",
-   "misto": "Pečky",
-   "obec": "Pečky",
-   "kategorie": [],
-   "popis": "Zrušení představení „Divadlo pro dospělé“ dne 18.12.2026 z důvodu nemoci v divadelním souboru.",
-   "obrazek": "https://pecky.cz/files/pecky/attachments/510097/plakatek-divadlo-pro-dospele-18-12-2026-A4.png",
-   "zdroj": "Město Pečky",
-   "zverejneno": "2026-12-15T11:26",
-   "videno": "2026-12-20"
-  },
-  {
-   "id": "mesto-500582",
-   "url": "https://pecky.cz/default/report/500582_vanocni-koncert-small-bandu-dne-18-12-2026-v-zus-pecky",
-   "nazev": "Vánoční koncert Small Bandu dne 18.12.2026 v ZUŠ Pečky",
-   "zacatek": "2026-12-18T18:00",
-   "konec": "2026-12-18T19:30",
-   "misto": "Pečky",
-   "obec": "Pečky",
-   "kategorie": [],
-   "popis": "Přijďte s námi strávit příjemný předvánoční čas v hřejivé atmosféře plné krásné hudby.",
-   "obrazek": "https://pecky.cz/files/pecky/attachments/500582/vanocni-koncert-Small-Bandu-18.12.2026.jpeg",
-   "zdroj": "Město Pečky",
-   "zverejneno": "2026-11-10T13:36",
-   "videno": "2026-12-18"
+   "videno": "2026-12-21"
   },
   {
    "id": "region-2442",
@@ -202,7 +172,24 @@
    "popis": "Klub přátel Petrova cechu Milčice",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-20"
+   "videno": "2026-12-21"
+  },
+  {
+   "id": "region-1529",
+   "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/betlemske-svetlo-ve-velimi-1529_253cs1036.html",
+   "nazev": "",
+   "misto": "Obec Velim",
+   "kategorie": [
+    "ostatní"
+   ],
+   "obrazek": "http://www.velim.cz/evt_image.php?img=6294&width=500&v=1797786864",
+   "zacatek": "2026-12-23T17:00",
+   "konec": null,
+   "obec": "Velim",
+   "popis": "23. prosince v čase 17:00–19:00 si můžete přijít pro betlémské světlo a na chvíli se zastavit po předvánočním shonu. V evangelickém kostele ve Velimi si můžete přijít pro betlémské světlo.Akce se koná ve středu 23. 12. 2026 v čase 17:00&ndash;19:00.Po předvánočním shonu si tak můžete na chvíli zastavit a naladit se na zítřejší Štědrý den.Pokud si chcete teplý nápoj užít na místě, vezměte si prosím hrnek na čaj či svařák. lucerna s vánočním světlem",
+   "vhodne": [],
+   "zdroj": "Pečecký region",
+   "videno": "2026-12-21"
   },
   {
    "id": "region-548",
@@ -220,7 +207,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-20"
+   "videno": "2026-12-21"
   },
   {
    "id": "region-887",
@@ -237,7 +224,24 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-20"
+   "videno": "2026-12-21"
+  },
+  {
+   "id": "region-1526",
+   "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/koledy-u-jeslicek-1526_250cs1036.html",
+   "nazev": "",
+   "misto": "Obec Velim",
+   "kategorie": [
+    "ostatní"
+   ],
+   "obrazek": "http://www.velim.cz/evt_image.php?img=6291&width=500&v=1797786691",
+   "zacatek": "2026-12-24T16:00",
+   "konec": null,
+   "obec": "Velim",
+   "popis": "Ve čtvrtek 24. 12. 2026 od 16:00 vás zveme na Koledy u jesliček v kostele sv. Vavřince ve Velimi. Od 16:30 bude sloužena vigilie narození Páně.Koledy u jesliček začínají ve čtvrtek 24. 12. 2026 v 16:00 v kostele sv. Vavřince ve Velimi.Srdečně vás zvou pořadatelé k vánočnímu setkání u jesliček a k účasti na večerním programu. jesličky s vánoční atmosférou",
+   "vhodne": [],
+   "zdroj": "Pečecký region",
+   "videno": "2026-12-21"
   },
   {
    "id": "region-2445",
@@ -254,7 +258,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-20"
+   "videno": "2026-12-21"
   },
   {
    "id": "region-940",
@@ -271,7 +275,7 @@
    "popis": "Vánoční koncert Typ: PDF dokument, Velikost: 694.42 kB Tož bank - Kaple v Radimi - 28.12.2026.pdf PDF dokument PDF dokument",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-20"
+   "videno": "2026-12-21"
   },
   {
    "id": "region-1521",
@@ -291,7 +295,7 @@
    "popis": "Vstupné se řídí ceníkem veřejného bruslení.",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-20"
+   "videno": "2026-12-21"
   },
   {
    "id": "region-409",
@@ -308,7 +312,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-20"
+   "videno": "2026-12-21"
   },
   {
    "id": "region-2444",
@@ -325,7 +329,7 @@
    "popis": "Ve středu 30.12.2026 od 17:00 se v Plaňanech uskuteční tradiční vyhánění vánočního ducha. Zveme na tradiční vyhánění vánočního ducha, které se uskuteční ve středu 30. prosince od 17 hodin v kostele Husova sboru v Plaňanech. Čeká nás příjemné posezení u svařeného vína a společné zpívání za doprovodu kytary Ondry Čendy Komárka.",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-20"
+   "videno": "2026-12-21"
   },
   {
    "id": "region-888",
@@ -342,7 +346,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-20"
+   "videno": "2026-12-21"
   },
   {
    "id": "region-446",
@@ -360,7 +364,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-20"
+   "videno": "2026-12-21"
   },
   {
    "id": "region-474",
@@ -377,7 +381,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-20"
+   "videno": "2026-12-21"
   },
   {
    "id": "region-737",
@@ -394,7 +398,7 @@
    "popis": "Sportovní areál Pianka, Hokejová soutěž Velim",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-20"
+   "videno": "2026-12-21"
   },
   {
    "id": "region-448",
@@ -411,7 +415,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-20"
+   "videno": "2026-12-21"
   },
   {
    "id": "region-727",
@@ -428,7 +432,7 @@
    "popis": "Myslivecký spolek Pečky",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-20"
+   "videno": "2026-12-21"
   },
   {
    "id": "region-738",
@@ -445,7 +449,7 @@
    "popis": "Sportovní areál Pianka, Hokejová soutěž Velim",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-20"
+   "videno": "2026-12-21"
   },
   {
    "id": "region-545",
@@ -463,7 +467,7 @@
    "popis": "Plné vstupné: 250 Kč",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-20"
+   "videno": "2026-12-21"
   },
   {
    "id": "region-739",
@@ -480,7 +484,7 @@
    "popis": "Sportovní areál Pianka, Hokejová soutěž Velim",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-20"
+   "videno": "2026-12-21"
   },
   {
    "id": "region-546",
@@ -497,7 +501,7 @@
    "popis": "Vstupné dobrovolné",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-20"
+   "videno": "2026-12-21"
   },
   {
    "id": "region-740",
@@ -514,7 +518,7 @@
    "popis": "Sportovní areál Pianka, Hokejová soutěž Velim",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-20"
+   "videno": "2026-12-21"
   },
   {
    "id": "mesto-506142",
@@ -529,7 +533,7 @@
    "obrazek": "https://pecky.cz/files/pecky/attachments/506142/MUZIKALOVY-KOKTEJL.jpeg",
    "zdroj": "Město Pečky",
    "zverejneno": "2026-11-30T17:39",
-   "videno": "2026-12-20"
+   "videno": "2026-12-21"
   },
   {
    "id": "region-2405",
@@ -546,7 +550,7 @@
    "popis": "Dne 20. února 2027 se koná hasičský ples. Hasičský ples se uskuteční 20. února 2027 v kulturním domě v Radimi. Jako každý rok na vás čeká příjemná atmosféra, tanec a zábava pro všechny. Připravena bude i bohatá tombola. Podrobnosti a program akce budou zveřejněny později, proto si nezapomeňte zapsat datum do kalendáře.",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-20"
+   "videno": "2026-12-21"
   }
  ]
 }
