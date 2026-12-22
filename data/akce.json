@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-21 10:34",
+ "aktualizovano": "2026-12-22 10:14",
  "akce": [
   {
    "id": "mesto-502550",
@@ -14,96 +14,7 @@
    "obrazek": "",
    "zdroj": "Město Pečky",
    "zverejneno": "2026-11-18T08:57",
-   "videno": "2026-12-21"
-  },
-  {
-   "id": "region-2442",
-   "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/loutkova-pohadka-o-dvou-princich-2442_463cs194.html",
-   "nazev": "",
-   "misto": "",
-   "kategorie": [
-    "dětské divadlo"
-   ],
-   "obrazek": "https://www.planany.eu/evt_image.php?img=4409&width=500&v=1796922671",
-   "zacatek": "2026-12-19T15:00",
-   "konec": null,
-   "obec": "Plaňany",
-   "popis": "Dne 19. prosince 2026 se v Místní knihovně v Plaňanech uskuteční loutková pohádka O dvou princích. Úplně malé divadélko pro vás připravilo novou loutkovou pohádku O dvou princích. 19. prosince 2026 od 15:00 v Místní knihovně v Plaňanech. Přijďte si užít kouzelný příběh našich loutek.",
-   "vhodne": [],
-   "zdroj": "Pečecký region",
-   "videno": "2026-12-19"
-  },
-  {
-   "id": "region-883",
-   "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/ratenicka-okynka-883_492cs2703.html",
-   "nazev": "",
-   "misto": "Ratenice",
-   "kategorie": [
-    "akce pro celou rodinu",
-    "akce pro děti",
-    "akce pro veřejnost"
-   ],
-   "obrazek": "http://www.ratenice.cz/evt_image.php?img=3073&width=500&v=1796723430",
-   "zacatek": "2026-12-19T17:00",
-   "konec": null,
-   "obec": "Ratenice",
-   "popis": "",
-   "vhodne": [],
-   "zdroj": "Pečecký region",
-   "videno": "2026-12-19"
-  },
-  {
-   "id": "region-2177",
-   "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/betlemske-svetlo-v-plananech-2177_398cs194.html",
-   "nazev": "Betlémské světlo v Plaňanech",
-   "misto": "",
-   "kategorie": [
-    "slavnost"
-   ],
-   "obrazek": "",
-   "zacatek": "2026-12-19T17:00",
-   "konec": null,
-   "obec": "Plaňany",
-   "popis": "",
-   "vhodne": [],
-   "zdroj": "Pečecký region",
-   "videno": "2026-09-29"
-  },
-  {
-   "id": "region-2436",
-   "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/betlemske-svetlo-2436_462cs194.html",
-   "nazev": "",
-   "misto": "Náměstí Plaňany",
-   "kategorie": [
-    "akce pro děti",
-    "akce pro veřejnost",
-    "videoprojekce"
-   ],
-   "obrazek": "https://www.planany.eu/evt_image.php?img=4406&width=500&v=1796380092",
-   "zacatek": "2026-12-19T17:00",
-   "konec": null,
-   "obec": "Plaňany",
-   "popis": "",
-   "vhodne": [],
-   "zdroj": "Pečecký region",
-   "videno": "2026-12-19"
-  },
-  {
-   "id": "region-697",
-   "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/divadlo-divci-valka-697_195cs3394.html",
-   "nazev": "",
-   "misto": "Kulturní sál OÚ Milčice č.p.32",
-   "kategorie": [
-    "ostatní"
-   ],
-   "obrazek": "https://www.obec-milcice.cz/evt_image.php?img=5323&width=500&v=1789747025",
-   "zacatek": "2026-12-19T18:00",
-   "konec": null,
-   "obec": "Milčice",
-   "popis": "",
-   "vhodne": [],
-   "zdroj": "Pečecký region",
-   "videno": "2026-12-19"
+   "videno": "2026-12-22"
   },
   {
    "id": "region-1520",
@@ -172,7 +83,7 @@
    "popis": "Klub přátel Petrova cechu Milčice",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-21"
+   "videno": "2026-12-22"
   },
   {
    "id": "region-1529",
@@ -189,7 +100,7 @@
    "popis": "23. prosince v čase 17:00–19:00 si můžete přijít pro betlémské světlo a na chvíli se zastavit po předvánočním shonu. V evangelickém kostele ve Velimi si můžete přijít pro betlémské světlo.Akce se koná ve středu 23. 12. 2026 v čase 17:00&ndash;19:00.Po předvánočním shonu si tak můžete na chvíli zastavit a naladit se na zítřejší Štědrý den.Pokud si chcete teplý nápoj užít na místě, vezměte si prosím hrnek na čaj či svařák. lucerna s vánočním světlem",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-21"
+   "videno": "2026-12-22"
   },
   {
    "id": "region-548",
@@ -207,7 +118,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-21"
+   "videno": "2026-12-22"
   },
   {
    "id": "region-887",
@@ -224,7 +135,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-21"
+   "videno": "2026-12-22"
   },
   {
    "id": "region-1526",
@@ -241,7 +152,7 @@
    "popis": "Ve čtvrtek 24. 12. 2026 od 16:00 vás zveme na Koledy u jesliček v kostele sv. Vavřince ve Velimi. Od 16:30 bude sloužena vigilie narození Páně.Koledy u jesliček začínají ve čtvrtek 24. 12. 2026 v 16:00 v kostele sv. Vavřince ve Velimi.Srdečně vás zvou pořadatelé k vánočnímu setkání u jesliček a k účasti na večerním programu. jesličky s vánoční atmosférou",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-21"
+   "videno": "2026-12-22"
   },
   {
    "id": "region-2445",
@@ -258,7 +169,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-21"
+   "videno": "2026-12-22"
   },
   {
    "id": "region-940",
@@ -275,7 +186,7 @@
    "popis": "Vánoční koncert Typ: PDF dokument, Velikost: 694.42 kB Tož bank - Kaple v Radimi - 28.12.2026.pdf PDF dokument PDF dokument",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-21"
+   "videno": "2026-12-22"
   },
   {
    "id": "region-1521",
@@ -295,7 +206,7 @@
    "popis": "Vstupné se řídí ceníkem veřejného bruslení.",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-21"
+   "videno": "2026-12-22"
   },
   {
    "id": "region-409",
@@ -312,7 +223,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-21"
+   "videno": "2026-12-22"
   },
   {
    "id": "region-2444",
@@ -329,7 +240,7 @@
    "popis": "Ve středu 30.12.2026 od 17:00 se v Plaňanech uskuteční tradiční vyhánění vánočního ducha. Zveme na tradiční vyhánění vánočního ducha, které se uskuteční ve středu 30. prosince od 17 hodin v kostele Husova sboru v Plaňanech. Čeká nás příjemné posezení u svařeného vína a společné zpívání za doprovodu kytary Ondry Čendy Komárka.",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-21"
+   "videno": "2026-12-22"
   },
   {
    "id": "region-888",
@@ -346,7 +257,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-21"
+   "videno": "2026-12-22"
   },
   {
    "id": "region-446",
@@ -364,7 +275,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-21"
+   "videno": "2026-12-22"
   },
   {
    "id": "region-474",
@@ -381,7 +292,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-21"
+   "videno": "2026-12-22"
   },
   {
    "id": "region-737",
@@ -398,7 +309,7 @@
    "popis": "Sportovní areál Pianka, Hokejová soutěž Velim",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-21"
+   "videno": "2026-12-22"
   },
   {
    "id": "region-448",
@@ -415,7 +326,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-21"
+   "videno": "2026-12-22"
   },
   {
    "id": "region-727",
@@ -432,7 +343,7 @@
    "popis": "Myslivecký spolek Pečky",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-21"
+   "videno": "2026-12-22"
   },
   {
    "id": "region-738",
@@ -449,7 +360,7 @@
    "popis": "Sportovní areál Pianka, Hokejová soutěž Velim",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-21"
+   "videno": "2026-12-22"
   },
   {
    "id": "region-545",
@@ -467,7 +378,7 @@
    "popis": "Plné vstupné: 250 Kč",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-21"
+   "videno": "2026-12-22"
   },
   {
    "id": "region-739",
@@ -484,7 +395,7 @@
    "popis": "Sportovní areál Pianka, Hokejová soutěž Velim",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-21"
+   "videno": "2026-12-22"
   },
   {
    "id": "region-546",
@@ -501,7 +412,7 @@
    "popis": "Vstupné dobrovolné",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-21"
+   "videno": "2026-12-22"
   },
   {
    "id": "region-740",
@@ -518,7 +429,7 @@
    "popis": "Sportovní areál Pianka, Hokejová soutěž Velim",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-21"
+   "videno": "2026-12-22"
   },
   {
    "id": "mesto-506142",
@@ -533,7 +444,7 @@
    "obrazek": "https://pecky.cz/files/pecky/attachments/506142/MUZIKALOVY-KOKTEJL.jpeg",
    "zdroj": "Město Pečky",
    "zverejneno": "2026-11-30T17:39",
-   "videno": "2026-12-21"
+   "videno": "2026-12-22"
   },
   {
    "id": "region-2405",
@@ -550,7 +461,7 @@
    "popis": "Dne 20. února 2027 se koná hasičský ples. Hasičský ples se uskuteční 20. února 2027 v kulturním domě v Radimi. Jako každý rok na vás čeká příjemná atmosféra, tanec a zábava pro všechny. Připravena bude i bohatá tombola. Podrobnosti a program akce budou zveřejněny později, proto si nezapomeňte zapsat datum do kalendáře.",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-21"
+   "videno": "2026-12-22"
   }
  ]
 }
