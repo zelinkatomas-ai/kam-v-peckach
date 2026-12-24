@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-23 17:17",
+ "aktualizovano": "2026-12-24 10:23",
  "akce": [
   {
    "id": "mesto-502550",
@@ -14,7 +14,7 @@
    "obrazek": "",
    "zdroj": "Město Pečky",
    "zverejneno": "2026-11-18T08:57",
-   "videno": "2026-12-23"
+   "videno": "2026-12-24"
   },
   {
    "id": "region-823",
@@ -32,24 +32,6 @@
    "vhodne": [],
    "zdroj": "Pečecký region",
    "videno": "2026-12-18"
-  },
-  {
-   "id": "region-744",
-   "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/chytani-vanocniho-kapra-a-silvestrovske-uzavreni-rybnika-744_212cs3394.html",
-   "nazev": "",
-   "misto": "Milčický rybník",
-   "kategorie": [
-    "akce pro veřejnost",
-    "rybolov"
-   ],
-   "obrazek": "https://www.obec-milcice.cz/evt_image.php?img=5400&width=500&v=1796145378",
-   "zacatek": "2026-12-23T08:00",
-   "konec": null,
-   "obec": "Milčice",
-   "popis": "Klub přátel Petrova cechu Milčice",
-   "vhodne": [],
-   "zdroj": "Pečecký region",
-   "videno": "2026-12-23"
   },
   {
    "id": "region-1529",
@@ -101,7 +83,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-23"
+   "videno": "2026-12-24"
   },
   {
    "id": "region-1526",
@@ -118,7 +100,7 @@
    "popis": "Ve čtvrtek 24. 12. 2026 od 16:00 vás zveme na Koledy u jesliček v kostele sv. Vavřince ve Velimi. Od 16:30 bude sloužena vigilie narození Páně.Koledy u jesliček začínají ve čtvrtek 24. 12. 2026 v 16:00 v kostele sv. Vavřince ve Velimi.Srdečně vás zvou pořadatelé k vánočnímu setkání u jesliček a k účasti na večerním programu. jesličky s vánoční atmosférou",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-23"
+   "videno": "2026-12-24"
   },
   {
    "id": "region-2445",
@@ -135,7 +117,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-23"
+   "videno": "2026-12-24"
   },
   {
    "id": "region-940",
@@ -152,7 +134,7 @@
    "popis": "Vánoční koncert Typ: PDF dokument, Velikost: 694.42 kB Tož bank - Kaple v Radimi - 28.12.2026.pdf PDF dokument PDF dokument",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-23"
+   "videno": "2026-12-24"
   },
   {
    "id": "region-1521",
@@ -172,7 +154,7 @@
    "popis": "Vstupné se řídí ceníkem veřejného bruslení.",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-23"
+   "videno": "2026-12-24"
   },
   {
    "id": "region-409",
@@ -189,7 +171,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-23"
+   "videno": "2026-12-24"
   },
   {
    "id": "region-2444",
@@ -206,7 +188,25 @@
    "popis": "Ve středu 30.12.2026 od 17:00 se v Plaňanech uskuteční tradiční vyhánění vánočního ducha. Zveme na tradiční vyhánění vánočního ducha, které se uskuteční ve středu 30. prosince od 17 hodin v kostele Husova sboru v Plaňanech. Čeká nás příjemné posezení u svařeného vína a společné zpívání za doprovodu kytary Ondry Čendy Komárka.",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-23"
+   "videno": "2026-12-24"
+  },
+  {
+   "id": "region-744",
+   "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/chytani-vanocniho-kapra-a-silvestrovske-uzavreni-rybnika-744_213cs3394.html",
+   "nazev": "",
+   "misto": "Milčický rybník",
+   "kategorie": [
+    "akce pro veřejnost",
+    "rybolov"
+   ],
+   "obrazek": "https://www.obec-milcice.cz/evt_image.php?img=5400&width=500&v=1796145378",
+   "zacatek": "2026-12-31T14:00",
+   "konec": null,
+   "obec": "Milčice",
+   "popis": "Klub přátel Petrova cechu Milčice",
+   "vhodne": [],
+   "zdroj": "Pečecký region",
+   "videno": "2026-12-24"
   },
   {
    "id": "region-888",
@@ -223,7 +223,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-23"
+   "videno": "2026-12-24"
   },
   {
    "id": "region-446",
@@ -241,7 +241,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-23"
+   "videno": "2026-12-24"
   },
   {
    "id": "region-474",
@@ -258,7 +258,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-23"
+   "videno": "2026-12-24"
   },
   {
    "id": "region-737",
@@ -275,7 +275,7 @@
    "popis": "Sportovní areál Pianka, Hokejová soutěž Velim",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-23"
+   "videno": "2026-12-24"
   },
   {
    "id": "region-448",
@@ -292,7 +292,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-23"
+   "videno": "2026-12-24"
   },
   {
    "id": "region-727",
@@ -309,7 +309,7 @@
    "popis": "Myslivecký spolek Pečky",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-23"
+   "videno": "2026-12-24"
   },
   {
    "id": "region-738",
@@ -326,7 +326,7 @@
    "popis": "Sportovní areál Pianka, Hokejová soutěž Velim",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-23"
+   "videno": "2026-12-24"
   },
   {
    "id": "region-545",
@@ -344,7 +344,7 @@
    "popis": "Plné vstupné: 250 Kč",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-23"
+   "videno": "2026-12-24"
   },
   {
    "id": "region-739",
@@ -361,7 +361,7 @@
    "popis": "Sportovní areál Pianka, Hokejová soutěž Velim",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-23"
+   "videno": "2026-12-24"
   },
   {
    "id": "region-546",
@@ -378,7 +378,7 @@
    "popis": "Vstupné dobrovolné",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-23"
+   "videno": "2026-12-24"
   },
   {
    "id": "region-740",
@@ -395,7 +395,7 @@
    "popis": "Sportovní areál Pianka, Hokejová soutěž Velim",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-23"
+   "videno": "2026-12-24"
   },
   {
    "id": "mesto-506142",
@@ -410,7 +410,7 @@
    "obrazek": "https://pecky.cz/files/pecky/attachments/506142/MUZIKALOVY-KOKTEJL.jpeg",
    "zdroj": "Město Pečky",
    "zverejneno": "2026-11-30T17:39",
-   "videno": "2026-12-23"
+   "videno": "2026-12-24"
   },
   {
    "id": "region-2405",
@@ -427,7 +427,7 @@
    "popis": "Dne 20. února 2027 se koná hasičský ples. Hasičský ples se uskuteční 20. února 2027 v kulturním domě v Radimi. Jako každý rok na vás čeká příjemná atmosféra, tanec a zábava pro všechny. Připravena bude i bohatá tombola. Podrobnosti a program akce budou zveřejněny později, proto si nezapomeňte zapsat datum do kalendáře.",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-23"
+   "videno": "2026-12-24"
   }
  ]
 }
