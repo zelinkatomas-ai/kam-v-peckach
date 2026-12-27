@@ -89,7 +89,13 @@ Záložka Akce zobrazuje nadcházející události. Data jsou v `data/akce.json`
 `akce.js` (generuje `scripts/build.js`). Plní je `scripts/crawl-akce.js` ze dvou zdrojů:
 
 - kalendář akcí Pečeckého regionu (pececkyregion.cz), který sdružuje obce okolo Peček,
-- aktuality města Pečky (pecky.cz), u kterých je vyplněný blok „Událost“ se začátkem a koncem.
+- aktuality města Pečky (pecky.cz), u kterých je vyplněný blok „Událost“ se začátkem a koncem. Seznam aktualit
+  se bere z úvodní stránky města a z jeho kalendáře událostí (pecky.cz/default/events), podrobnosti vždy ze
+  stránky aktuality.
+
+Akci, kterou žádný zdroj nemá (typicky jen na Facebooku pořadatele), lze doplnit ručně přímo do
+`data/akce.json` s `id` začínajícím `rucni-` a vyplněným `zdroj`. Crawler ji nepřepíše a dva dny po konání ji
+sám vyřadí. Facebook se strojově nečte (D-023).
 
 Crawler si pamatuje dříve stažené akce, dokud neskončí, takže se nic neztratí, když aktualita zmizí z úvodní
 strany města. Workflow `.github/workflows/akce.yml` ho spouští každý den ráno a výsledek commitne, takže na

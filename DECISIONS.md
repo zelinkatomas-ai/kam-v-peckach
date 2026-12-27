@@ -3,6 +3,22 @@
 Krátké záznamy: datum, rozhodnutí, důvod, ověření. Nové přidávej nahoru. Záznamy do 2026-10-25 jsou doplněné
 zpětně 2026-12-05 z historie repa a poznámek k projektu.
 
+## D-023 · 2026-12-27 · Kalendář událostí pecky.cz jako další zdroj akcí; Facebook dál nečteme
+**Rozhodnutí:** `crawl-akce.js` čte i kalendář města (`pecky.cz/default/events`, stejné rozhraní, které volá
+stránka kalendáře: `?do=eventCalendar-getEvents&start=…&end=…` v unixových sekundách, jeden požadavek na běh).
+Bere z něj jen odkazy na aktuality s akcí, která ještě neskončila; podrobnosti čte ze stránky aktuality jako dosud.
+Když rozhraní nevrátí seznam, crawler skončí chybou (stejně jako u D-016).
+**Co to přináší:** kalendář obsahuje tytéž aktuality s blokem „Událost“, jaké čteme z úvodní stránky, navíc i ty,
+které z ní už zmizely. Nové pořadatele nepřidává: 27. 12. 2026 v něm byly dvě budoucí akce a obě jsme už měli.
+Koncert Telegraf + Roxor v něm nebyl.
+**Podmínky zdroje:** `pecky.cz/robots.txt` nemá pravidlo pro `User-agent: *`; zakazuje jen jmenované roboty
+(ClaudeBot, Amazonbot, SemrushBot, AhrefsBot a další). Náš skript mezi ně nepatří a posílá jeden požadavek navíc.
+**Facebook – tohle neděláme:** Facebook ani Instagram strojově nečteme: žádný přihlášený prohlížeč, agent,
+automatické snímky obrazovky ani zachytávání interních odpovědí stránky. Vylučuje to `CLAUDE.md`. Akce, které
+jsou jen na Facebooku, doplňujeme ručně (viz README) nebo domluvou s pořadatelem.
+**Ověření:** lokální běh: 11 aktualit z úvodní stránky, 2 akce v kalendáři, 0 navíc, 20 akcí celkem, ruční
+koncert zůstal; testy 4/4.
+
 ## D-022 · 2026-12-27 · Akce bez názvu se nepublikují; koncert Telegraf + Roxor doplněn ručně
 **Zjištění:** pececkyregion.cz změnil mezi 10. a 11. 12. 2026 nadpis akce z `<h3>` na `<h2>`. Crawler názvy
 nenašel a web 16 dní ukazoval akce z regionu bez názvu (17 až 29 karet). Pojistka z D-016 hlídala jen počet akcí.

@@ -1,4 +1,4 @@
-// Stáhne akce z kalendáře Pečeckého regionu a z aktualit města Pečky do data/akce.json.
+// Stáhne akce z kalendáře Pečeckého regionu, z aktualit a z kalendáře událostí města Pečky do data/akce.json.
 // Spouští se denně (GitHub Actions, .github/workflows/akce.yml) nebo ručně:
 //   node scripts/crawl-akce.js
 // Dříve stažené akce, které ještě neskončily, zůstávají v souboru i když už na zdroji nejsou.
@@ -91,8 +91,18 @@ const oznameni = [];
 let aktualitMesta = 0;
 async function mesto() {
   const home = await get(MESTO + "/");
-  const links = [...new Set([...home.matchAll(/href="(\/default\/report\/(\d+)_[^"]*)"/g)].map(m => m[1]))];
-  aktualitMesta = links.length;
+  const zUvodu = [...new Set([...home.matchAll(/href="(\/default\/report\/(\d+)_[^"]*)"/g)].map(m => m[1]))];
+  aktualitMesta = zUvodu.length;
+  // Kalendář událostí města (pecky.cz/default/events) jsou tytéž aktuality s blokem „Událost“, ale i ty, které už
+  // z úvodní stránky zmizely. Bere se z něj jen seznam odkazů, podrobnosti se čtou ze stránky aktuality (D-023).
+  const od = Math.floor(Date.now() / 1000) - 2 * 86400;
+  let kalendar;
+  try { kalendar = JSON.parse(await get(`${MESTO}/default/events?do=eventCalendar-getEvents&start=${od}&end=${od + 400 * 86400}`)); } catch (e) { }
+  if (!Array.isArray(kalendar)) throw new Error("kalendář pecky.cz nevrátil seznam událostí – výpadek, nebo se změnilo jeho rozhraní");
+  const limit = new Date(od * 1000).toISOString().slice(0, 10);
+  const zKalendare = kalendar.filter(e => (e.end || e.start || "").slice(0, 10) >= limit)   // rozhraní vrací i pár starých akcí mimo rozsah
+    .map(e => ((e.url || "").match(/^https:\/\/pecky\.cz(\/default\/report\/\d+_[^?#]*)/) || [])[1]).filter(Boolean);
+  const links = [...new Set([...zUvodu, ...zKalendare])];
   const out = [];
   for (const href of links) {
     const html = await get(MESTO + href);
@@ -120,7 +130,7 @@ async function mesto() {
       zdroj: "Město Pečky", zverejneno: czDate(g(/Zveřejněno:\s*([^<]*)</))
     });
   }
-  console.log(`město: ${links.length} aktualit, ${out.length} s událostí`);
+  console.log(`město: ${zUvodu.length} aktualit z úvodní stránky, ${links.length - zUvodu.length} navíc z kalendáře (${zKalendare.length} v něm), ${out.length} s událostí`);
   return out.filter(e => e.zacatek);
 }
 
