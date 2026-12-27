@@ -3,6 +3,18 @@
 Krátké záznamy: datum, rozhodnutí, důvod, ověření. Nové přidávej nahoru. Záznamy do 2026-10-25 jsou doplněné
 zpětně 2026-12-05 z historie repa a poznámek k projektu.
 
+## D-022 · 2026-12-27 · Akce bez názvu se nepublikují; koncert Telegraf + Roxor doplněn ručně
+**Zjištění:** pececkyregion.cz změnil mezi 10. a 11. 12. 2026 nadpis akce z `<h3>` na `<h2>`. Crawler názvy
+nenašel a web 16 dní ukazoval akce z regionu bez názvu (17 až 29 karet). Pojistka z D-016 hlídala jen počet akcí.
+**Rozhodnutí:** Název se čte z nadpisu libovolné úrovně. Když je víc než polovina akcí z regionu bez názvu,
+crawler skončí chybou a nic nezapíše. Jednotlivá akce bez názvu se nepublikuje.
+**Koncert 27. 12. 2026:** V kalendáři regionu, v aktualitách ani v kalendáři města nebyl; Kulturní středisko ho
+zveřejnilo jen na Facebooku, který strojově nečteme. Doplněn ručně do `data/akce.json` (id `rucni-…`): datum a
+kapely podle roxor-heavy.cz, místo podle Tomáše, čas 20:00 podle plakátu Kulturního střediska, převzatý
+z druhé ruky. Ruční akce v souboru zůstává, crawler ji nepřepíše a po dvou dnech od konání ji sám vyřadí.
+**Ověření:** Po opravě má všech 17 akcí z regionu název; testy 4/4.
+**Zbývá rozhodnout:** akce Kulturního střediska na webu chybí pokaždé, když je město nedá do svého kalendáře.
+
 ## D-021 · 2026-12-17 · Hlášení čtenáře: ověřit, pak skrýt přes `upravy.json`
 **Rozhodnutí:** Hlášení z formuláře se před úpravou ověří v nezávislém zdroji (ARES, web podniku, web řetězce).
 Záznam se nemaže, jen skrývá (`skryt` a `_duvod` v `data/upravy.json`). Osm hlášení ze 17. 12. 2026:

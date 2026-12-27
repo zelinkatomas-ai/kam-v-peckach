@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-27 10:16",
+ "aktualizovano": "2026-12-27 16:44",
  "akce": [
   {
    "id": "mesto-502550",
@@ -17,9 +17,25 @@
    "videno": "2026-12-27"
   },
   {
+   "id": "rucni-2026-12-27-telegraf-roxor",
+   "url": "https://roxor-heavy.cz/front/tour/",
+   "nazev": "Koncert Telegraf + Roxor",
+   "zacatek": "2026-12-27T20:00",
+   "konec": null,
+   "misto": "Kulturní dům",
+   "obec": "Pečky",
+   "kategorie": [
+    "koncert"
+   ],
+   "popis": "",
+   "obrazek": "",
+   "zdroj": "roxor-heavy.cz; čas podle plakátu Kulturního střediska",
+   "videno": "2026-12-27"
+  },
+  {
    "id": "region-940",
    "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/tradicni-vanocni-koncert-kapely-toz-band-940_241cs346.html",
-   "nazev": "",
+   "nazev": "Tradiční vánoční koncert kapely Tož band",
    "misto": "Kaple v Radimi",
    "kategorie": [
     "koncert"
@@ -36,7 +52,7 @@
   {
    "id": "region-1521",
    "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/vanocni-diskoteka-na-lede-1521_249cs1036.html",
-   "nazev": "",
+   "nazev": "Vánoční diskotéka na ledě",
    "misto": "Sportovní areál Pianka",
    "kategorie": [
     "diskotéka",
@@ -56,7 +72,7 @@
   {
    "id": "region-409",
    "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/ohlednuti-se-za-rokem-2026-409_105cs60.html",
-   "nazev": "",
+   "nazev": "Ohlédnutí se za rokem 2026",
    "misto": "Fotbalové hřiště",
    "kategorie": [
     "akce pro veřejnost"
@@ -73,7 +89,7 @@
   {
    "id": "region-2444",
    "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/vyhaneni-vanocniho-ducha-2444_465cs194.html",
-   "nazev": "",
+   "nazev": "Vyhánění vánočního ducha",
    "misto": "",
    "kategorie": [
     "slavnost"
@@ -90,7 +106,7 @@
   {
    "id": "region-744",
    "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/chytani-vanocniho-kapra-a-silvestrovske-uzavreni-rybnika-744_213cs3394.html",
-   "nazev": "",
+   "nazev": "Chytání vánočního kapra a Silvestrovské uzavření rybníka",
    "misto": "Milčický rybník",
    "kategorie": [
     "akce pro veřejnost",
@@ -108,7 +124,7 @@
   {
    "id": "region-888",
    "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/silvestrovsky-lampionovy-pruvod-888_495cs2703.html",
-   "nazev": "",
+   "nazev": "Silvestrovský lampionový průvod",
    "misto": "U Louže-Myslivna",
    "kategorie": [
     "akce pro veřejnost"
@@ -125,7 +141,7 @@
   {
    "id": "region-446",
    "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/anglictina-446_104cs2703.html",
-   "nazev": "",
+   "nazev": "Angličtina",
    "misto": "Komunitní centrum",
    "kategorie": [
     "kurz",
@@ -143,7 +159,7 @@
   {
    "id": "region-474",
    "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/hasici-474_142cs2703.html",
-   "nazev": "",
+   "nazev": "Hasiči",
    "misto": "Komunitní centrum",
    "kategorie": [
     "hasičská soutěž"
@@ -160,7 +176,7 @@
   {
    "id": "region-737",
    "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/4-utkani-milcickych-kojotu-737_208cs3394.html",
-   "nazev": "",
+   "nazev": "4. utkání milčických Kojotů",
    "misto": "Pianka Velim",
    "kategorie": [
     "akce pro veřejnost"
@@ -177,7 +193,7 @@
   {
    "id": "region-448",
    "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/joga-448_164cs2703.html",
-   "nazev": "",
+   "nazev": "Jóga",
    "misto": "Komunitní centrum",
    "kategorie": [
     "ostatní"
@@ -194,7 +210,7 @@
   {
    "id": "region-727",
    "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/myslivecky-ples-727_202cs3394.html",
-   "nazev": "",
+   "nazev": "Myslivecký ples",
    "misto": "Kulturní sál Tatce",
    "kategorie": [
     "ples"
@@ -211,7 +227,7 @@
   {
    "id": "region-738",
    "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/5-utkani-milcickych-kojotu-738_209cs3394.html",
-   "nazev": "",
+   "nazev": "5. utkání milčických Kojotů",
    "misto": "Pianka Velim",
    "kategorie": [
     "hokej"
@@ -228,7 +244,7 @@
   {
    "id": "region-545",
    "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/49-myslivecky-ples-545_131cs3408.html",
-   "nazev": "",
+   "nazev": "49. Myslivecký ples",
    "misto": "Sokolovna Křečhoř",
    "kategorie": [
     "myslivost",
@@ -246,7 +262,7 @@
   {
    "id": "region-739",
    "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/6-utkani-milcickych-kojotu-739_210cs3394.html",
-   "nazev": "",
+   "nazev": "6. utkání milčických Kojotů",
    "misto": "Pianka Velim",
    "kategorie": [
     "hokej"
@@ -263,7 +279,7 @@
   {
    "id": "region-546",
    "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/cvicici-odpoledne-546_133cs3408.html",
-   "nazev": "",
+   "nazev": "Cvičící odpoledne",
    "misto": "Sokolovna Křečhoř",
    "kategorie": [
     "aerobic"
@@ -280,7 +296,7 @@
   {
    "id": "region-740",
    "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/7-utkani-milcickych-kojotu-740_211cs3394.html",
-   "nazev": "",
+   "nazev": "7. utkání milčických Kojotů",
    "misto": "Pianka Velim",
    "kategorie": [
     "hokej"
@@ -312,7 +328,7 @@
   {
    "id": "region-2405",
    "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/hasicsky-ples-2405_454cs194.html",
-   "nazev": "",
+   "nazev": "Hasičský ples",
    "misto": "Kulturní dům Radim",
    "kategorie": [
     "ples"

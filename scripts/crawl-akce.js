@@ -47,7 +47,7 @@ async function region() {
       const g = re => dec((it.match(re) || [])[1]);
       out.push({
         id: "region-" + id, url: REGION + href,
-        nazev: g(/<h3 class="event-action__heading">([^<]*)<\/h3>/),
+        nazev: g(/<h[1-6] class="event-action__heading">([^<]*)<\/h[1-6]>/),   // úroveň nadpisu se mění (2026-12-11 z h3 na h2)
         zacatekText: g(/event-action__row-body--date-start">([^<]*)</),
         misto: g(/event-action__row-body--venue">([^<]*)</),
         kategorie: [...it.matchAll(/<span class="event-action__label">([^<]*)<\/span>/g)].map(m => dec(m[1])),
@@ -57,6 +57,9 @@ async function region() {
     console.log(`region strana ${page}: ${items.length} akcí, ${nove} nových`);
     if (!nove) break;   // stránkování za koncem vrací poslední stranu znovu
   }
+  // Akce bez názvu znamenají změnu HTML. Od 11. do 27. 12. 2026 se tak publikovaly karty bez názvu (D-022).
+  const bezNazvu = out.filter(e => !e.nazev).length;
+  if (bezNazvu > out.length / 2) throw new Error(`pececkyregion.cz: ${bezNazvu} z ${out.length} akcí bez názvu – změnilo se HTML kalendáře`);
   for (const e of out) {
     const html = await get(e.url);
     const body = (html.match(/<div class="module_content event-detail[\s\S]*?<div class="event-detail__content">([\s\S]*?)(Podrobnosti o vložení záznamu|<footer|$)/) || [])[1] || "";
@@ -77,7 +80,7 @@ async function region() {
     e.zdroj = "Pečecký region";
     delete e.zacatekText;
   }
-  return out.filter(e => e.zacatek);
+  return out.filter(e => e.zacatek && e.nazev);
 }
 
 // ---------- aktuality města ----------
@@ -132,7 +135,7 @@ async function mesto() {
   const byId = new Map(prev.map(e => [e.id, e]));
   for (const e of fresh) byId.set(e.id, { ...(byId.get(e.id) || {}), ...e, videno: new Date().toISOString().slice(0, 10) });
   const limit = new Date(Date.now() - 2 * 86400000).toISOString().slice(0, 10);
-  const akce = [...byId.values()].filter(e => (e.konec || e.zacatek).slice(0, 10) >= limit).sort((a, b) => a.zacatek.localeCompare(b.zacatek));
+  const akce = [...byId.values()].filter(e => e.nazev && (e.konec || e.zacatek).slice(0, 10) >= limit).sort((a, b) => a.zacatek.localeCompare(b.zacatek));
   fs.writeFileSync(OUT, JSON.stringify({ aktualizovano: new Date().toISOString().slice(0, 16).replace("T", " "), akce }, null, 1), "utf8");
   console.log(`hotovo: ${akce.length} akcí (${fresh.length} nově staženo, ${n} požadavků) -> ${OUT}`);
 
