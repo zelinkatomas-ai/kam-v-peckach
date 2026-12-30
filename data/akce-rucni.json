@@ -1,0 +1,5 @@
+{
+ "_popis": "Ručně ověřené akce a ruční úpravy stažených akcí. Crawler tento soubor nepřepisuje. Repozitář je veřejný: soukromé kontakty odesílatelů sem nepatří. Postup a příklad jsou v README, sekce Akce.",
+ "akce": [],
+ "upravy": {}
+}

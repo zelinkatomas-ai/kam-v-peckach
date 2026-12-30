@@ -3,6 +3,24 @@
 Krátké záznamy: datum, rozhodnutí, důvod, ověření. Nové přidávej nahoru. Záznamy do 2026-10-25 jsou doplněné
 zpětně 2026-12-05 z historie repa a poznámek k projektu.
 
+## D-027 · 2026-12-30 · Ruční akce a úpravy ve vlastním souboru; tipy přes stávající formulář
+**Rozhodnutí:** Ručně ověřené akce a úpravy stažených akcí (zrušení, oprava, skrytí) jsou v
+`data/akce-rucni.json`. Crawler ten soubor nečte ani nepřepisuje; s ostatními akcemi ho skládá až build
+(`scripts/akce.js`). Ruční akce musí mít `zdroj` a `overeno`, jinak build skončí chybou. Když má ruční akce
+stejný den a název jako stažená, zůstane jen ruční. Akce může odkazovat na místo z katalogu (`podnik`), pak je
+vidět i na kartě toho místa.
+**Důvod:** Dosud se ruční akce vpisovala do `data/akce.json`, který přepisuje crawler, takže oprava nebo zrušení
+stažené akce by další import smazal.
+**Příjem tipů:** tlačítko „Poslat akci nebo změnu“ na úvodní stránce a v Akcích posílá zprávu stejnou cestou jako
+hlášení změn (D-007). Nic se nezveřejňuje samo: tip se ověří u pořadatele a zapíše ručně. Odkaz vložený do
+formuláře se nikam nestahuje.
+**Soukromí:** Repozitář je veřejný. Kontakt odesílatele a původní zpráva zůstávají v e-mailu, do repa jde jen to,
+co má být na webu. Klíče začínající `_` se na web nedostanou, ale v repu vidět jsou, takže ani tam soukromé
+údaje nepatří.
+**Kontrola při buildu:** build vypíše „Ke kontrole“ (stará data, žádná akce v Pečkách na 14 dní, oznámení
+s uplynulým termínem, dlouho neověřená ruční akce, prošlé výjimky), v GitHub Actions i do souhrnu běhu.
+**Ověření:** test (ruční akce, zrušení, duplicita, chybějící zdroj); náhled se zkušební akcí, která se necommitovala.
+
 ## D-026 · 2026-12-30 · Výjimky otevírací doby mají přednost před týdenním rozvrhem
 **Zjištění:** Knihovna se 30. 12. 2026 ve 13:00 ukazovala jako otevřená (středa 12–16), ačkoli má od 23. 12. do
 3. 1. zavřeno. Stav „otevřeno teď“ vycházel jen z týdenního rozvrhu a z hodin prohlížeče.

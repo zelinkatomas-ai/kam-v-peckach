@@ -113,3 +113,30 @@ test("aplikace: jméno L patří mapě (Leaflet), logika se jmenuje LG", () => {
   assert.ok(!/\b(const|let|var)\s+L\s*=/.test(html));
   assert.ok(html.includes("const LG = window.PECKY_LOGIKA;"));
 });
+
+test("akce: ruční akce, zrušení a oprava přežijí import; duplicitní zdroj nepřidá druhou akci", () => {
+  const { slozAkce, keKontrole } = require("./akce.js");
+  const stazene = [
+    { id: "region-1", nazev: "Dětský karneval", zacatek: "2027-02-06T15:00", obec: "Pečky", zdroj: "Pečecký region" },
+    { id: "region-2", nazev: "Ples hasičů", zacatek: "2027-02-13T20:00", obec: "Ratenice", zdroj: "Pečecký region" },
+    { id: "mesto-3", nazev: "Muzikálový koktejl", zacatek: "2027-02-13T19:00", obec: "Pečky", zdroj: "Město Pečky" }];
+  const rucni = { akce: [{ id: "rucni-karneval", nazev: "Dětský  karneval", zacatek: "2027-02-06T15:30", obec: "Pečky", misto: "Kulturní středisko", podnik: "p1",
+      zdroj: "pořadatel", overeno: "2027-01-20", _poznamka: "volal jsem pořadateli" }],
+    upravy: { "region-2": { zruseno: true, poznamka: "Zrušeno pro nemoc.", _duvod: "e-mail pořadatele" }, "mesto-3": { skryt: true } } };
+  const out = slozAkce(stazene, rucni, [{ id: "p1" }]);
+  assert.deepStrictEqual(out.map(a => a.id), ["rucni-karneval", "region-2"]);   // karneval jen jednou, skrytá akce pryč
+  assert.strictEqual(out[1].zruseno, true); assert.strictEqual(out[1].poznamka, "Zrušeno pro nemoc.");
+  assert.ok(!JSON.stringify(out).includes("volal jsem") && !JSON.stringify(out).includes("_duvod"), "poznámky s podtržítkem nejdou na web");
+  // chybějící zdroj nebo neznámé místo zastaví build dřív, než se cokoli zveřejní
+  assert.throws(() => slozAkce([], { akce: [{ id: "rucni-x", nazev: "X", zacatek: "2027-02-06", obec: "Pečky", overeno: "2027-01-01" }] }, []), /nemá pole zdroj/);
+  assert.throws(() => slozAkce([], { akce: [{ ...rucni.akce[0], podnik: "neni" }] }, [{ id: "p1" }]), /neznámý podnik/);
+  const k = keKontrole({ akce: out, aktualizovano: "2027-01-01 03:20", oznameni: [], podniky: [{ nazev: "Knihovna", vyjimky: [{ od: "2026-12-23", do: "2027-01-03" }] }], rucni }, "2027-01-10", Date.parse("2027-01-10T10:00:00Z"));
+  assert.ok(k.some(x => /36 hodin/.test(x)) && k.some(x => /Výjimka otevírací doby/.test(x)) && k.some(x => /žádná akce přímo v Pečkách/.test(x)));
+});
+
+test("sociální sítě se strojově nečtou: žádný skript na ně neposílá požadavky", () => {
+  for (const f of fs.readdirSync(__dirname).filter(f => f.endsWith(".js") && f !== "test.js")) {
+    const src = fs.readFileSync(path.join(__dirname, f), "utf8");
+    assert.ok(!/fetch\([^)]*(facebook|instagram|fbcdn)/i.test(src) && !/https?:\/\/[^"'`\s]*(facebook|instagram|fbcdn)\.[a-z]+/i.test(src), f);
+  }
+});

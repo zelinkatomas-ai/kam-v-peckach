@@ -97,9 +97,27 @@ Záložka Akce zobrazuje nadcházející události. Data jsou v `data/akce.json`
   se bere z úvodní stránky města a z jeho kalendáře událostí (pecky.cz/default/events), podrobnosti vždy ze
   stránky aktuality.
 
-Akci, kterou žádný zdroj nemá (typicky jen na Facebooku pořadatele), lze doplnit ručně přímo do
-`data/akce.json` s `id` začínajícím `rucni-` a vyplněným `zdroj`. Crawler ji nepřepíše a dva dny po konání ji
-sám vyřadí. Facebook se strojově nečte (D-023).
+Akci, kterou žádný zdroj nemá (typicky jen na Facebooku pořadatele), a zrušení nebo opravu stažené akce zapište
+do `data/akce-rucni.json`. Crawler ten soubor nepřepisuje, s ostatními akcemi ho skládá až build (D-027):
+
+```json
+{
+ "akce": [{
+  "id": "rucni-2027-02-06-karneval", "nazev": "Dětský karneval", "zacatek": "2027-02-06T15:00", "konec": null,
+  "misto": "Kulturní středisko", "obec": "Pečky", "podnik": "id místa z katalogu, nepovinné",
+  "kategorie": ["akce pro děti"], "popis": "", "url": "https://…", "zdroj": "pořadatel", "overeno": "2027-01-20"
+ }],
+ "upravy": { "region-123": { "zruseno": true, "poznamka": "Zrušeno pro nemoc.", "_duvod": "e-mail pořadatele 2. 2." } }
+}
+```
+
+Povinné jsou `id` (začíná `rucni-`), `nazev`, `zacatek`, `obec`, `zdroj` a `overeno`. V `upravy` lze stažené akci
+přepsat libovolné pole, označit ji `zruseno` nebo ji skrýt (`skryt: true`). Soukromé kontakty odesílatelů do
+souboru nepatří, repozitář je veřejný. Proběhlé ruční akce je potřeba občas smazat ručně. Facebook se strojově
+nečte (D-023).
+
+Tipy od čtenářů a pořadatelů chodí z tlačítka „Poslat akci nebo změnu“ e-mailem jako hlášení změn. Zveřejňují se
+až po ověření u pořadatele. Na konci buildu se vypíše seznam „Ke kontrole“.
 
 Crawler si pamatuje dříve stažené akce, dokud neskončí, takže se nic neztratí, když aktualita zmizí z úvodní
 strany města. Workflow `.github/workflows/akce.yml` ho spouští každý den ráno a výsledek commitne, takže na

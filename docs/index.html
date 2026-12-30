@@ -283,6 +283,7 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
         <option value="už neexistuje">Podnik už neexistuje</option>
         <option value="chybí tu">Chybí tu podnik nebo služba</option>
         <option value="jiné">Jiné</option>
+        <option value="akce" hidden>Akce</option>
       </select>
     </label>
     <label>Správně to má být
@@ -291,6 +292,7 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
     <label>Váš kontakt, nepovinné
       <input name="kontakt" id="reportKontakt" type="text" autocomplete="email" placeholder="e-mail nebo telefon, kdybychom se chtěli zeptat">
     </label>
+    <p class="about">Kontakt nezveřejňujeme, slouží jen k ověření. Zprávu doručuje služba Formspree na e-mail provozovatele webu.</p>
     <div class="btns"><span class="status" id="reportStatus"></span><button type="button" class="btn" id="reportCancel">Zavřít</button><button type="submit" class="btn primary" id="reportSend">Odeslat</button></div>
   </form>
 </dialog>
@@ -358,6 +360,7 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
     }).join("");
     return vyj + `<div class="hours"><table>${rows}</table>${h.pozn?`<div class="desc">${esc(h.pozn)}</div>`:""}</div>`;
   }
+  const uMista = p => { const t = today(), v = AK.filter(a => a.podnik === p.id && !a.zruseno && (a.konec||a.zacatek).slice(0,10) >= t).slice(0,3); return v.length ? `<p class="desc"><strong>Nejbližší akce:</strong> ${v.map(a => `<a href="/?akce#a${esc(a.id)}">${dm(a.zacatek)} ${esc(a.nazev)}</a>`).join(", ")}</p>` : ""; };
   function card(p){
     const open = isOpenNow(p);
     const chips = (p.podkategorie||[]).map(s=>`<span class="chip">${esc(s)}</span>`).join("")
@@ -378,6 +381,7 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
       ${p.adresa?`<div class="addr">${esc(p.adresa)}<a href="${mapLink(p)}" target="_blank" rel="noopener">mapa ↗</a></div>`:""}
       ${rows?`<dl class="contacts">${rows}</dl>`:""}
       ${hoursHtml(p)}
+      ${uMista(p)}
       ${p.popis?`<p class="desc">${esc(p.popis)}</p>`:""}
       <div class="foot"><span>zdroj: ${esc(p.zdroj||"")}${p.zkontrolovano?`, ověřeno ${esc(p.zkontrolovano)}`:""}${p.firmyUrl?` · <a href="${esc(p.firmyUrl)}" target="_blank" rel="noopener">Firmy.cz ↗</a>`:""}</span>${report}</div>
     </article>`;
@@ -429,24 +433,27 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
   });
 
   // ---- hlášení změn ----
-  const dlg = $("#reportDlg"); let reportOf = null;
-  function openReport(p){
-    reportOf = p;
-    $("#reportTitle").textContent = p ? "Nahlásit změnu" : "Přidat podnik nebo službu";
-    $("#reportAbout").textContent = p ? `${p.nazev}${p.adresa ? ", " + p.adresa : ""}` : "Napište název, adresu, kontakt a otevírací dobu. Zařadíme to během několika dnů.";
-    $("#reportTyp").value = p ? "otevírací doba" : "chybí tu"; $("#reportTyp").parentElement.hidden = !p;
+  const dlg = $("#reportDlg"); let reportOf = null, reportAkce = false;
+  function openReport(p, akce){
+    reportOf = p; reportAkce = !!akce;
+    $("#reportTitle").textContent = akce ? "Poslat akci nebo změnu" : p ? "Nahlásit změnu" : "Přidat podnik nebo službu";
+    $("#reportAbout").textContent = akce ? "Napište název, den a čas, místo, pořadatele a odkaz, kde je akce zveřejněná. Stejně nám dejte vědět o zrušení nebo přesunu. Zveřejníme po ověření u pořadatele."
+      : p ? `${p.nazev}${p.adresa ? ", " + p.adresa : ""}` : "Napište název, adresu, kontakt a otevírací dobu. Zařadíme to během několika dnů.";
+    $("#reportTyp").value = akce ? "akce" : p ? "otevírací doba" : "chybí tu"; $("#reportTyp").parentElement.hidden = !p;
+    $("#reportText").placeholder = akce ? "Třeba: Dětský karneval, sobota 6. 2. od 15:00, sokolovna, pořádá Sokol Pečky, vstupné 50 Kč, odkaz…" : "Napište, co jste zjistili. Třeba: v sobotu mají zavřeno, nové číslo je 777 123 456.";
     $("#reportText").value = ""; $("#reportStatus").textContent = ""; $("#reportSend").disabled = false;
     dlg.showModal(); $("#reportText").focus();
   }
   document.addEventListener("click", e => { const b = e.target.closest("[data-report]"); if(!b) return; openReport(P.find(x => String(x.id) === b.dataset.report)); });
+  document.addEventListener("click", e => { if(e.target.closest("[data-poslat-akci]")) openReport(null, true); });
   $("#reportCancel").addEventListener("click", () => dlg.close());
   $("#reportForm").addEventListener("submit", async e => {
     e.preventDefault();
     const payload = {
-      zaznam: reportOf ? `${reportOf.nazev} (${reportOf.id})` : "nový záznam",
+      zaznam: reportAkce ? "akce" : reportOf ? `${reportOf.nazev} (${reportOf.id})` : "nový záznam",
       typ: $("#reportTyp").value, zprava: $("#reportText").value.trim(), kontakt: $("#reportKontakt").value.trim(),
       odkaz: reportOf ? new URL("#p" + reportOf.id, location).toString() : location.toString(),
-      _subject: `Kam v Pečkách – ${reportOf ? "změna: " + reportOf.nazev : "nový záznam"}`
+      _subject: `Kam v Pečkách – ${reportAkce ? "akce" : reportOf ? "změna: " + reportOf.nazev : "nový záznam"}`
     };
     if(!payload.zprava) return;
     const st = $("#reportStatus"), btn = $("#reportSend");
@@ -497,14 +504,16 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
   function akceCard(a, compact){
     const hasTime = a.zacatek.length > 10 && !(a.zacatek.endsWith("T00:00") && a.konec && a.konec.slice(0,10)!==a.zacatek.slice(0,10));
     const end = a.konec ? (a.konec.slice(0,10)!==a.zacatek.slice(0,10) ? `do ${+a.konec.slice(8,10)}. ${+a.konec.slice(5,7)}.` : (a.konec.length>10 ? `do ${a.konec.slice(11)}` : "")) : "";
-    const kde = [a.misto && a.misto!==a.obec && `<span>${esc(a.misto)}</span>`, a.obec && `<span class="obec">${esc(a.obec)}</span>`].filter(Boolean).join(" · ");
+    const pm = a.podnik && P.find(p => p.id === a.podnik);
+    const kde = [a.misto && a.misto!==a.obec && (pm && pm.slug ? `<a href="/podnik/${esc(pm.slug)}/">${esc(a.misto)}</a>` : `<span>${esc(a.misto)}</span>`), a.obec && `<span class="obec">${esc(a.obec)}</span>`].filter(Boolean).join(" · ");
     const chips = (a.kategorie||[]).map(k=>`<span class="chip">${esc(k)}</span>`).join("");
     return `<article class="ev" id="a${esc(a.id)}">
       <div class="time">${hasTime ? esc(a.zacatek.slice(11)) : "celý den"}${end?`<small>${esc(end)}</small>`:""}</div>
-      <div><h3>${a.url?`<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.nazev)}</a>`:esc(a.nazev)}</h3>${kde?`<div class="where">${kde}${compact?` · <span>${esc(fmtCz(a.zacatek.slice(0,10)))}</span>`:""}</div>`:""}</div>
+      <div><h3>${a.zruseno?`<span class="chip hours-closed">zrušeno</span> `:""}${a.url?`<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.nazev)}</a>`:esc(a.nazev)}</h3>${kde?`<div class="where">${kde}${compact?` · <span>${esc(fmtCz(a.zacatek.slice(0,10)))}</span>`:""}</div>`:""}</div>
+      ${a.poznamka?`<p class="desc"><strong>${esc(a.poznamka)}</strong></p>`:""}
       ${a.popis && !compact?`<p class="desc">${esc(a.popis)}</p>`:""}
       ${chips && !compact?`<div class="chips">${chips}</div>`:""}
-      <div class="foot"><span>zdroj: ${esc(a.zdroj||"")}</span><span class="acts"><button type="button" data-link="a${esc(a.id)}" title="Zkopírovat odkaz">Odkaz</button><a href="${gcal(a)}" target="_blank" rel="noopener">Přidat do kalendáře</a></span></div>
+      <div class="foot"><span>zdroj: ${esc(a.zdroj||"")}${a.overeno?`, ověřeno ${esc(a.overeno)}`:""}</span><span class="acts"><button type="button" data-link="a${esc(a.id)}" title="Zkopírovat odkaz">Odkaz</button><a href="${gcal(a)}" target="_blank" rel="noopener">Přidat do kalendáře</a></span></div>
     </article>`;
   }
   function renderAkce(){
@@ -512,7 +521,7 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
     $("#count").textContent = `${list.length} akcí`;
     const el = $("#list");
     if(!list.length){ el.innerHTML = `<div class="empty">${AK.length ? "V tomto období nic není. Zkuste delší období nebo okolí Peček." : "Akce se zatím nestáhly."}</div>`; return; }
-    el.innerHTML = akceByDay(list);
+    el.innerHTML = akceByDay(list) + `<div class="cal"><button type="button" class="btn" data-poslat-akci>Poslat akci nebo změnu</button></div>`;
   }
   // seznam akcí seskupený po dnech s nadpisem dne (dnes / zítra)
   function akceByDay(list){
@@ -623,10 +632,11 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
     const tydenAkce = budouci.filter(a => a.zacatek.slice(0,10) <= lim7).sort((a,b)=>a.zacatek.localeCompare(b.zacatek));
     const tMistni = tydenAkce.filter(jePecky), tOkoli = tydenAkce.filter(a => !jePecky(a));
     const zmeny = P.filter(p => LG.vyjimka(p, t)).map(p => { const v = LG.vyjimka(p, t); return `<article class="notice"><h3><a href="${p.slug ? `/podnik/${esc(p.slug)}/` : `/?podniky#p${esc(p.id)}`}">${esc(p.nazev)}</a></h3><p><strong>Do ${dm(v.do)} ${esc(vyjStav(v))}.</strong> ${esc(v.text||"")}</p><div class="meta">${vyjZdroj(v)}</div></article>`; }).join("");
+    const stareAkce = !(Date.now() - Date.parse((A.aktualizovano||"").replace(" ","T")+"Z") < 48*3600000);
     const hTyden = (`<section class="prak" id="tyden"><h2 class="group-h">Tento týden v Pečkách</h2>${zmeny}
       ${tMistni.length ? akceByDay(tMistni) : `<div class="empty" style="padding:16px 0">V Pečkách na příštích sedm dní žádnou akci nemáme.</div>`}
       ${tOkoli.length ? `<h2 class="group-h" style="margin-top:26px">Kousek za Pečkami</h2>${akceByDay(tOkoli)}` : ""}
-      <div class="cal"><a class="btn" href="/?akce">Všechny akce (${budouci.length})</a><span class="muted">Z kalendáře Pečeckého regionu a aktualit města, staženo ${esc(A.aktualizovano||"")}.</span></div></section>`);
+      <div class="cal"><a class="btn" href="/?akce">Všechny akce (${budouci.length})</a><button type="button" class="btn" data-poslat-akci>Poslat akci nebo změnu</button><span class="muted">Z kalendáře Pečeckého regionu a aktualit města, staženo ${esc(A.aktualizovano||"")}.${stareAkce ? " Data jsou starší než dva dny, akce si ověřte u pořadatele." : ""}</span></div></section>`);
     // svoz: nejbližší termíny pro všechny části města v jedné tabulce
     const nextOf = (z, dr) => (sv.dny[z][dr]||[]).find(d=>d>=t);
     const cell = d => { if(!d) return `<td>–</td>`; const rel = relDay(d); return `<td><strong>${esc(fmtCz(d))}</strong><small class="${rel==="dnes"||rel==="zítra"?"soon":""}">${esc(rel)}</small></td>`; };

@@ -15,9 +15,14 @@ console.log(`data.js: ${data.podniky.length} záznamů, ${(fs.statSync(out).size
 // akce.js z data/akce.json (plní scripts/crawl-akce.js)
 const akceSrc = path.join(__dirname, "..", "data", "akce.json");
 const akceOut = path.join(__dirname, "..", "docs", "akce.js");
-const akce = fs.existsSync(akceSrc) ? JSON.parse(fs.readFileSync(akceSrc, "utf8")) : { aktualizovano: "", akce: [] };
-fs.writeFileSync(akceOut, "// Generováno skriptem scripts/build.js z data/akce.json – neupravovat ručně.\nwindow.PECKY_AKCE = " + JSON.stringify(akce) + ";\n", "utf8");
-console.log(`akce.js: ${akce.akce.length} akcí`);
+const { slozAkce, keKontrole } = require("./akce.js");
+const stazene = fs.existsSync(akceSrc) ? JSON.parse(fs.readFileSync(akceSrc, "utf8")) : { aktualizovano: "", akce: [] };
+// ručně ověřené akce a úpravy stažených (zrušení, oprava) z data/akce-rucni.json
+const rucniSrc = path.join(__dirname, "..", "data", "akce-rucni.json");
+const rucni = fs.existsSync(rucniSrc) ? JSON.parse(fs.readFileSync(rucniSrc, "utf8")) : {};
+const akce = { aktualizovano: stazene.aktualizovano, akce: slozAkce(stazene.akce, rucni, data.podniky) };
+fs.writeFileSync(akceOut, "// Generováno skriptem scripts/build.js z data/akce.json a data/akce-rucni.json – neupravovat ručně.\nwindow.PECKY_AKCE = " + JSON.stringify(akce) + ";\n", "utf8");
+console.log(`akce.js: ${akce.akce.length} akcí, z toho ${(rucni.akce || []).length} ručních`);
 
 // vylety.js z data/vylety.json (ručně udržovaný seznam míst)
 const vylSrc = path.join(__dirname, "..", "data", "vylety.json");
@@ -36,3 +41,9 @@ const prakticke = fs.existsSync(prSrc) ? buildPrakticke(JSON.parse(fs.readFileSy
 const pages = buildPages(data, akce, vyl, prakticke);
 fs.writeFileSync(out, "// Generováno skriptem scripts/build.js z data/podniky.json – neupravovat ručně.\nwindow.PECKY_DATA = " + JSON.stringify(data) + ";\n", "utf8");
 console.log(`podstránky: ${pages.pages} adres v sitemap.xml`);
+
+// co má zkontrolovat člověk: do konzole a v GitHub Actions i do souhrnu běhu
+const { praha } = require("../docs/logika.js");
+const kontrola = keKontrole({ akce: akce.akce, aktualizovano: akce.aktualizovano, oznameni: prakticke ? prakticke.oznameni.polozky : [], podniky: data.podniky, rucni }, praha().iso);
+console.log(kontrola.length ? "Ke kontrole:\n" + kontrola.map(x => "  - " + x).join("\n") : "Ke kontrole: nic.");
+if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, "### Ke kontrole\n" + (kontrola.map(x => "- " + x).join("\n") || "Nic.") + "\n");
