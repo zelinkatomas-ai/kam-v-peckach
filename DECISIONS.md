@@ -15,8 +15,10 @@ nevyřadil jen kvůli tomu, že má narozeniny na jaře. S novým rozvrhem se č
 **Kde věk chybí:** kroužek pro děti se nabízí všem do 17 let, kroužek pro dospělé všem od 18, kroužek pro
 děti i dospělé vždy. Na stránce je to napsané pod filtrem. Důvod: filtr nemá schovat kroužek, o kterém nevíme,
 že se nehodí.
-**Co filtr neumí:** nepamatuje si výběr v adrese (nejde sdílet odkaz na „pondělí, 6 let“) a část Bez zveřejněného
-rozvrhu neskrývá.
+**Co filtr neumí:** část Bez zveřejněného rozvrhu neskrývá.
+**Doplněno týž den:** výběr se zapisuje do adresy (`/krouzky/?den=po&vek=6`, dny bez diakritiky: po, ut, st, ct, pa,
+ne; dospělí jsou `vek=18`), takže jde odkaz sdílet. Neznámá hodnota v adrese se ignoruje. Kanonická adresa stránky
+zůstává `/krouzky/`.
 **Ověření:** test rozsahu věku a kontroly dat; náhled na 375 px a na desktopu (pondělí + 6 let, 2 roky, neděle +
 dospělí, zrušení filtru), konzole bez chyb.
 

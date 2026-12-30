@@ -70,7 +70,33 @@ button.btn{background:none;cursor:pointer;margin:0}
 footer .cats{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;padding:0;list-style:none}
 `;
 
-const SKRIPT_KROUZKY = "<script>\n(function () {\n  var f = document.getElementById(\"filtr\"), stav = document.getElementById(\"filtr-stav\"), karty = document.querySelectorAll(\"li.card[id^=k-]\");\n  f.hidden = false;\n  function pouzij() {\n    var den = f.den.value, vek = +f.vek.value, n = 0;\n    karty.forEach(function (c) {\n      var ok = 0;\n      c.querySelectorAll(\".terminy li\").forEach(function (t) {\n        var v = (!den || t.dataset.dny.split(\" \").indexOf(den) > -1) && (!vek || (vek === 18 ? +t.dataset.do >= 18 : +t.dataset.od <= vek && vek <= +t.dataset.do));\n        t.hidden = !v; if (v) ok++;\n      });\n      c.hidden = !ok; if (ok) n++;\n    });\n    document.querySelectorAll(\"[data-skupina]\").forEach(function (s) { s.hidden = !s.querySelector(\"li.card:not([hidden])\"); });\n    stav.textContent = den || vek ? (n ? \"Zobrazeno \" + n + \" z \" + karty.length + \" kroužků, u každého jen vyhovující termíny.\" : \"Tomu nevyhovuje žádný kroužek.\") : \"\";\n  }\n  f.addEventListener(\"change\", pouzij);\n  f.addEventListener(\"reset\", function () { setTimeout(pouzij); });\n  pouzij();\n})();\n</script>";
+const SKRIPT_KROUZKY = `<script>
+(function () {
+  var f = document.getElementById("filtr"), stav = document.getElementById("filtr-stav"), karty = document.querySelectorAll("li.card[id^=k-]");
+  f.hidden = false;
+  // výběr z adresy (?den=po&vek=6), ať jde odkaz sdílet; neznámá hodnota se ignoruje
+  var p = new URLSearchParams(location.search);
+  ["den", "vek"].forEach(function (n) { f[n].value = p.get(n) || ""; if (f[n].selectedIndex < 0) f[n].value = ""; });
+  function pouzij() {
+    var den = f.den.value, vek = +f.vek.value, n = 0;
+    karty.forEach(function (c) {
+      var ok = 0;
+      c.querySelectorAll(".terminy li").forEach(function (t) {
+        var v = (!den || t.dataset.dny.split(" ").indexOf(den) > -1) && (!vek || (vek === 18 ? +t.dataset.do >= 18 : +t.dataset.od <= vek && vek <= +t.dataset.do));
+        t.hidden = !v; if (v) ok++;
+      });
+      c.hidden = !ok; if (ok) n++;
+    });
+    document.querySelectorAll("[data-skupina]").forEach(function (s) { s.hidden = !s.querySelector("li.card:not([hidden])"); });
+    stav.textContent = den || vek ? (n ? "Zobrazeno " + n + " z " + karty.length + " kroužků, u každého jen vyhovující termíny." : "Tomu nevyhovuje žádný kroužek.") : "";
+    var q = new URLSearchParams(); if (den) q.set("den", den); if (vek) q.set("vek", vek);
+    history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash);
+  }
+  f.addEventListener("change", pouzij);
+  f.addEventListener("reset", function () { setTimeout(pouzij); });
+  pouzij();
+})();
+</script>`;
 
 function page({ title, description, canonical, body, jsonld, crumbs }) {
   const crumbHtml = crumbs && crumbs.length ? `<nav class="crumbs" aria-label="Drobečková navigace">${crumbs.map(c => c.href ? `<a href="${c.href}">${esc(c.text)}</a>` : esc(c.text)).join(" › ")}</nav>` : "";
@@ -222,13 +248,13 @@ ${V.okoli.length ? `<h2>Kousek za Pečkami</h2><ul class="list">${V.okoli.map(ka
     const slugPodniku = id => (podniky.find(p => p.id === id) || {}).slug;
     const zdrojK = x => `<div class="muted">zdroj: ${esc(x.zdroj)}, ověřeno ${esc(x.zkontrolovano)}</div>`;
     const odkazyK = x => `<div class="links">${x.url ? `<a href="${esc(x.url)}" rel="noopener" target="_blank">Podrobnosti a kontakt</a>` : ""}${slugPodniku(x.podnik) ? `<a href="/podnik/${slugPodniku(x.podnik)}/">${esc(x.poradatel)} v katalogu</a>` : ""}</div>`;
-    const terminK = (t, k) => `<li data-dny="${t.dny.join(" ")}" data-od="${vek(k, t)[0]}" data-do="${vek(k, t)[1]}"><strong>${t.dny.join(", ")} ${t.do ? `${t.od}–${t.do}` : `od ${t.od}`}</strong>${[t.skupina, t.misto].filter(Boolean).map(x => " · " + esc(x)).join("")}</li>`;
+    const terminK = (t, k) => `<li data-dny="${t.dny.map(slug).join(" ")}" data-od="${vek(k, t)[0]}" data-do="${vek(k, t)[1]}"><strong>${t.dny.join(", ")} ${t.do ? `${t.od}–${t.do}` : `od ${t.od}`}</strong>${[t.skupina, t.misto].filter(Boolean).map(x => " · " + esc(x)).join("")}</li>`;
     const kartaK = k => `<li class="card" id="k-${esc(k.id)}"><h3>${esc(k.nazev)}</h3><div class="muted">${esc([k.poradatel, k.misto].filter(Boolean).join(" · "))}</div>${k.pro ? `<div>${esc(k.pro)}</div>` : ""}<ul class="terminy">${k.terminy.map(t => terminK(t, k)).join("")}</ul>${k.nabor ? `<p><strong>Nábor:</strong> ${esc(k.nabor)}</p>` : ""}${k.pozn ? `<p class="muted">${esc(k.pozn)}</p>` : ""}${odkazyK(k)}${zdrojK(k)}</li>`;
     const skupinaK = (h, komu) => { const v = krouzky.aktivity.filter(k => k.komu === komu); return v.length ? `<section data-skupina><h2>${h}</h2><ul class="list">${v.map(kartaK).join("")}</ul></section>` : ""; };
     const DEN = { po: "pondělí", út: "úterý", st: "středa", čt: "čtvrtek", pá: "pátek", so: "sobota", ne: "neděle" };
     const roky = n => n === 1 ? "1 rok" : n < 5 ? `${n} roky` : `${n} let`;
     // formulář je bez skriptu skrytý, stránka pak ukazuje všechno
-    const filtrK = `<form class="filtr" id="filtr" hidden><label>Den <select name="den"><option value="">kterýkoli</option>${DNY_K.filter(d => krouzky.aktivity.some(k => k.terminy.some(t => t.dny.includes(d)))).map(d => `<option value="${d}">${DEN[d]}</option>`).join("")}</select></label><label>Věk <select name="vek"><option value="">jakýkoli</option>${Array.from({ length: 17 }, (_, i) => `<option value="${i + 1}">${roky(i + 1)}</option>`).join("")}<option value="18">dospělí</option></select></label><button type="reset" class="btn">Zrušit filtr</button></form>
+    const filtrK = `<form class="filtr" id="filtr" hidden><label>Den <select name="den"><option value="">kterýkoli</option>${DNY_K.filter(d => krouzky.aktivity.some(k => k.terminy.some(t => t.dny.includes(d)))).map(d => `<option value="${slug(d)}">${DEN[d]}</option>`).join("")}</select></label><label>Věk <select name="vek"><option value="">jakýkoli</option>${Array.from({ length: 17 }, (_, i) => `<option value="${i + 1}">${roky(i + 1)}</option>`).join("")}<option value="18">dospělí</option></select></label><button type="reset" class="btn">Zrušit filtr</button></form>
 <p class="muted">Kde pořadatel věk neuvádí, bere se kroužek jako vhodný pro všechny děti, nebo pro všechny dospělé. Ročníky jsou přepočítané na věk ve ${esc(krouzky.obdobi.replace(/^školní rok/, "školním roce"))}. <strong id="filtr-stav" role="status"></strong></p>`;
     const kBody = `<h1>Kroužky a sport v Pečkách</h1><p class="lead">Pravidelné kroužky, tréninky a cvičení podle rozvrhů, které pořadatelé sami zveřejnili, na ${esc(krouzky.obdobi)}. Kontakt, cenu a volná místa najdete na stránce pořadatele. Chybí tu váš kroužek nebo se změnil čas? <a href="/?akce">Pošlete nám to</a>.</p>
 ${filtrK}
