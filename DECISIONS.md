@@ -12,10 +12,12 @@ Svoz, Poruchy, Otevřeno (podniky s filtrem „otevřeno teď“) a S dětmi (hl
 **Důvod:** Na telefonu zabíraly karty akcí z okolí první tři obrazovky a svoz s poruchami byly až pod nimi.
 **Co se nezměnilo:** hledání, svoz, uzavírky a poruchy; statická stránka `/prakticke/` dál ukazuje týden.
 **Ověření:** test výběru řádků (`uvod` v `docs/logika.js`); náhled na 360 px a na desktopu, všechny čtyři volby.
-**Doplněno týž den:** první řádky bloku jsou aktuální uzavírky a odstávky. Je to stejná sada jako v sekci
-„Aktuální uzavírky a odstávky“ níž (pravidlo `stavOznameni`), řádek na ni sjede. Oznámení, kterému termín uplynul
-a město konec nepotvrdilo, má u sebe „konec nepotvrzen“. Ověřeno v náhledu na zkušebním oznámení, které se
-neukládalo; v den nasazení město žádné omezení nehlásilo.
+**Doplněno týž den:** první řádky bloku jsou aktuální uzavírky a odstávky s jistým termínem, tedy s koncem dnes
+nebo později, případně s jediným datem dnes nebo později (pravidlo `stavOznameni`, bez příznaku `nejiste`). Řádek
+sjede na sekci „Aktuální uzavírky a odstávky“ níž. Oznámení, kterému termín uplynul a město konec nepotvrdilo,
+zůstává jen v té sekci. **Důvod:** jednorázová odstávka by jinak stála na prvním místě ještě týden po termínu.
+Cena: uzavírka bez uvedeného konce je nahoře jen do dne začátku. Ověřeno v náhledu na zkušebních oznámeních,
+která se neukládala; v den nasazení město žádné omezení nehlásilo.
 
 ## D-028 · 2026-12-30 · Kontrola klíčových míst podle jejich vlastních webů
 **Rozhodnutí:** U míst, která lidé hledají nejčastěji (úřad, pošta, lékaři, lékárny, veterináři, obchody), se

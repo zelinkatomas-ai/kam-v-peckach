@@ -645,9 +645,9 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
     const nejvys = (v, n) => v.slice(0,n).join("") + (v.length > n ? `<details class="desc" style="margin:6px 0 0"><summary style="cursor:pointer">Zobrazit další (${v.length-n})</summary>${v.slice(n).join("")}</details>` : "");
     const ozVse = PR.oznameni.polozky||[], ozStav = o => LG.stavOznameni(o, t);
     const oz = ozVse.filter(o => ozStav(o).aktualni && (!q || hitText(q, o.nazev, o.text))), ozStarsi = q ? [] : ozVse.filter(o => !ozStav(o).aktualni);
-    // uzavírka nebo odstávka jako první řádek; stejná sada jako v sekci níž, řádek na ni sjede
-    const omez = o => `<a class="radek zmena" href="#omezeni" data-rychle="omezeni"><span>${esc(o.nazev)} <small>· ${esc([[o.od ? "od " + dm(o.od) : "", o.do ? "do " + dm(o.do) : ""].filter(Boolean).join(" ") || "zveřejněno " + dm(o.zverejneno||""), ozStav(o).nejiste ? "konec nepotvrzen" : ""].filter(Boolean).join(", "))} · zdroj: ${esc(o.zdroj)}</small></span></a>`;
-    const rPecky = [...oz.map(omez), ...P.filter(p => LG.vyjimka(p, t)).map(zmena), ...U.dnes.map(radek), ...U.tyden.map(radek)];
+    // uzavírka nebo odstávka jako první řádek, jen s jistým termínem; nepotvrzené zůstávají v sekci níž, kam řádek sjede
+    const omez = o => `<a class="radek zmena" href="#omezeni" data-rychle="omezeni"><span>${esc(o.nazev)} <small>· ${esc([o.od ? "od " + dm(o.od) : "", o.do ? "do " + dm(o.do) : ""].filter(Boolean).join(" ") || "zveřejněno " + dm(o.zverejneno||""))} · zdroj: ${esc(o.zdroj)}</small></span></a>`;
+    const rPecky = [...oz.filter(o => !ozStav(o).nejiste).map(omez), ...P.filter(p => LG.vyjimka(p, t)).map(zmena), ...U.dnes.map(radek), ...U.tyden.map(radek)];
     const stareAkce = !(Date.now() - Date.parse((A.aktualizovano||"").replace(" ","T")+"Z") < 48*3600000);
     const hRychle = `<nav class="rychle" aria-label="Rychlé volby"><button type="button" data-rychle="svoz">Svoz</button><button type="button" data-rychle="poruchy">Poruchy</button><button type="button" data-rychle="otevreno" title="Podniky a služby, které mají právě otevřeno">Otevřeno</button><button type="button" data-rychle="deti" title="Akce, místa a výlety pro děti">S dětmi</button></nav>`;
     const hTyden = (`<section class="prak" id="tyden"><h2 class="group-h sdatem">Dnes v Pečkách <span>${esc(fmtCz(t))}</span></h2>
