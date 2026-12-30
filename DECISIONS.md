@@ -3,6 +3,27 @@
 Krátké záznamy: datum, rozhodnutí, důvod, ověření. Nové přidávej nahoru. Záznamy do 2026-10-25 jsou doplněné
 zpětně 2026-12-05 z historie repa a poznámek k projektu.
 
+## D-031 · 2026-12-30 · Kroužky a sport podle rozvrhů, které oddíly samy zveřejnily
+**Rozhodnutí:** Nový ručně vedený soubor `data/krouzky.json` a stránka `/krouzky/`: pravidelné tréninky a cvičení
+s dnem, časem, místem, věkem a odkazem na stránku oddílu. Aktivity jsou i v hledání na úvodní stránce (dotazy
+jako „děti“, „kroužky“, „basketbal“) a rychlá volba S dětmi je tím pádem nabízí taky.
+**Zdroj:** jen vlastní web pořadatele, čtený ručně, jedna stránka na oddíl. První verze: rozvrh sokolovny na
+školní rok 2026/2027 a stránky oddílů Sokola Pečky (včetně basketbalu), tenisová škola TJ Spartak. Fotbalový klub
+časy tréninků na webu nemá, je uvedený zvlášť jen s odkazem.
+**Osobní údaje:** stránky oddílů uvádějí jména, e-maily a telefony cvičitelů. Do dat se nepřepisují, karta
+odkazuje na stránku oddílu. Důvod: jsou to soukromé kontakty dobrovolníků, na webu oddílu zůstanou aktuální
+a ve veřejném repozitáři by zůstaly navždy.
+**Rozpory zdrojů:** kde se stránka oddílu a rozvrh sokolovny liší (florbal, šachy, badminton), platí rozvrh na
+2026/2027 a rozdíl je napsaný přímo na kartě. Čas, který z rozvrhu nejde přečíst, se neuvádí.
+**Co v první verzi není a proč:** Volejbal Pečky, z. s. (minivolejbal a žákyně v pátek, z rozvrhu nejde přečíst
+začátek a konec), dopolední cvičení pro maminky (pořadatel není uvedený), nácvik sletových skladeb (dočasné),
+komunitní centrum Pramínek (na webu je naposledy nabídka na 2025/2026 a kroužky se konají v Dobřichově).
+**Údržba:** `platiDo` v souboru; po tom datu build napíše do seznamu Ke kontrole, že je čas rozvrhy projít.
+**Ověření:** test kontroly dat a hledání; náhled stránky na 375 px a na desktopu, dotazy „děti“, „kroužky“,
+„tenis“, „sokol“ na úvodní stránce.
+**Vedlejší nález:** doména vodacipecky.cz už nepatří oddílu vodní turistiky, je na ní cizí web s reklamními
+odkazy. Odkaz je z katalogu odstraněn úpravou v `data/upravy.json`.
+
 ## D-030 · 2026-12-30 · Víkendová stránka z dat, která už máme
 **Rozhodnutí:** Build generuje stránku `/vikend/`: nejbližší víkend od pátku do neděle (v sobotu a v neděli ten
 probíhající), akce přímo v Pečkách, potvrzené změny otevírací doby, které do víkendu zasahují, a akce v okolí.

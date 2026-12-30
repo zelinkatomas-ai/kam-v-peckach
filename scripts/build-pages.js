@@ -62,6 +62,7 @@ table.hours{border-collapse:collapse;font-variant-numeric:tabular-nums}table.hou
 .btn.primary{background:var(--accent);color:#fff}
 .links{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;margin-top:40px}footer .wrap{padding:18px 20px 30px}
+.terminy{margin:6px 0;padding-left:18px}
 footer .cats{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;padding:0;list-style:none}
 `;
 
@@ -143,12 +144,12 @@ function svozKonci(sv, dnes) {
   const chybi = Object.values(sv.dny).some(z => Object.values(z).some(dny => !dny.some(d => d >= dnes)));
   return chybi ? `Harmonogram svozu na rok ${sv.rok + 1} město zatím nezveřejnilo. Termíny doplníme, jakmile vyjde.` : "";
 }
-module.exports = function buildPages(data, akce, vylety, prakticke) {
+module.exports = function buildPages(data, akce, vylety, prakticke, krouzky) {
   const podniky = data.podniky.filter(p => p.nazev);
   const used = new Set();
   for (const p of podniky) { let s = slug(p.nazev) || slug(p.id); while (used.has(s)) s += "-" + slug(p.id); used.add(s); p.slug = s; }
   const cats = data.kategorie.filter(k => podniky.some(p => p.kategorie === k));
-  const catsFooter = `<ul class="cats">${cats.map(k => `<li><a href="/${slug(k)}/">${esc(SEO_NAMES[k] || k)}</a></li>`).join("")}<li><a href="/vylety/">Výlety</a></li><li><a href="/akce/">Akce</a></li><li><a href="/vikend/">Víkend</a></li><li><a href="/prakticke/">Praktické</a></li></ul>`;
+  const catsFooter = `<ul class="cats">${cats.map(k => `<li><a href="/${slug(k)}/">${esc(SEO_NAMES[k] || k)}</a></li>`).join("")}<li><a href="/vylety/">Výlety</a></li><li><a href="/akce/">Akce</a></li><li><a href="/vikend/">Víkend</a></li><li><a href="/krouzky/">Kroužky a sport</a></li><li><a href="/prakticke/">Praktické</a></li></ul>`;
   const emit = (rel, html) => write(rel, html.replace("%%CATS%%", catsFooter));
   const urls = [{ loc: `${BASE}/`, priority: "1.0", changefreq: "daily" }];
 
@@ -209,6 +210,22 @@ ${V.okoli.length ? `<h2>Kousek za Pečkami</h2><ul class="list">${V.okoli.map(ka
   emit("vikend/index.html", page({ title: `Víkend v Pečkách ${rozsah} | Kam v Pečkách`, description: `Co se děje v Pečkách o víkendu ${rozsah}${V.pecky.length ? ": " + V.pecky.slice(0, 4).map(a => a.nazev).join(", ") : ""}. Akce ve městě a okolí a změny otevírací doby.`, canonical: `${BASE}/vikend/`, body: vBodyV, crumbs: [{ text: "Kam v Pečkách", href: "/" }, { text: "Víkend" }], jsonld: vsechnyV.length ? { "@context": "https://schema.org", "@graph": vsechnyV.map(a => ({ "@type": "Event", name: a.nazev, startDate: a.zacatek, endDate: a.konec || undefined, url: a.url || undefined, eventStatus: a.zruseno ? "https://schema.org/EventCancelled" : "https://schema.org/EventScheduled", location: { "@type": "Place", name: a.misto || a.obec, address: { "@type": "PostalAddress", addressLocality: a.obec || "Pečky", addressCountry: "CZ" } } })) } : undefined }));
   urls.push({ loc: `${BASE}/vikend/`, priority: "0.9", changefreq: "daily" });
 
+  // kroužky a sport: rozvrhy, které oddíly samy zveřejnily (D-031)
+  clean("krouzky");
+  if (krouzky && krouzky.aktivity.length) {
+    const slugPodniku = id => (podniky.find(p => p.id === id) || {}).slug;
+    const zdrojK = x => `<div class="muted">zdroj: ${esc(x.zdroj)}, ověřeno ${esc(x.zkontrolovano)}</div>`;
+    const odkazyK = x => `<div class="links">${x.url ? `<a href="${esc(x.url)}" rel="noopener" target="_blank">Stránka oddílu a kontakt</a>` : ""}${slugPodniku(x.podnik) ? `<a href="/podnik/${slugPodniku(x.podnik)}/">${esc(x.poradatel)} v katalogu</a>` : ""}</div>`;
+    const terminK = t => `<li><strong>${t.dny.join(", ")} ${t.do ? `${t.od}–${t.do}` : `od ${t.od}`}</strong>${[t.skupina, t.misto].filter(Boolean).map(x => " · " + esc(x)).join("")}</li>`;
+    const kartaK = k => `<li class="card" id="k-${esc(k.id)}"><h3>${esc(k.nazev)}</h3><div class="muted">${esc([k.poradatel, k.misto].filter(Boolean).join(" · "))}</div>${k.pro ? `<div>${esc(k.pro)}</div>` : ""}<ul class="terminy">${k.terminy.map(terminK).join("")}</ul>${k.nabor ? `<p><strong>Nábor:</strong> ${esc(k.nabor)}</p>` : ""}${k.pozn ? `<p class="muted">${esc(k.pozn)}</p>` : ""}${odkazyK(k)}${zdrojK(k)}</li>`;
+    const skupinaK = (h, komu) => { const v = krouzky.aktivity.filter(k => k.komu === komu); return v.length ? `<h2>${h}</h2><ul class="list">${v.map(kartaK).join("")}</ul>` : ""; };
+    const kBody = `<h1>Kroužky a sport v Pečkách</h1><p class="lead">Pravidelné tréninky a cvičení podle rozvrhů, které oddíly samy zveřejnily, na ${esc(krouzky.obdobi)}. Kontakt na cvičitele je na stránce oddílu. Chybí tu váš oddíl nebo se změnil čas? <a href="/?akce">Pošlete nám to</a>.</p>
+${skupinaK("Pro děti a mládež", "deti")}${skupinaK("Pro děti i dospělé", "vsichni")}${skupinaK("Pro dospělé", "dospeli")}
+${krouzky.bezRozvrhu.length ? `<h2>Bez zveřejněného rozvrhu</h2><ul class="list">${krouzky.bezRozvrhu.map(b => `<li class="card"><h3>${esc(b.poradatel)}</h3><div>${esc(b.co)}</div>${b.pozn ? `<p class="muted">${esc(b.pozn)}</p>` : ""}${odkazyK(b)}${zdrojK(b)}</li>`).join("")}</ul>` : ""}`;
+    emit("krouzky/index.html", page({ title: "Kroužky a sport v Pečkách: tréninky pro děti i dospělé | Kam v Pečkách", description: `Kdy a kde se v Pečkách cvičí a trénuje: ${krouzky.aktivity.slice(0, 6).map(k => k.nazev).join(", ")} a další. Dny, časy, věk a odkaz na oddíl, ${krouzky.obdobi}.`, canonical: `${BASE}/krouzky/`, body: kBody, crumbs: [{ text: "Kam v Pečkách", href: "/" }, { text: "Kroužky a sport" }] }));
+    urls.push({ loc: `${BASE}/krouzky/`, priority: "0.8", changefreq: "monthly" });
+  }
+
   // praktické informace
   if (prakticke) {
     clean("prakticke");
@@ -247,6 +264,7 @@ ${svozKonci(sv, today) ? `<p><strong>${esc(svozKonci(sv, today))}</strong></p>` 
 - [Víkend v Pečkách](${BASE}/vikend/): akce na nejbližší víkend a změny otevírací doby, obnovuje se denně
 - [Akce](${BASE}/akce/): nadcházející akce v Pečkách a okolních obcích, obnovuje se denně
 - [Praktické](${BASE}/prakticke/): svoz odpadu po částech města, uzavírky a odstávky, telefony na poruchy
+- [Kroužky a sport](${BASE}/krouzky/): pravidelné tréninky a cvičení pro děti i dospělé podle rozvrhů oddílů
 
 ## Katalog podniků a služeb
 

@@ -7,6 +7,7 @@
 - [Víkend v Pečkách](https://kamvpeckach.cz/vikend/): akce na nejbližší víkend a změny otevírací doby, obnovuje se denně
 - [Akce](https://kamvpeckach.cz/akce/): nadcházející akce v Pečkách a okolních obcích, obnovuje se denně
 - [Praktické](https://kamvpeckach.cz/prakticke/): svoz odpadu po částech města, uzavírky a odstávky, telefony na poruchy
+- [Kroužky a sport](https://kamvpeckach.cz/krouzky/): pravidelné tréninky a cvičení pro děti i dospělé podle rozvrhů oddílů
 
 ## Katalog podniků a služeb
 

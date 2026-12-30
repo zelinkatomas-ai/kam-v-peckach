@@ -179,6 +179,25 @@ Sběrný dvůr je v Podnicích (kategorie Město a instituce) s hodinami ověře
   porucha, …) se drží 45 dní. Denní workflow je commituje spolu s akcemi.
 - Statická stránka `/prakticke/` s nejbližšími termíny všech zón vzniká v `build-pages.js`.
 
+## Kroužky a sport
+
+Stránka `/krouzky/` a řádky v hledání na úvodní stránce vznikají z ručně vedeného `data/krouzky.json` (D-031).
+Zapisuje se jen to, co oddíl sám zveřejnil, časy 1:1 ze zdroje:
+
+```json
+{
+ "id": "sokol-predskolaci", "nazev": "Předškoláci", "poradatel": "Sokol Pečky", "podnik": "pecky-11407",
+ "komu": "deti", "pro": "děti 4–6 let", "misto": "sokolovna",
+ "terminy": [{ "dny": ["po"], "od": "17:00", "do": "18:00", "skupina": "nepovinné", "misto": "nepovinné" }],
+ "nabor": "", "pozn": "", "url": "stránka oddílu s kontaktem", "zdroj": "sokolpecky.cz", "zkontrolovano": "2026-12-30"
+}
+```
+
+`komu` je `deti`, `vsichni` nebo `dospeli`. Termín bez známého konce má `"do": ""`. Jména, e-maily a telefony
+cvičitelů se nepřepisují, karta odkazuje na stránku oddílu. Oddíl bez zveřejněných časů patří do `bezRozvrhu`.
+Klíče s podtržítkem (`_duvod`) na web nejdou. `platiDo` říká, do kdy rozvrhy platí; potom je build připomene
+v seznamu Ke kontrole. Kontrolu dat dělá `scripts/krouzky.js`.
+
 ## Podstránky pro vyhledávače
 
 Hlavní aplikace je jedna stránka, kterou vyhledávače neumí rozložit na dotazy typu „zubař Pečky“. Proto

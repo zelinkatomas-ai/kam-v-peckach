@@ -49,7 +49,7 @@
 
   // Akce přímo v Pečkách nebo ve Velkých Chvalovicích; ostatní je okolí.
   const mistni = a => /pe[čc]ky|chvalovic/i.test(a.obec || "") || /pe[čc]k/i.test(a.misto || "");
-  // Hledání na úvodní stránce: sekce v pořadí, v jakém se ukážou. d = {poruchy, oznameni, svoz (text), akce, podniky, vylety}.
+  // Hledání na úvodní stránce: sekce v pořadí, v jakém se ukážou. d = {poruchy, oznameni, svoz (text), krouzky, akce, podniky, vylety}.
   function hledej(q, d, iso) {
     const g = dotaz(q);
     const akce = d.akce.filter(a => (a.konec || a.zacatek).slice(0, 10) >= iso && shoda(g, a.nazev, a.misto, a.obec, a.popis, (a.kategorie || []).join(" ")))
@@ -60,11 +60,12 @@
       ["poruchy", d.poruchy.filter(p => shoda(g, p.co, p.kdo, p.pozn, p.telefon))],
       ["oznameni", d.oznameni.filter(o => stavOznameni(o, iso).aktualni && shoda(g, o.nazev, o.text))],
       ["svoz", shoda(g, d.svoz) ? [d.svoz] : []],
+      ["krouzky", (d.krouzky || []).filter(k => shoda(g, k.nazev, k.poradatel, k.pro, k.misto, k.terminy.map(t => t.skupina || "").join(" "), "krouzek krouzky trenink sport cviceni", k.komu === "deti" ? "deti mladez" : ""))],
       ["akce", akce], ["podniky", podniky],
       ["vylety", d.vylety.filter(m => shoda(g, m.nazev, m.obec, m.popis, m.kategorie)).sort((a, b) => (a.km ?? 99) - (b.km ?? 99))]
     ];
     // místní má přednost: akce z okolí až za podniky z Peček
-    if (akce.length && !mistni(akce[0])) [out[3], out[4]] = [out[4], out[3]];
+    if (akce.length && !mistni(akce[0])) [out[4], out[5]] = [out[5], out[4]];
     return out.filter(([, v]) => v.length);
   }
 

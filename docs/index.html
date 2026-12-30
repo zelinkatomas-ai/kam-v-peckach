@@ -310,6 +310,7 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
 <script src="akce.js"></script>
 <script src="vylety.js"></script>
 <script src="prakticke.js"></script>
+<script src="krouzky.js"></script>
 <script src="logika.js"></script>
 <script>
 (function(){
@@ -317,6 +318,7 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
   const A = window.PECKY_AKCE || {akce:[], aktualizovano:""};
   const V = window.PECKY_VYLETY || {mista:[], kategorie:[], vychoziBod:{nazev:"nádraží Pečky", gps:[50.0906,15.0303]}};
   const PR = window.PECKY_PRAKTICKE || null;
+  const KR = (window.PECKY_KROUZKY || {}).aktivity || [];
   const P = D.podniky;
   const DAYS = ["ne","po","út","st","čt","pá","so"];
   const $ = s => document.querySelector(s);
@@ -654,7 +656,7 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
       ${rPecky.length ? nejvys(rPecky, 5) : `<div class="empty" style="padding:16px 0">V Pečkách na příštích sedm dní žádnou akci nemáme.</div>`}
       ${U.potom && !U.tyden.length ? `<p class="desc" style="margin:10px 0 0">Další akce v Pečkách: ${esc(dm(U.potom.zacatek))} <a href="/?akce#a${esc(U.potom.id)}">${esc(U.potom.nazev)}</a></p>` : ""}
       ${U.okoli.length ? `<h2 class="group-h" style="margin-top:26px">Dnes kousek za Pečkami</h2>${nejvys(U.okoli.map(radek), 5)}` : ""}
-      <div class="cal"><a class="btn" href="/?akce">Celý týden a dál (${budouci.length})</a><a class="btn" href="/vikend/">Víkend</a><button type="button" class="btn" data-poslat-akci>Poslat akci nebo změnu</button><span class="muted">Z kalendáře Pečeckého regionu a aktualit města, staženo ${esc(A.aktualizovano||"")}.${stareAkce ? " Data jsou starší než dva dny, akce si ověřte u pořadatele." : ""}</span></div></section>`);
+      <div class="cal"><a class="btn" href="/?akce">Celý týden a dál (${budouci.length})</a><a class="btn" href="/vikend/">Víkend</a><a class="btn" href="/krouzky/">Kroužky a sport</a><button type="button" class="btn" data-poslat-akci>Poslat akci nebo změnu</button><span class="muted">Z kalendáře Pečeckého regionu a aktualit města, staženo ${esc(A.aktualizovano||"")}.${stareAkce ? " Data jsou starší než dva dny, akce si ověřte u pořadatele." : ""}</span></div></section>`);
     // svoz: nejbližší termíny pro všechny části města v jedné tabulce
     const nextOf = (z, dr) => (sv.dny[z][dr]||[]).find(d=>d>=t);
     const cell = d => { if(!d) return `<td>–</td>`; const rel = relDay(d); return `<td><strong>${esc(fmtCz(d))}</strong><small class="${rel==="dnes"||rel==="zítra"?"soon":""}">${esc(rel)}</small></td>`; };
@@ -682,12 +684,13 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
     const vic = (n, lim, mode, co) => n > lim ? `<div class="cal"><button type="button" class="btn" data-go="${mode}">${co} (${n})</button></div>` : "";
     const html = {
       poruchy: () => hPoruchy, oznameni: () => hOmezeni, svoz: () => hSvoz,
+      krouzky: v => `<section class="prak"><h2 class="group-h">Kroužky a sport</h2>${v.slice(0,6).map(k => `<a class="radek" href="/krouzky/#k-${esc(k.id)}"><span class="kdy">${esc("po út st čt pá so ne".split(" ").filter(d => k.terminy.some(x => x.dny.includes(d))).join(", "))}</span><span>${esc(k.nazev)} <small>· ${esc([k.pro, k.poradatel].filter(Boolean).join(" · "))}</small></span></a>`).join("")}<div class="cal"><a class="btn" href="/krouzky/">Všechny kroužky a sport (${KR.length})</a></div></section>`,
       akce: v => `<section class="prak"><h2 class="group-h">Akce</h2>${akceByDay(v.slice(0,6))}${vic(v.length, 6, "akce", "Všechny nalezené akce")}</section>`,
       podniky: v => `<section class="prak"><h2 class="group-h">Podniky a služby</h2><div class="grid">${v.slice(0,12).map(card).join("")}</div>${vic(v.length, 12, "podniky", "Všechny nalezené podniky")}</section>`,
       vylety: v => `<section class="prak"><h2 class="group-h">Výlety</h2><div class="grid">${v.slice(0,6).map(tripCard).join("")}</div>${vic(v.length, 6, "vylety", "Všechna nalezená místa")}</section>`
     };
     const svozText = "svoz odpadu odpad popelnice kalendář " + sv.druhy.map(d=>d.nazev).join(" ") + " " + sv.zony.map(z=>z.nazev).join(" ");
-    const out = LG.hledej(state.q, {poruchy: PR.poruchy, oznameni: PR.oznameni.polozky||[], svoz: svozText, akce: AK, podniky: P, vylety: VM}, t).map(([typ, v]) => html[typ](v));
+    const out = LG.hledej(state.q, {poruchy: PR.poruchy, oznameni: PR.oznameni.polozky||[], svoz: svozText, krouzky: KR, akce: AK, podniky: P, vylety: VM}, t).map(([typ, v]) => html[typ](v));
     el.innerHTML = out.length ? out.join("") : `<div class="empty">Nic se nenašlo. Zkuste kratší dotaz.</div>`;
   }
   // tlačítko pod zkráceným seznamem: stejný dotaz v plné sekci, bez dříve nastavených filtrů

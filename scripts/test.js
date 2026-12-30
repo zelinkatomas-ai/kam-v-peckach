@@ -207,3 +207,23 @@ test("víkend: pátek až neděle, o víkendu ten probíhající; skončené akc
   assert.deepStrictEqual([ne.pa, id(ne.pecky), id(ne.okoli)], ["2027-01-01", [], ["nedele"]]);
   assert.deepStrictEqual([vikend(akce, "2027-01-04").pa, vikend(akce, "2027-01-04").ne], ["2027-01-08", "2027-01-10"]);   // v pondělí další víkend
 });
+
+test("kroužky: data projdou kontrolou, poznámky nejdou na web a hledání je najde", () => {
+  const { slozKrouzky } = require("./krouzky.js");
+  const podniky = [{ id: "pecky-1" }];
+  const a = { id: "sokol-predskolaci", nazev: "Předškoláci", poradatel: "Sokol Pečky", podnik: "pecky-1", komu: "deti", pro: "děti 4–6 let", misto: "sokolovna",
+    terminy: [{ dny: ["po"], od: "17:00", do: "18:00" }], zdroj: "sokolpecky.cz", zkontrolovano: "2026-12-30", _duvod: "telefon cvičitelky nepřepisuji" };
+  const b = { ...a, id: "sokol-badminton", nazev: "Badminton", komu: "dospeli", pro: "dospělí", terminy: [{ dny: ["st"], od: "19:30", do: "" }] };
+  const k = slozKrouzky({ obdobi: "školní rok 2026/2027", aktivity: [a, b] }, podniky);
+  assert.ok(!JSON.stringify(k).includes("_duvod"));
+  assert.throws(() => slozKrouzky({ aktivity: [{ ...a, terminy: [{ dny: ["pondělí"], od: "17:00" }] }] }, podniky), /termín/);
+  assert.throws(() => slozKrouzky({ aktivity: [{ ...a, podnik: "neni" }] }, podniky), /neznámý podnik/);
+  assert.throws(() => slozKrouzky({ aktivity: [{ ...a, zdroj: "" }] }, podniky), /zdroj/);
+  assert.throws(() => slozKrouzky({ aktivity: [a, a] }, podniky), /stejné id/);
+  const d = { poruchy: [], oznameni: [], svoz: "", krouzky: k.aktivity, akce: [], podniky: [], vylety: [] };
+  const najde = q => (L.hledej(q, d, "2026-12-30").find(x => x[0] === "krouzky") || [0, []])[1].map(x => x.nazev);
+  assert.deepStrictEqual(najde("děti"), ["Předškoláci"]);          // „S dětmi“ nenabídne badminton dospělých
+  assert.deepStrictEqual(najde("kroužky"), ["Předškoláci", "Badminton"]);
+  assert.deepStrictEqual(najde("badminton"), ["Badminton"]);
+  assert.deepStrictEqual(najde("zubař"), []);
+});
