@@ -10,7 +10,9 @@
 const fs = require("fs");
 const path = require("path");
 const DATA = path.join(__dirname, "..", "data");
-const read = f => fs.existsSync(path.join(DATA, f)) ? JSON.parse(fs.readFileSync(path.join(DATA, f), "utf8")) : null;
+// Testy si skript načítají kvůli parseOpening a slucovac; při načtení se nic nečte ani nezapisuje.
+const SPUSTENO = require.main === module;
+const read = f => SPUSTENO && fs.existsSync(path.join(DATA, f)) ? JSON.parse(fs.readFileSync(path.join(DATA, f), "utf8")) : null;
 const TODAY = new Date().toISOString().slice(0, 10);
 
 const upravy = read("upravy.json") || {};
@@ -232,33 +234,36 @@ function merge(base, extra) {
   if (!base.zdroj.includes(extra.zdroj)) base.zdroj += "; " + extra.zdroj;
   (base.slouceno = base.slouceno || []).push(extra.id);
 }
-const index = new Map();
-const final = [];
 const similar = (a, b) => { const wa = words(a), wb = new Set(words(b)); return wa.some(w => wb.has(w)) || norm(a).includes(norm(b)) || norm(b).includes(norm(a)); };
 // má krátký název slovo, které je zkratkou začátku dlouhého? "zs pecky" -> "zs" jsou iniciály "zakladni skola"
 const zkratka = (kratky, dlouhy) => { const ini = norm(dlouhy).split(" ").map(w => w[0]).join(""); return norm(kratky).split(" ").some(w => w.length >= 2 && w.length <= 4 && ini.startsWith(w)); };
-function add(r) {
-  const ks = keys(r);
-  // shoda názvu+adresy stačí; jinak je třeba shoda telefonu/webu/e-mailu A zároveň podobný název
-  // (sdílený telefon mívá třeba fotbalový klub a hospoda na hřišti)
-  let hit = null;
-  // bez ulice = adresa je jen název obce; "Tř. Jana Švermy" bez čísla ulice je (jinak splývaly výdejní boxy)
-  const noStreet = a => !/\d/.test(a || "") && (!(a || "").includes(",") || /^(pecky|velke chvalovice)$/.test(norm(a.split(",")[0])));
-  const byName = index.get(ks.find(k => k.startsWith("nazev:")));
-  const byNameOnly = index.get(ks.find(k => k.startsWith("nazevonly:")));
-  if (byName) hit = byName;
-  else if (byNameOnly && (noStreet(r.adresa) || noStreet(byNameOnly.adresa))) hit = byNameOnly;
-  else {
-    const cands = ks.filter(k => !k.startsWith("nazev")).map(k => index.get(k)).filter(Boolean);
-    // dva záznamy z Firmy.cz na různých adresách jsou různé provozovny (výdejní boxy, pobočky), i když sdílejí telefon
-    hit = cands.find(c => similar(c.nazev, r.nazev) && !(zFirmy(c) && zFirmy(r) && ulice(c) !== ulice(r))) || null;
-    // stejná adresa s číslem popisným + jiný zdroj: stačí podobný název ("Traficon – trafika" / "TRAFICON")
-    // nebo zkratka ("Základní škola Pečky" / "ZŠ Pečky"). Společný telefon nestačí: v jedné kanceláři sedí dva advokáti.
-    if (!hit && /\d/.test(ulice(r))) hit = final.find(c => !(zFirmy(c) && zFirmy(r)) && ulice(c) === ulice(r) && (similar(c.nazev, r.nazev) || zkratka(c.nazev, r.nazev) || zkratka(r.nazev, c.nazev))) || null;
+function slucovac() {
+  const index = new Map(), final = [];
+  function add(r) {
+    const ks = keys(r);
+    // shoda názvu+adresy stačí; jinak je třeba shoda telefonu/webu/e-mailu A zároveň podobný název
+    // (sdílený telefon mívá třeba fotbalový klub a hospoda na hřišti)
+    let hit = null;
+    // bez ulice = adresa je jen název obce; "Tř. Jana Švermy" bez čísla ulice je (jinak splývaly výdejní boxy)
+    const noStreet = a => !/\d/.test(a || "") && (!(a || "").includes(",") || /^(pecky|velke chvalovice)$/.test(norm(a.split(",")[0])));
+    const byName = index.get(ks.find(k => k.startsWith("nazev:")));
+    const byNameOnly = index.get(ks.find(k => k.startsWith("nazevonly:")));
+    if (byName) hit = byName;
+    else if (byNameOnly && (noStreet(r.adresa) || noStreet(byNameOnly.adresa))) hit = byNameOnly;
+    else {
+      const cands = ks.filter(k => !k.startsWith("nazev")).map(k => index.get(k)).filter(Boolean);
+      // dva záznamy z Firmy.cz na různých adresách jsou různé provozovny (výdejní boxy, pobočky), i když sdílejí telefon
+      hit = cands.find(c => similar(c.nazev, r.nazev) && !(zFirmy(c) && zFirmy(r) && ulice(c) !== ulice(r))) || null;
+      // stejná adresa s číslem popisným + jiný zdroj: stačí podobný název ("Traficon – trafika" / "TRAFICON")
+      // nebo zkratka ("Základní škola Pečky" / "ZŠ Pečky"). Společný telefon nestačí: v jedné kanceláři sedí dva advokáti.
+      if (!hit && /\d/.test(ulice(r))) hit = final.find(c => !(zFirmy(c) && zFirmy(r)) && ulice(c) === ulice(r) && (similar(c.nazev, r.nazev) || zkratka(c.nazev, r.nazev) || zkratka(r.nazev, c.nazev))) || null;
+    }
+    if (hit) { merge(hit, r); for (const k of ks) index.set(k, hit); return; }
+    final.push(r); for (const k of ks) index.set(k, r);
   }
-  if (hit) { merge(hit, r); for (const k of ks) index.set(k, hit); return; }
-  final.push(r); for (const k of ks) index.set(k, r);
+  return { add, final };
 }
+const { add, final } = slucovac();
 for (const r of records) add(r);       // město + ruční mají přednost (ručně tříděné kategorie)
 for (const r of firmy) add(r);
 
@@ -275,6 +280,8 @@ podniky.sort((a, b) => a.nazev.localeCompare(b.nazev, "cs"));
 const kategorie = (upravy._kategorie || []).slice();
 for (const p of podniky) if (!kategorie.includes(p.kategorie)) kategorie.push(p.kategorie);
 
+module.exports = { parseOpening, slucovac };
+if (!SPUSTENO) return;
 fs.writeFileSync(path.join(DATA, "podniky.json"), JSON.stringify({ aktualizovano: TODAY, kontaktEmail: prev.kontaktEmail || "", formEndpoint: prev.formEndpoint || "", kategorie, podniky }, null, 1), "utf8");
 const c = {}; podniky.forEach(p => c[p.kategorie] = (c[p.kategorie] || 0) + 1);
 console.log(`zapsáno ${podniky.length} záznamů (sloučeno ${final.filter(f => f.slouceno).length} duplicit, s otevírací dobou ${podniky.filter(p => p.otevreno).length}, s GPS ${podniky.filter(p => p.gps).length})`);

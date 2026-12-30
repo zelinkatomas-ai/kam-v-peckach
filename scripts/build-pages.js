@@ -5,6 +5,7 @@
 const fs = require("fs");
 const path = require("path");
 const { stavOznameni, praha } = require("../docs/logika.js");
+const { vikend } = require("./akce.js");
 
 const DOCS = path.join(__dirname, "..", "docs");
 const BASE = "https://kamvpeckach.cz";
@@ -77,7 +78,7 @@ function page({ title, description, canonical, body, jsonld, crumbs }) {
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}"><meta property="og:type" content="website"><meta property="og:locale" content="cs_CZ">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap">
 <style>${CSS}</style>
-${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, "\\u003c")}</script>` : ""}
+${[jsonld, crumbs && crumbs.length > 1 && { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.text, item: c.href ? BASE + c.href : canonical })) }].filter(Boolean).map(j => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("\n")}
 </head>
 <body>
 <header><div class="wrap"><a class="brand" href="/">Kam v <span>Pečkách</span></a><nav class="links"><a href="/">Podniky</a><a href="/?akce">Akce</a><a href="/?vylety">Výlety</a><a href="/?prakticke">Praktické</a></nav></div></header>
@@ -147,12 +148,12 @@ module.exports = function buildPages(data, akce, vylety, prakticke) {
   const used = new Set();
   for (const p of podniky) { let s = slug(p.nazev) || slug(p.id); while (used.has(s)) s += "-" + slug(p.id); used.add(s); p.slug = s; }
   const cats = data.kategorie.filter(k => podniky.some(p => p.kategorie === k));
-  const catsFooter = `<ul class="cats">${cats.map(k => `<li><a href="/${slug(k)}/">${esc(SEO_NAMES[k] || k)}</a></li>`).join("")}<li><a href="/vylety/">Výlety</a></li><li><a href="/akce/">Akce</a></li><li><a href="/prakticke/">Praktické</a></li></ul>`;
+  const catsFooter = `<ul class="cats">${cats.map(k => `<li><a href="/${slug(k)}/">${esc(SEO_NAMES[k] || k)}</a></li>`).join("")}<li><a href="/vylety/">Výlety</a></li><li><a href="/akce/">Akce</a></li><li><a href="/vikend/">Víkend</a></li><li><a href="/prakticke/">Praktické</a></li></ul>`;
   const emit = (rel, html) => write(rel, html.replace("%%CATS%%", catsFooter));
   const urls = [{ loc: `${BASE}/`, priority: "1.0", changefreq: "daily" }];
 
   for (const k of cats) clean(slug(k));
-  clean("podnik"); clean("vylety"); clean("akce");
+  clean("podnik"); clean("vylety"); clean("akce"); clean("vikend");
 
   // kategorie + podkategorie
   for (const k of cats) {
@@ -190,6 +191,24 @@ module.exports = function buildPages(data, akce, vylety, prakticke) {
   emit("akce/index.html", page({ title: "Akce v Pečkách a okolí | Kam v Pečkách", description: `Co se děje v Pečkách: ${ak.slice(0, 4).map(a => a.nazev).join(", ")}${ak.length > 4 ? " a další" : ""}. Kalendář akcí z Peček a okolních obcí, denně aktualizovaný.`, canonical: `${BASE}/akce/`, body: aBody, crumbs: [{ text: "Kam v Pečkách", href: "/" }, { text: "Akce" }], jsonld: { "@context": "https://schema.org", "@graph": ak.slice(0, 50).map(a => ({ "@type": "Event", name: a.nazev, startDate: a.zacatek, endDate: a.konec || undefined, url: a.url || undefined, description: a.popis || undefined, eventStatus: "https://schema.org/EventScheduled", location: { "@type": "Place", name: a.misto || a.obec, address: { "@type": "PostalAddress", addressLocality: a.obec || "Pečky", addressCountry: "CZ" } } })) } }));
   urls.push({ loc: `${BASE}/akce/`, priority: "0.9", changefreq: "daily" });
 
+  // víkend: jedna stránka ke sdílení. Data jsou vypsaná celá, protože stránka vzniká jednou denně a „dnes“ by zestárlo.
+  const dnes = praha().iso, V = vikend(akce.akce || [], dnes);
+  const dm = iso => `${+iso.slice(8, 10)}. ${+iso.slice(5, 7)}.`;
+  const DEN = ["neděle", "pondělí", "úterý", "středa", "čtvrtek", "pátek", "sobota"];
+  const kdyV = a => { const d = a.zacatek.slice(0, 10); return d < V.pa ? (a.konec ? `probíhá do ${dm(a.konec)}` : "probíhá") : `${DEN[new Date(d + "T12:00:00Z").getUTCDay()]} ${dm(d)}${a.zacatek.length > 10 && !a.zacatek.endsWith("T00:00") ? " " + a.zacatek.slice(11) : ""}`; };
+  const kartaV = a => `<li class="card"><h3>${a.zruseno ? "Zrušeno: " : ""}${a.url ? `<a href="${esc(a.url)}" rel="noopener" target="_blank">${esc(a.nazev)}</a>` : esc(a.nazev)}</h3><div><strong>${kdyV(a)}</strong> · ${esc([a.misto, a.obec].filter((x, i, arr) => x && arr.indexOf(x) === i).join(", "))}</div>${a.poznamka ? `<p>${esc(a.poznamka)}</p>` : ""}${a.popis ? `<p class="muted">${esc(a.popis.slice(0, 220))}</p>` : ""}<div class="muted">zdroj: ${esc(a.zdroj || "")}${a.overeno ? ", ověřeno " + esc(a.overeno) : ""}</div></li>`;
+  const zmenyV = podniky.map(p => ({ p, v: (p.vyjimky || []).filter(v => v.od <= V.ne && v.do >= V.od) })).filter(x => x.v.length);
+  const rozsah = `${dm(V.pa)} – ${cz(V.ne)}`;
+  const vBodyV = `<h1>Víkend v Pečkách ${rozsah}</h1><p class="lead">Od pátku ${dm(V.pa)} do neděle ${dm(V.ne)}: akce přímo v Pečkách, změny otevírací doby a co se koná v okolních obcích. Stránka se obnovuje každý den, další víkend na ní najdete od pondělí.</p>
+<h2>V Pečkách</h2>${V.pecky.length ? `<ul class="list">${V.pecky.map(kartaV).join("")}</ul>` : `<p>Na tento víkend v Pečkách žádnou akci nemáme. Víte o nějaké? <a href="/?akce">Pošlete nám ji</a>.</p>`}
+${zmenyV.length ? `<h2>Změny otevírací doby</h2><ul class="list">${zmenyV.map(x => `<li class="card"><h3><a href="/podnik/${x.p.slug}/">${esc(x.p.nazev)}</a></h3>${vyjimkyHtml({ vyjimky: x.v })}</li>`).join("")}</ul><p class="muted">Jen změny, které provozovatelé zveřejnili a my je ověřili. O státním svátku si otevírací dobu ostatních míst ověřte.</p>` : ""}
+${V.okoli.length ? `<h2>Kousek za Pečkami</h2><ul class="list">${V.okoli.map(kartaV).join("")}</ul>` : ""}
+<p><a class="btn primary" href="/akce/">Všechny akce</a><a class="btn" href="/?akce">Poslat akci nebo změnu</a><a class="btn" href="/prakticke/">Svoz, uzavírky a poruchy</a></p>
+<p class="muted">Akce z kalendáře Pečeckého regionu a aktualit města Pečky, staženo ${esc(akce.aktualizovano || "")}.</p>`;
+  const vsechnyV = [...V.pecky, ...V.okoli];
+  emit("vikend/index.html", page({ title: `Víkend v Pečkách ${rozsah} | Kam v Pečkách`, description: `Co se děje v Pečkách o víkendu ${rozsah}${V.pecky.length ? ": " + V.pecky.slice(0, 4).map(a => a.nazev).join(", ") : ""}. Akce ve městě a okolí a změny otevírací doby.`, canonical: `${BASE}/vikend/`, body: vBodyV, crumbs: [{ text: "Kam v Pečkách", href: "/" }, { text: "Víkend" }], jsonld: vsechnyV.length ? { "@context": "https://schema.org", "@graph": vsechnyV.map(a => ({ "@type": "Event", name: a.nazev, startDate: a.zacatek, endDate: a.konec || undefined, url: a.url || undefined, eventStatus: a.zruseno ? "https://schema.org/EventCancelled" : "https://schema.org/EventScheduled", location: { "@type": "Place", name: a.misto || a.obec, address: { "@type": "PostalAddress", addressLocality: a.obec || "Pečky", addressCountry: "CZ" } } })) } : undefined }));
+  urls.push({ loc: `${BASE}/vikend/`, priority: "0.9", changefreq: "daily" });
+
   // praktické informace
   if (prakticke) {
     clean("prakticke");
@@ -218,6 +237,31 @@ ${svozKonci(sv, today) ? `<p><strong>${esc(svozKonci(sv, today))}</strong></p>` 
 
   // sitemap + robots
   write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u.loc}</loc><changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority></url>`).join("\n")}\n</urlset>\n`);
+  // llms.txt: stručný popis webu pro jazykové modely (audit A-13)
+  write("llms.txt", `# Kam v Pečkách
+
+> Nezávislý web pro obyvatele města Pečky (okres Kolín, Středočeský kraj): akce, svoz odpadu, uzavírky a odstávky, katalog podniků a služeb s otevírací dobou a výlety do okolí. U ověřených údajů je uvedený zdroj a datum kontroly. Kde údaj neznáme, chybí.
+
+## Aktuální přehledy
+
+- [Víkend v Pečkách](${BASE}/vikend/): akce na nejbližší víkend a změny otevírací doby, obnovuje se denně
+- [Akce](${BASE}/akce/): nadcházející akce v Pečkách a okolních obcích, obnovuje se denně
+- [Praktické](${BASE}/prakticke/): svoz odpadu po částech města, uzavírky a odstávky, telefony na poruchy
+
+## Katalog podniků a služeb
+
+${cats.map(k => `- [${SEO_NAMES[k] || k} v Pečkách](${BASE}/${slug(k)}/): ${podniky.filter(p => p.kategorie === k).length} záznamů`).join("\n")}
+
+Každý podnik má vlastní stránku na adrese ${BASE}/podnik/název/ s adresou, telefonem, otevírací dobou a zdrojem údajů.
+
+## Výlety
+
+- [Výlety z Peček](${BASE}/vylety/): ${mista.length} míst v okolí, vzdálenosti od nádraží Pečky
+
+## Další
+
+- [Mapa webu](${BASE}/sitemap.xml)
+`);
   write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${BASE}/sitemap.xml\n`);
   return { pages: urls.length, cats: cats.map(k => ({ k, slug: slug(k), name: SEO_NAMES[k] || k })) };
 };

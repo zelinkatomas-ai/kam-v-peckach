@@ -305,7 +305,7 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
   </form>
 </dialog>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" integrity="sha512-BwHfrr4c9kmRkLw6iXFdzcdWV/PGkVgiIyIWLLlTSXzWQzxuSg4DiQUCpauz/EWjgk5TYQqX/kvn9pG1NpYfqg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="data.js"></script>
 <script src="akce.js"></script>
 <script src="vylety.js"></script>
@@ -654,7 +654,7 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
       ${rPecky.length ? nejvys(rPecky, 5) : `<div class="empty" style="padding:16px 0">V Pečkách na příštích sedm dní žádnou akci nemáme.</div>`}
       ${U.potom && !U.tyden.length ? `<p class="desc" style="margin:10px 0 0">Další akce v Pečkách: ${esc(dm(U.potom.zacatek))} <a href="/?akce#a${esc(U.potom.id)}">${esc(U.potom.nazev)}</a></p>` : ""}
       ${U.okoli.length ? `<h2 class="group-h" style="margin-top:26px">Dnes kousek za Pečkami</h2>${nejvys(U.okoli.map(radek), 5)}` : ""}
-      <div class="cal"><a class="btn" href="/?akce">Celý týden a dál (${budouci.length})</a><button type="button" class="btn" data-poslat-akci>Poslat akci nebo změnu</button><span class="muted">Z kalendáře Pečeckého regionu a aktualit města, staženo ${esc(A.aktualizovano||"")}.${stareAkce ? " Data jsou starší než dva dny, akce si ověřte u pořadatele." : ""}</span></div></section>`);
+      <div class="cal"><a class="btn" href="/?akce">Celý týden a dál (${budouci.length})</a><a class="btn" href="/vikend/">Víkend</a><button type="button" class="btn" data-poslat-akci>Poslat akci nebo změnu</button><span class="muted">Z kalendáře Pečeckého regionu a aktualit města, staženo ${esc(A.aktualizovano||"")}.${stareAkce ? " Data jsou starší než dva dny, akce si ověřte u pořadatele." : ""}</span></div></section>`);
     // svoz: nejbližší termíny pro všechny části města v jedné tabulce
     const nextOf = (z, dr) => (sv.dny[z][dr]||[]).find(d=>d>=t);
     const cell = d => { if(!d) return `<td>–</td>`; const rel = relDay(d); return `<td><strong>${esc(fmtCz(d))}</strong><small class="${rel==="dnes"||rel==="zítra"?"soon":""}">${esc(rel)}</small></td>`; };

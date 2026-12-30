@@ -155,7 +155,8 @@ styl `leaflet.css` v repozitáři). Akce souřadnice nemají, tam je mapa vypnut
 
 ## Praktické Pečky
 
-Úvodní stránka webu (`/`): akce na příštích 7 dní po dnech, tabulka nejbližších svozů pro
+Úvodní stránka webu (`/`): čtyři rychlé volby a blok „Dnes v Pečkách“ s nejvýš pěti řádky (uzavírky a odstávky
+s jistým termínem, dnešní změny otevírací doby, akce dnes a do týdne, D-029), tabulka nejbližších svozů pro
 všechny části města s odkazy na kalendáře, aktuální uzavírky a odstávky, telefony na poruchy. Podniky se
 otevírají přes záložku nebo `/?podniky`.
 Z lišty má jen pole hledání, bez filtrů. Hledá v celém webu: poruchy, uzavírky, svoz, akce, podniky i výlety.
@@ -186,7 +187,8 @@ Hlavní aplikace je jedna stránka, kterou vyhledávače neumí rozložit na dot
 - `/obchody/`, `/sluzby/`, … pro každou kategorii, `/sluzby/kadernictvi-kosmetika-a-nehty/` pro každou podkategorii,
 - `/podnik/<slug>/` pro každý podnik se strukturovanými daty LocalBusiness (adresa, telefon, otevírací doba, GPS),
 - `/akce/` (nadcházející akce, přegenerováno denně workflow) a `/vylety/`,
-- `sitemap.xml` a `robots.txt`.
+- `/vikend/`: akce na nejbližší víkend, změny otevírací doby a okolí; stránka ke sdílení, obnovuje se denně (D-030),
+- `sitemap.xml`, `robots.txt` a `llms.txt` (stručný popis webu pro jazykové modely).
 
 Slug podniku vzniká z názvu a ukládá se i do `data.js`, karta v aplikaci na něj odkazuje tlačítkem „Stránka“.
 Titulky kategorií pro vyhledávače jsou v tabulce `SEO_NAMES`. Po změně dat stačí `node scripts/build.js`,

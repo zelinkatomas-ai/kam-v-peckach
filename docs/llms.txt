@@ -1,0 +1,30 @@
+# Kam v Pečkách
+
+> Nezávislý web pro obyvatele města Pečky (okres Kolín, Středočeský kraj): akce, svoz odpadu, uzavírky a odstávky, katalog podniků a služeb s otevírací dobou a výlety do okolí. U ověřených údajů je uvedený zdroj a datum kontroly. Kde údaj neznáme, chybí.
+
+## Aktuální přehledy
+
+- [Víkend v Pečkách](https://kamvpeckach.cz/vikend/): akce na nejbližší víkend a změny otevírací doby, obnovuje se denně
+- [Akce](https://kamvpeckach.cz/akce/): nadcházející akce v Pečkách a okolních obcích, obnovuje se denně
+- [Praktické](https://kamvpeckach.cz/prakticke/): svoz odpadu po částech města, uzavírky a odstávky, telefony na poruchy
+
+## Katalog podniků a služeb
+
+- [Obchody v Pečkách](https://kamvpeckach.cz/obchody/): 58 záznamů
+- [Služby a řemeslníci v Pečkách](https://kamvpeckach.cz/sluzby/): 115 záznamů
+- [Restaurace, hospody a občerstvení v Pečkách](https://kamvpeckach.cz/restaurace-a-obcerstveni/): 11 záznamů
+- [Autoservisy a auto-moto služby v Pečkách](https://kamvpeckach.cz/auto-moto/): 17 záznamů
+- [Lékaři, zubaři a lékárny v Pečkách](https://kamvpeckach.cz/zdravotnictvi/): 17 záznamů
+- [Sport, spolky a volný čas v Pečkách](https://kamvpeckach.cz/sport-a-volny-cas/): 21 záznamů
+- [Úřad, školy a instituce v Pečkách](https://kamvpeckach.cz/mesto-a-instituce/): 19 záznamů
+- [Firmy a výroba v Pečkách](https://kamvpeckach.cz/firmy-a-vyroba/): 17 záznamů
+
+Každý podnik má vlastní stránku na adrese https://kamvpeckach.cz/podnik/název/ s adresou, telefonem, otevírací dobou a zdrojem údajů.
+
+## Výlety
+
+- [Výlety z Peček](https://kamvpeckach.cz/vylety/): 23 míst v okolí, vzdálenosti od nádraží Pečky
+
+## Další
+
+- [Mapa webu](https://kamvpeckach.cz/sitemap.xml)

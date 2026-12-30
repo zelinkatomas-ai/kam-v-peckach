@@ -39,4 +39,13 @@ function keKontrole({ akce, aktualizovano, oznameni, podniky, rucni }, dnes, ted
   return out;
 }
 
-module.exports = { slozAkce, keKontrole };
+// Nejbližší víkend od pátku do neděle, v sobotu a v neděli ten právě probíhající. Vrací akce, které do něj
+// zasahují a ještě neskončily, zvlášť Pečky a okolí.
+function vikend(akce, dnes) {
+  const den = new Date(dnes + "T12:00:00Z").getUTCDay();   // 0 = neděle
+  const pa = plusDny(dnes, den === 0 ? -2 : den === 6 ? -1 : 5 - den), ne = plusDny(pa, 2), od = dnes > pa ? dnes : pa;
+  const v = akce.filter(a => a.zacatek.slice(0, 10) <= ne && (a.konec || a.zacatek).slice(0, 10) >= od);
+  return { pa, ne, od, pecky: v.filter(mistni), okoli: v.filter(a => !mistni(a)) };
+}
+
+module.exports = { slozAkce, keKontrole, vikend };

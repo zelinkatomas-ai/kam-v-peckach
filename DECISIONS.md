@@ -3,6 +3,18 @@
 Krátké záznamy: datum, rozhodnutí, důvod, ověření. Nové přidávej nahoru. Záznamy do 2026-10-25 jsou doplněné
 zpětně 2026-12-05 z historie repa a poznámek k projektu.
 
+## D-030 · 2026-12-30 · Víkendová stránka z dat, která už máme
+**Rozhodnutí:** Build generuje stránku `/vikend/`: nejbližší víkend od pátku do neděle (v sobotu a v neděli ten
+probíhající), akce přímo v Pečkách, potvrzené změny otevírací doby, které do víkendu zasahují, a akce v okolí.
+Data jsou vypsaná celá, slovo „dnes“ na stránce není, protože vzniká jednou až dvakrát denně. Akce, která už
+skončila, ze stránky zmizí při dalším buildu. Stránka je v mapě webu, v patičce podstránek a na úvodní stránce
+pod tlačítkem Víkend.
+**Důvod:** Jedna adresa, kterou jde každý čtvrtek sdílet a která se sama obnoví. Žádný nový zdroj ani ruční práce.
+**Co stránka neumí:** nezná státní svátky. Uvádí jen změny, které provozovatel zveřejnil a které jsou zapsané jako
+výjimka (D-026), a čtenáře na to upozorňuje.
+**Ověření:** test výběru víkendu (`vikend` ve `scripts/akce.js`) pro středu, pátek, sobotu, neděli a pondělí;
+náhled na 375 px a na desktopu pro víkend 1. až 3. 1. 2027.
+
 ## D-029 · 2026-12-30 · Úvodní stránka začíná dneškem v pár řádcích
 **Rozhodnutí:** Úvodní stránka místo plných karet akcí na sedm dní ukazuje krátký blok „Dnes v Pečkách“:
 dnešní změny otevírací doby, akce, které v Pečkách dnes běží, a akce, které tam začnou do týdne. Nejvýš pět

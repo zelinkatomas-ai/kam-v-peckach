@@ -157,3 +157,53 @@ test("úvod: dnešek v Pečkách, týden dopředu, nejbližší akce potom a dne
   assert.strictEqual(u.potom.id, "po");                     // zrušená akce se jako „další“ nenabízí
   assert.deepStrictEqual(id(u.okoli), ["vedle"]);           // z okolí jen dnešek
 });
+
+test("import: otevírací doba z Firmy.cz se převede na dny a časy (A-08)", () => {
+  const { parseOpening } = require("./import.js");
+  const h = parseOpening(["Mo-Fr 8:00–12:00, 13:00–17:00", "Sa 9.00-11.30"], ["Polední pauza.", "Polední pauza."]);
+  assert.deepStrictEqual(h.po, [["8:00", "12:00"], ["13:00", "17:00"]]);
+  assert.deepStrictEqual(h["pá"], h.po);
+  assert.deepStrictEqual(h.so, [["9:00", "11:30"]]);       // tečka v čase se sjednotí na dvojtečku
+  assert.deepStrictEqual(h.ne, []);                         // den bez údaje = zavřeno
+  assert.strictEqual(h.pozn, "Polední pauza.");             // stejná poznámka jen jednou
+  assert.deepStrictEqual(parseOpening(["Mo,We nonstop"]).st, [["0:00", "24:00"]]);
+  assert.strictEqual(parseOpening([]), null);               // bez údaje je doba neznámá, ne zavřeno
+  assert.strictEqual(parseOpening(["po dohodě"]), null);
+});
+
+test("import: duplicity se slučují podle názvu a adresy, sousedé a sdílený telefon ne (A-08)", () => {
+  const { slucovac } = require("./import.js");
+  const z = (id, nazev, adresa, telefony, zdroj) => ({ id, nazev, adresa, telefony, podkategorie: [], zdroj });
+  const s = slucovac();
+  [z("pecky-1", "Traficon – trafika", "Tř. Jana Švermy 255, Pečky", ["321 111 111"], "katalog firem pecky.cz"),
+   z("firmy-1", "TRAFICON", "Tř. Jana Švermy 255, Pečky", ["321 222 222"], "Firmy.cz"),
+   z("firmy-2", "Květiny Jana", "Tř. Jana Švermy 141, Pečky", ["321 333 333"], "Firmy.cz"),            // stejná ulice, jiné číslo
+   z("pecky-2", "AFK Pečky", "Na Stadionu 1, Pečky", ["321 444 444"], "katalog firem pecky.cz"),
+   z("firmy-3", "Hospoda Na Hřišti", "Na Stadionu 1, Pečky", ["321 444 444"], "Firmy.cz"),             // sdílený telefon, jiný podnik
+   z("firmy-4", "Zásilkovna box", "Chvalovická 10, Pečky", ["216 216 516"], "Firmy.cz"),
+   z("firmy-5", "Zásilkovna box", "Petra Bezruče 5, Pečky", ["216 216 516"], "Firmy.cz")].forEach(s.add);  // dvě provozovny
+  assert.deepStrictEqual(s.final.map(r => r.id), ["pecky-1", "firmy-2", "pecky-2", "firmy-3", "firmy-4", "firmy-5"]);
+  const t = s.final[0];
+  assert.deepStrictEqual(t.telefony, ["321 111 111", "321 222 222"]);
+  assert.deepStrictEqual(t.slouceno, ["firmy-1"]);
+  assert.strictEqual(t.zdroj, "katalog firem pecky.cz; Firmy.cz");
+});
+
+test("víkend: pátek až neděle, o víkendu ten probíhající; skončené akce na stránce nejsou", () => {
+  const { vikend } = require("./akce.js");
+  const akce = [
+    { id: "vystava", nazev: "Výstava", zacatek: "2026-11-18T12:00", konec: "2027-01-02T18:00", obec: "Pečky" },
+    { id: "patek", nazev: "Novoroční pochod", zacatek: "2027-01-01T10:00", obec: "Pečky" },
+    { id: "nedele", nazev: "Koncert", zacatek: "2027-01-03T17:00", obec: "Plaňany" },
+    { id: "pondeli", nazev: "Kurz", zacatek: "2027-01-04T18:00", obec: "Pečky" }];
+  const id = v => v.map(a => a.id);
+  const st = vikend(akce, "2026-12-30");                    // středa
+  assert.deepStrictEqual([st.pa, st.ne], ["2027-01-01", "2027-01-03"]);
+  assert.deepStrictEqual(id(st.pecky), ["vystava", "patek"]);
+  assert.deepStrictEqual(id(st.okoli), ["nedele"]);
+  assert.strictEqual(vikend(akce, "2027-01-01").pa, "2027-01-01");      // v pátek už je to tento víkend
+  assert.deepStrictEqual(id(vikend(akce, "2027-01-02").pecky), ["vystava"]);   // sobota: páteční pochod skončil
+  const ne = vikend(akce, "2027-01-03");
+  assert.deepStrictEqual([ne.pa, id(ne.pecky), id(ne.okoli)], ["2027-01-01", [], ["nedele"]]);
+  assert.deepStrictEqual([vikend(akce, "2027-01-04").pa, vikend(akce, "2027-01-04").ne], ["2027-01-08", "2027-01-10"]);   // v pondělí další víkend
+});
