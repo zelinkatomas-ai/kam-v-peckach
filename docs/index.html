@@ -643,7 +643,11 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
     const radek = a => `<a class="radek" href="/?akce#a${esc(a.id)}"><span class="kdy">${esc(kdy(a))}</span><span>${a.zruseno ? "Zrušeno: " : ""}${esc(a.nazev)}${jePecky(a) ? "" : ` <small>· ${esc(a.obec||"")}</small>`}</span></a>`;
     const zmena = p => { const v = LG.vyjimka(p, t); return `<a class="radek zmena" href="${p.slug ? `/podnik/${esc(p.slug)}/` : `/?podniky#p${esc(p.id)}`}"><span>${esc(p.nazev)}: ${v.od===v.do ? "dnes" : "do " + dm(v.do)} ${esc(vyjStav(v))} <small>· zdroj: ${esc(v.zdroj||"")}</small></span></a>`; };
     const nejvys = (v, n) => v.slice(0,n).join("") + (v.length > n ? `<details class="desc" style="margin:6px 0 0"><summary style="cursor:pointer">Zobrazit další (${v.length-n})</summary>${v.slice(n).join("")}</details>` : "");
-    const rPecky = [...P.filter(p => LG.vyjimka(p, t)).map(zmena), ...U.dnes.map(radek), ...U.tyden.map(radek)];
+    const ozVse = PR.oznameni.polozky||[], ozStav = o => LG.stavOznameni(o, t);
+    const oz = ozVse.filter(o => ozStav(o).aktualni && (!q || hitText(q, o.nazev, o.text))), ozStarsi = q ? [] : ozVse.filter(o => !ozStav(o).aktualni);
+    // uzavírka nebo odstávka jako první řádek; stejná sada jako v sekci níž, řádek na ni sjede
+    const omez = o => `<a class="radek zmena" href="#omezeni" data-rychle="omezeni"><span>${esc(o.nazev)} <small>· ${esc([[o.od ? "od " + dm(o.od) : "", o.do ? "do " + dm(o.do) : ""].filter(Boolean).join(" ") || "zveřejněno " + dm(o.zverejneno||""), ozStav(o).nejiste ? "konec nepotvrzen" : ""].filter(Boolean).join(", "))} · zdroj: ${esc(o.zdroj)}</small></span></a>`;
+    const rPecky = [...oz.map(omez), ...P.filter(p => LG.vyjimka(p, t)).map(zmena), ...U.dnes.map(radek), ...U.tyden.map(radek)];
     const stareAkce = !(Date.now() - Date.parse((A.aktualizovano||"").replace(" ","T")+"Z") < 48*3600000);
     const hRychle = `<nav class="rychle" aria-label="Rychlé volby"><button type="button" data-rychle="svoz">Svoz</button><button type="button" data-rychle="poruchy">Poruchy</button><button type="button" data-rychle="otevreno" title="Podniky a služby, které mají právě otevřeno">Otevřeno</button><button type="button" data-rychle="deti" title="Akce, místa a výlety pro děti">S dětmi</button></nav>`;
     const hTyden = (`<section class="prak" id="tyden"><h2 class="group-h sdatem">Dnes v Pečkách <span>${esc(fmtCz(t))}</span></h2>
@@ -665,8 +669,6 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
       <details class="desc" style="margin:8px 0 0"><summary style="cursor:pointer">Pravidla svozu ${sv.rok}</summary><ul style="margin:8px 0 0;padding-left:18px">${pravidla}</ul><p style="margin:8px 0 0">${esc(sv.poznamka)}</p></details>
       <p class="src">Zdroj: <a href="${esc(sv.zdrojUrl)}" target="_blank" rel="noopener">${esc(sv.zdroj)}</a> · ověřeno ${esc(sv.overeno)}</p></section>`);
     // uzavírky a odstávky
-    const ozVse = PR.oznameni.polozky||[], ozStav = o => LG.stavOznameni(o, t);
-    const oz = ozVse.filter(o => ozStav(o).aktualni && (!q || hitText(q, o.nazev, o.text))), ozStarsi = q ? [] : ozVse.filter(o => !ozStav(o).aktualni);
     const ozCard = o => `<article class="notice"><h3><a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.nazev)}</a></h3><div class="meta">${o.od?`od ${esc(fmtCz(o.od.slice(0,10)))}${o.do?` do ${esc(fmtCz(o.do.slice(0,10)))}`:""} · `:""}zveřejněno ${esc(fmtCz((o.zverejneno||"").slice(0,10)))} · ${esc(o.zdroj)}</div><p>${esc(o.text.slice(0,320))}${o.text.length>320?"…":""}</p>${ozStav(o).aktualni && ozStav(o).nejiste ? `<p class="meta">Termín z oznámení uplynul a konec město nepotvrdilo. Ověřte u provozovatele.</p>` : ""}</article>`;
     const hOmezeni = (`<section class="prak" id="omezeni"><h2 class="group-h">Aktuální uzavírky a odstávky</h2>${oz.length ? oz.map(ozCard).join("") : `<div class="empty" style="padding:16px 0">Město teď žádné omezení nehlásí.</div>`}
       ${ozStarsi.length ? `<details class="desc" style="margin:8px 0 0"><summary style="cursor:pointer">Starší oznámení (${ozStarsi.length})</summary><div style="margin-top:10px">${ozStarsi.map(ozCard).join("")}</div></details>` : ""}
@@ -698,7 +700,7 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
   });
   // rychlé volby na úvodní stránce; bez kotvy v adrese, protože #p… a #v… při načtení otevírají jiné sekce
   document.addEventListener("click", e => {
-    const b = e.target.closest("[data-rychle]"); if(!b) return; const k = b.dataset.rychle;
+    const b = e.target.closest("[data-rychle]"); if(!b) return; e.preventDefault(); const k = b.dataset.rychle;
     if(k === "otevreno"){ state.open = true; $("#openNow").setAttribute("aria-pressed", "true"); setMode("podniky"); window.scrollTo(0, 0); }
     else if(k === "deti"){ $("#q").value = state.q = "děti"; render(); }
     else document.getElementById(k).scrollIntoView({behavior:"smooth", block:"start"});
