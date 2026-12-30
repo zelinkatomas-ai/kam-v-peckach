@@ -501,6 +501,583 @@
    "zdroj": "sokolpecky.cz, stránka oddílu a rozvrh sokolovny 2026/2027",
    "zkontrolovano": "2026-12-30",
    "url": "http://sokolpecky.cz/oddily/cviceni-pro-seniory"
+  },
+  {
+   "id": "vzc-babysport",
+   "nazev": "Babysport – rodiče s dětmi",
+   "poradatel": "Vzdělávací centrum Pečecka",
+   "podnik": "pecky-6779",
+   "komu": "deti",
+   "pro": "děti 1–3 roky s rodičem (v popisu kroužku 1,5–3 roky)",
+   "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
+   "terminy": [
+    {
+     "dny": [
+      "čt"
+     ],
+     "od": "8:30",
+     "do": "9:15"
+    }
+   ],
+   "zdroj": "vzcentrum.cz, nabídka kroužků 2026/2027",
+   "zkontrolovano": "2026-12-30",
+   "url": "https://www.vzcentrum.cz/krouzky/263-babysport-rodice-s-detmi"
+  },
+  {
+   "id": "vzc-klubik",
+   "nazev": "Klubík",
+   "poradatel": "Vzdělávací centrum Pečecka",
+   "podnik": "pecky-6779",
+   "komu": "deti",
+   "pro": "děti 2–3 roky bez doprovodu rodičů",
+   "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
+   "terminy": [
+    {
+     "dny": [
+      "út"
+     ],
+     "od": "8:00",
+     "do": "11:00"
+    }
+   ],
+   "zdroj": "vzcentrum.cz, nabídka kroužků 2026/2027",
+   "zkontrolovano": "2026-12-30",
+   "url": "https://www.vzcentrum.cz/krouzky/250-klubik-1"
+  },
+  {
+   "id": "vzc-sportovky",
+   "nazev": "Sportovky",
+   "poradatel": "Vzdělávací centrum Pečecka",
+   "podnik": "pecky-6779",
+   "komu": "deti",
+   "pro": "pohybová všestrannost, 3–11 let",
+   "misto": "atletický stadion",
+   "terminy": [
+    {
+     "dny": [
+      "po"
+     ],
+     "od": "15:00",
+     "do": "17:00",
+     "skupina": "1. stupeň ZŠ (6–11 let)"
+    },
+    {
+     "dny": [
+      "st"
+     ],
+     "od": "15:15",
+     "do": "16:15",
+     "skupina": "MŠ (3–6 let)"
+    }
+   ],
+   "pozn": "Cvičí se celý rok venku, v nutných případech v sálech kulturního domu.",
+   "zdroj": "vzcentrum.cz, nabídka kroužků 2026/2027",
+   "zkontrolovano": "2026-12-30",
+   "url": "https://www.vzcentrum.cz/krouzky"
+  },
+  {
+   "id": "vzc-detska-joga",
+   "nazev": "Dětská jóga – zvířátková",
+   "poradatel": "Vzdělávací centrum Pečecka",
+   "podnik": "pecky-6779",
+   "komu": "deti",
+   "pro": "předškoláci a prvňáci (5–7 let)",
+   "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
+   "terminy": [
+    {
+     "dny": [
+      "po"
+     ],
+     "od": "16:00",
+     "do": "16:45"
+    }
+   ],
+   "zdroj": "vzcentrum.cz, nabídka kroužků 2026/2027",
+   "zkontrolovano": "2026-12-30",
+   "url": "https://www.vzcentrum.cz/krouzky/290-detska-joga-zviratkova"
+  },
+  {
+   "id": "vzc-tvorilek",
+   "nazev": "Tvořílek",
+   "poradatel": "Vzdělávací centrum Pečecka",
+   "podnik": "pecky-6779",
+   "komu": "deti",
+   "pro": "4–7 let",
+   "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
+   "terminy": [
+    {
+     "dny": [
+      "po"
+     ],
+     "od": "14:45",
+     "do": "15:45",
+     "skupina": "skupina 1"
+    },
+    {
+     "dny": [
+      "po"
+     ],
+     "od": "15:45",
+     "do": "16:45",
+     "skupina": "skupina 2"
+    }
+   ],
+   "zdroj": "vzcentrum.cz, nabídka kroužků 2026/2027",
+   "zkontrolovano": "2026-12-30",
+   "url": "https://www.vzcentrum.cz/krouzky"
+  },
+  {
+   "id": "vzc-predskolacek",
+   "nazev": "Předškoláček",
+   "poradatel": "Vzdělávací centrum Pečecka",
+   "podnik": "pecky-6779",
+   "komu": "deti",
+   "pro": "5–6 let",
+   "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
+   "terminy": [
+    {
+     "dny": [
+      "út"
+     ],
+     "od": "15:00",
+     "do": "15:55",
+     "skupina": "skupina 1"
+    },
+    {
+     "dny": [
+      "út"
+     ],
+     "od": "16:00",
+     "do": "16:55",
+     "skupina": "skupina 2"
+    }
+   ],
+   "zdroj": "vzcentrum.cz, nabídka kroužků 2026/2027",
+   "zkontrolovano": "2026-12-30",
+   "url": "https://www.vzcentrum.cz/krouzky"
+  },
+  {
+   "id": "vzc-hracske-doupe",
+   "nazev": "Hráčské doupě",
+   "poradatel": "Vzdělávací centrum Pečecka",
+   "podnik": "pecky-6779",
+   "komu": "deti",
+   "pro": "deskové hry, 4–11 let",
+   "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
+   "terminy": [
+    {
+     "dny": [
+      "st"
+     ],
+     "od": "13:30",
+     "do": "14:30",
+     "skupina": "deskovky, ZŠ (6–11 let)"
+    },
+    {
+     "dny": [
+      "st"
+     ],
+     "od": "14:45",
+     "do": "15:30",
+     "skupina": "MŠ (4–6 let)"
+    }
+   ],
+   "zdroj": "vzcentrum.cz, nabídka kroužků 2026/2027",
+   "zkontrolovano": "2026-12-30",
+   "url": "https://www.vzcentrum.cz/krouzky"
+  },
+  {
+   "id": "vzc-skolicka-prvni-pomoci",
+   "nazev": "Školička první pomoci",
+   "poradatel": "Vzdělávací centrum Pečecka",
+   "podnik": "pecky-6779",
+   "komu": "deti",
+   "pro": "4–10 let",
+   "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
+   "terminy": [
+    {
+     "dny": [
+      "st"
+     ],
+     "od": "15:25",
+     "do": "16:10",
+     "skupina": "Malý hrdina, MŠ (4–6 let)"
+    },
+    {
+     "dny": [
+      "st"
+     ],
+     "od": "16:15",
+     "do": "17:15",
+     "skupina": "Velký hrdina, ZŠ (6–10 let)"
+    }
+   ],
+   "zdroj": "vzcentrum.cz, nabídka kroužků 2026/2027",
+   "zkontrolovano": "2026-12-30",
+   "url": "https://www.vzcentrum.cz/krouzky"
+  },
+  {
+   "id": "vzc-anglictina-deti",
+   "nazev": "Angličtina pro děti",
+   "poradatel": "Vzdělávací centrum Pečecka",
+   "podnik": "pecky-6779",
+   "komu": "deti",
+   "pro": "předškoláci a 1.–4. třída ZŠ",
+   "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
+   "terminy": [
+    {
+     "dny": [
+      "čt"
+     ],
+     "od": "13:15",
+     "do": "14:00",
+     "skupina": "1. třída ZŠ, pokročilí (6–7 let)"
+    },
+    {
+     "dny": [
+      "čt"
+     ],
+     "od": "14:05",
+     "do": "14:50",
+     "skupina": "2.–4. třída ZŠ, pokročilí (7–10 let)"
+    },
+    {
+     "dny": [
+      "čt"
+     ],
+     "od": "14:55",
+     "do": "15:40",
+     "skupina": "předškoláci, začátečníci (5–6 let)"
+    }
+   ],
+   "zdroj": "vzcentrum.cz, nabídka kroužků 2026/2027",
+   "zkontrolovano": "2026-12-30",
+   "url": "https://www.vzcentrum.cz/krouzky"
+  },
+  {
+   "id": "vzc-kreativ",
+   "nazev": "Kreativ",
+   "poradatel": "Vzdělávací centrum Pečecka",
+   "podnik": "pecky-6779",
+   "komu": "deti",
+   "pro": "tvoření, předškolačky až 3. třída ZŠ (5–9 let)",
+   "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
+   "terminy": [
+    {
+     "dny": [
+      "po"
+     ],
+     "od": "13:00",
+     "do": "14:30"
+    }
+   ],
+   "zdroj": "vzcentrum.cz, nabídka kroužků 2026/2027",
+   "zkontrolovano": "2026-12-30",
+   "url": "https://www.vzcentrum.cz/krouzky/270-kreativ-predskolacky-3-trida-zs"
+  },
+  {
+   "id": "vzc-keramika-deti",
+   "nazev": "Keramika pro děti",
+   "poradatel": "Vzdělávací centrum Pečecka",
+   "podnik": "pecky-6779",
+   "komu": "deti",
+   "pro": "1. stupeň ZŠ (6–11 let)",
+   "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
+   "terminy": [
+    {
+     "dny": [
+      "čt"
+     ],
+     "od": "13:00",
+     "do": "13:50",
+     "skupina": "skupina 1"
+    },
+    {
+     "dny": [
+      "čt"
+     ],
+     "od": "14:00",
+     "do": "14:50",
+     "skupina": "skupina 2"
+    },
+    {
+     "dny": [
+      "čt"
+     ],
+     "od": "15:00",
+     "do": "15:50",
+     "skupina": "skupina 3"
+    },
+    {
+     "dny": [
+      "čt"
+     ],
+     "od": "16:00",
+     "do": "16:50",
+     "skupina": "skupina 4"
+    }
+   ],
+   "zdroj": "vzcentrum.cz, nabídka kroužků 2026/2027",
+   "zkontrolovano": "2026-12-30",
+   "url": "https://www.vzcentrum.cz/krouzky"
+  },
+  {
+   "id": "vzc-atelier-junior",
+   "nazev": "Ateliér junior",
+   "poradatel": "Vzdělávací centrum Pečecka",
+   "podnik": "pecky-6779",
+   "komu": "deti",
+   "pro": "kresba a malba, 1. stupeň ZŠ (6–11 let)",
+   "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
+   "terminy": [
+    {
+     "dny": [
+      "út"
+     ],
+     "od": "13:00",
+     "do": "13:55",
+     "skupina": "skupina 1"
+    },
+    {
+     "dny": [
+      "út"
+     ],
+     "od": "14:00",
+     "do": "14:55",
+     "skupina": "skupina 2"
+    }
+   ],
+   "zdroj": "vzcentrum.cz, nabídka kroužků 2026/2027",
+   "zkontrolovano": "2026-12-30",
+   "url": "https://www.vzcentrum.cz/krouzky"
+  },
+  {
+   "id": "vzc-holciciny",
+   "nazev": "Holčičiny",
+   "poradatel": "Vzdělávací centrum Pečecka",
+   "podnik": "pecky-6779",
+   "komu": "deti",
+   "pro": "tvoření pro děvčata, 3.–9. třída ZŠ (10–15 let)",
+   "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
+   "terminy": [
+    {
+     "dny": [
+      "út"
+     ],
+     "od": "16:00",
+     "do": "17:30"
+    }
+   ],
+   "zdroj": "vzcentrum.cz, nabídka kroužků 2026/2027",
+   "zkontrolovano": "2026-12-30",
+   "url": "https://www.vzcentrum.cz/krouzky/271-holciciny-3-9-trida-zs"
+  },
+  {
+   "id": "vzc-atelier-talent",
+   "nazev": "Ateliér talent",
+   "poradatel": "Vzdělávací centrum Pečecka",
+   "podnik": "pecky-6779",
+   "komu": "deti",
+   "pro": "příprava na talentové zkoušky, 13–20 let",
+   "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
+   "terminy": [
+    {
+     "dny": [
+      "pá"
+     ],
+     "od": "14:00",
+     "do": "18:00"
+    }
+   ],
+   "zdroj": "vzcentrum.cz, nabídka kroužků 2026/2027",
+   "zkontrolovano": "2026-12-30",
+   "url": "https://www.vzcentrum.cz/krouzky/280-atelier-talent"
+  },
+  {
+   "id": "vzc-priprava-na-prijimaci-zkousky",
+   "nazev": "Příprava na přijímací zkoušky",
+   "poradatel": "Vzdělávací centrum Pečecka",
+   "podnik": "pecky-6779",
+   "komu": "deti",
+   "pro": "9. třída (14–15 let)",
+   "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
+   "terminy": [
+    {
+     "dny": [
+      "po"
+     ],
+     "od": "14:00",
+     "do": "15:55",
+     "skupina": "gymnázia/jedničkáři"
+    },
+    {
+     "dny": [
+      "po"
+     ],
+     "od": "14:00",
+     "do": "15:55",
+     "skupina": "dvojkaři/trojkaři"
+    },
+    {
+     "dny": [
+      "po"
+     ],
+     "od": "16:00",
+     "do": "17:55",
+     "skupina": "gymnázia/jedničkáři"
+    },
+    {
+     "dny": [
+      "po"
+     ],
+     "od": "16:00",
+     "do": "17:55",
+     "skupina": "dvojkaři/trojkaři"
+    }
+   ],
+   "zdroj": "vzcentrum.cz, nabídka kroužků 2026/2027",
+   "zkontrolovano": "2026-12-30",
+   "url": "https://www.vzcentrum.cz/krouzky"
+  },
+  {
+   "id": "vzc-atelier",
+   "nazev": "Ateliér",
+   "poradatel": "Vzdělávací centrum Pečecka",
+   "podnik": "pecky-6779",
+   "komu": "vsichni",
+   "pro": "kresba a malba, od 11 let",
+   "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
+   "terminy": [
+    {
+     "dny": [
+      "st"
+     ],
+     "od": "17:00",
+     "do": "19:00"
+    }
+   ],
+   "pozn": "Ateliér je otevřený i každou poslední sobotu v měsíci.",
+   "zdroj": "vzcentrum.cz, nabídka kroužků 2026/2027",
+   "zkontrolovano": "2026-12-30",
+   "url": "https://www.vzcentrum.cz/krouzky/279-atelier"
+  },
+  {
+   "id": "vzc-keramika-dospeli",
+   "nazev": "Keramika pro dospělé",
+   "poradatel": "Vzdělávací centrum Pečecka",
+   "podnik": "pecky-6779",
+   "komu": "dospeli",
+   "pro": "od 12 let",
+   "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
+   "terminy": [
+    {
+     "dny": [
+      "po"
+     ],
+     "od": "17:30",
+     "do": "19:30"
+    }
+   ],
+   "zdroj": "vzcentrum.cz, nabídka kroužků 2026/2027",
+   "zkontrolovano": "2026-12-30",
+   "url": "https://www.vzcentrum.cz/krouzky/276-keramika-pro-dospele"
+  },
+  {
+   "id": "vzc-anglictina-dospeli",
+   "nazev": "Angličtina pro dospělé",
+   "poradatel": "Vzdělávací centrum Pečecka",
+   "podnik": "pecky-6779",
+   "komu": "dospeli",
+   "pro": "od 16 let, skupina pro seniory od 55 let",
+   "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
+   "terminy": [
+    {
+     "dny": [
+      "út"
+     ],
+     "od": "16:30",
+     "do": "18:00",
+     "skupina": "senioři, pokročilí B1"
+    },
+    {
+     "dny": [
+      "út"
+     ],
+     "od": "18:00",
+     "do": "19:00",
+     "skupina": "A2"
+    },
+    {
+     "dny": [
+      "út"
+     ],
+     "od": "19:00",
+     "do": "20:00",
+     "skupina": "B2"
+    },
+    {
+     "dny": [
+      "st"
+     ],
+     "od": "17:30",
+     "do": "19:00",
+     "skupina": "B1"
+    }
+   ],
+   "zdroj": "vzcentrum.cz, nabídka kroužků 2026/2027",
+   "zkontrolovano": "2026-12-30",
+   "url": "https://www.vzcentrum.cz/krouzky"
+  },
+  {
+   "id": "vzc-nemcina",
+   "nazev": "Němčina",
+   "poradatel": "Vzdělávací centrum Pečecka",
+   "podnik": "pecky-6779",
+   "komu": "dospeli",
+   "pro": "od 16 let",
+   "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
+   "terminy": [
+    {
+     "dny": [
+      "st"
+     ],
+     "od": "15:10",
+     "do": "15:55",
+     "skupina": "A2"
+    },
+    {
+     "dny": [
+      "st"
+     ],
+     "od": "16:00",
+     "do": "16:45",
+     "skupina": "B1"
+    }
+   ],
+   "zdroj": "vzcentrum.cz, nabídka kroužků 2026/2027",
+   "zkontrolovano": "2026-12-30",
+   "url": "https://www.vzcentrum.cz/krouzky"
+  },
+  {
+   "id": "vzc-spanelstina",
+   "nazev": "Španělština – začátečníci (i ti věční)",
+   "poradatel": "Vzdělávací centrum Pečecka",
+   "podnik": "pecky-6779",
+   "komu": "dospeli",
+   "pro": "15–75 let",
+   "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
+   "terminy": [
+    {
+     "dny": [
+      "út"
+     ],
+     "od": "18:45",
+     "do": "20:15"
+    }
+   ],
+   "zdroj": "vzcentrum.cz, nabídka kroužků 2026/2027",
+   "zkontrolovano": "2026-12-30",
+   "url": "https://www.vzcentrum.cz/krouzky/281-spanelstina-zacatecnici-i-ti-vecni"
   }
  ],
  "bezRozvrhu": [
@@ -511,6 +1088,15 @@
    "pozn": "Časy tréninků klub na webu neuvádí.",
    "url": "https://www.afkpecky.cz/",
    "zdroj": "afkpecky.cz",
+   "zkontrolovano": "2026-12-30"
+  },
+  {
+   "poradatel": "Vzdělávací centrum Pečecka",
+   "podnik": "pecky-6779",
+   "co": "Výletník: sobotní celodenní výlety jednou měsíčně pro děti 6–15 let. Říkání: individuální lekce nápravy řeči pro děti 4–10 let. S kytarou za písničkou: kytara pro děti 9–15 let.",
+   "pozn": "Výlety centrum vyhlašuje průběžně. Říkání nemá na webu pevný rozvrh, termín kytary se domlouvá podle zájemců.",
+   "url": "https://www.vzcentrum.cz/krouzky",
+   "zdroj": "vzcentrum.cz, nabídka kroužků 2026/2027",
    "zkontrolovano": "2026-12-30"
   }
  ]

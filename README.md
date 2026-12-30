@@ -182,7 +182,7 @@ Sběrný dvůr je v Podnicích (kategorie Město a instituce) s hodinami ověře
 ## Kroužky a sport
 
 Stránka `/krouzky/` a řádky v hledání na úvodní stránce vznikají z ručně vedeného `data/krouzky.json` (D-031).
-Zapisuje se jen to, co oddíl sám zveřejnil, časy 1:1 ze zdroje:
+Zapisuje se jen to, co pořadatel sám zveřejnil (Sokol, TJ Spartak, Vzdělávací centrum), časy 1:1 ze zdroje:
 
 ```json
 {
@@ -194,7 +194,8 @@ Zapisuje se jen to, co oddíl sám zveřejnil, časy 1:1 ze zdroje:
 ```
 
 `komu` je `deti`, `vsichni` nebo `dospeli`. Termín bez známého konce má `"do": ""`. Jména, e-maily a telefony
-cvičitelů se nepřepisují, karta odkazuje na stránku oddílu. Oddíl bez zveřejněných časů patří do `bezRozvrhu`.
+cvičitelů a lektorů se nepřepisují, karta odkazuje na stránku pořadatele. Ceny a volná místa se taky nepřepisují
+(mění se). Více skupin téhož kroužku je jedna karta s více termíny. Co nemá zveřejněný čas, patří do `bezRozvrhu`.
 Klíče s podtržítkem (`_duvod`) na web nejdou. `platiDo` říká, do kdy rozvrhy platí; potom je build připomene
 v seznamu Ke kontrole. Kontrolu dat dělá `scripts/krouzky.js`.
 

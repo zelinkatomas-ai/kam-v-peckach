@@ -3,6 +3,20 @@
 Krátké záznamy: datum, rozhodnutí, důvod, ověření. Nové přidávej nahoru. Záznamy do 2026-10-25 jsou doplněné
 zpětně 2026-12-05 z historie repa a poznámek k projektu.
 
+## D-033 · 2026-12-30 · Kroužky Vzdělávacího centra na stránce Kroužky a sport
+**Rozhodnutí:** Do `data/krouzky.json` přibyly kroužky a kurzy Vzdělávacího centra Pečecka na školní rok
+2026/2027: 20 karet z 38 kroužků (jazyky, výtvarné a keramické kroužky, pohyb, předškoláci, příprava na
+přijímací zkoušky). Více skupin téhož kroužku je jedna karta s více termíny, stejně jako u basketbalu.
+**Zdroj:** vzcentrum.cz, stránka Kroužky, čtená ručně jednou; u deseti kroužků i jejich detail. Postup je
+stejný jako v D-031.
+**Co se nepřepisuje:** ceny a obsazenost (mění se během roku, karta odkazuje na stránku centra) a jména lektorů.
+**Co na stránce není:** taneční kurz pro mládež (skončil věnečkem 11. 12. 2026). Výletník, Říkání a S kytarou
+za písničkou nemají pevný týdenní čas, jsou proto v části Bez zveřejněného rozvrhu.
+**Rozpor zdroje:** Babysport má v přehledu věk 1–3 roky a v popisu 1,5–3 roky; na kartě je obojí.
+**Změna textů:** úvod stránky mluví o pořadatelích místo o oddílech, odkaz na kartě se jmenuje Podrobnosti
+a kontakt.
+**Ověření:** testy; náhled stránky na 375 px a na desktopu; hledání „angličtina“ a „keramika“ na úvodní stránce.
+
 ## D-032 · 2026-12-30 · Odkazy na weby v katalogu: co se odstraňuje a co zůstává
 **Rozhodnutí:** Odkaz na web (a e-mail na stejné doméně) se z katalogu odstraní, když doména už není
 registrovaná, je v registru neaktivní, byla nově registrovaná někým, koho nejde ověřit, nebo když hostingová
