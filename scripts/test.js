@@ -140,3 +140,20 @@ test("sociální sítě se strojově nečtou: žádný skript na ně neposílá 
     assert.ok(!/fetch\([^)]*(facebook|instagram|fbcdn)/i.test(src) && !/https?:\/\/[^"'`\s]*(facebook|instagram|fbcdn)\.[a-z]+/i.test(src), f);
   }
 });
+
+test("úvod: dnešek v Pečkách, týden dopředu, nejbližší akce potom a dnešek v okolí", () => {
+  const L = require("../docs/logika.js");
+  const akce = [
+    { id: "po", nazev: "Ples", zacatek: "2027-02-13T20:00", obec: "Pečky" },
+    { id: "vystava", nazev: "Výstava", zacatek: "2026-11-18T12:00", konec: "2026-12-31T18:00", obec: "Pečky" },
+    { id: "skoncila", nazev: "Trhy", zacatek: "2026-12-20T09:00", obec: "Pečky" },
+    { id: "sobota", nazev: "Bruslení", zacatek: "2027-01-02T14:00", obec: "Pečky" },
+    { id: "zrusena", nazev: "Koncert", zacatek: "2027-02-01T19:00", obec: "Pečky", zruseno: true },
+    { id: "vedle", nazev: "Ohlédnutí", zacatek: "2026-12-30T17:00", obec: "Chotutice" },
+    { id: "vedle-zitra", nazev: "Ohňostroj", zacatek: "2026-12-31T23:00", obec: "Plaňany" }];
+  const u = L.uvod(akce, "2026-12-30"), id = v => v.map(a => a.id);
+  assert.deepStrictEqual(id(u.dnes), ["vystava"]);          // probíhající výstava patří pod dnešek, skončené trhy ne
+  assert.deepStrictEqual(id(u.tyden), ["sobota"]);
+  assert.strictEqual(u.potom.id, "po");                     // zrušená akce se jako „další“ nenabízí
+  assert.deepStrictEqual(id(u.okoli), ["vedle"]);           // z okolí jen dnešek
+});

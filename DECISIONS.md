@@ -3,6 +3,16 @@
 Krátké záznamy: datum, rozhodnutí, důvod, ověření. Nové přidávej nahoru. Záznamy do 2026-10-25 jsou doplněné
 zpětně 2026-12-05 z historie repa a poznámek k projektu.
 
+## D-029 · 2026-12-30 · Úvodní stránka začíná dneškem v pár řádcích
+**Rozhodnutí:** Úvodní stránka místo plných karet akcí na sedm dní ukazuje krátký blok „Dnes v Pečkách“:
+dnešní změny otevírací doby, akce, které v Pečkách dnes běží, a akce, které tam začnou do týdne. Nejvýš pět
+řádků, zbytek je pod „Zobrazit další“. Když do týdne v Pečkách nic nezačíná, je pod tím nejbližší další akce.
+Z okolí se ukazuje jen dnešek. Plné karty a celý týden jsou v záložce Akce. Nad blokem jsou čtyři rychlé volby:
+Svoz, Poruchy, Otevřeno (podniky s filtrem „otevřeno teď“) a S dětmi (hledání „děti“ na celém webu).
+**Důvod:** Na telefonu zabíraly karty akcí z okolí první tři obrazovky a svoz s poruchami byly až pod nimi.
+**Co se nezměnilo:** hledání, svoz, uzavírky a poruchy; statická stránka `/prakticke/` dál ukazuje týden.
+**Ověření:** test výběru řádků (`uvod` v `docs/logika.js`); náhled na 360 px a na desktopu, všechny čtyři volby.
+
 ## D-028 · 2026-12-30 · Kontrola klíčových míst podle jejich vlastních webů
 **Rozhodnutí:** U míst, která lidé hledají nejčastěji (úřad, pošta, lékaři, lékárny, veterináři, obchody), se
 údaje ověřují na vlastním webu provozovatele, jedna stránka na místo, čtená ručně spuštěným dotazem. Co se

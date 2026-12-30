@@ -136,7 +136,7 @@ select{padding:9px 32px 9px 10px;border:1px solid var(--line-strong);border-radi
 .leaflet-control-attribution a{color:var(--muted)}
 
 /* praktické */
-.prak{margin:0 0 30px}
+.prak{margin:0 0 30px;scroll-margin-top:86px}
 .prak .src{font-size:12.5px;color:var(--muted);margin:8px 0 0}
 .prak .src a{color:var(--muted)}
 .next{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
@@ -146,6 +146,14 @@ select{padding:9px 32px 9px 10px;border:1px solid var(--line-strong);border-radi
 .next .rel{color:var(--accent);font-weight:600;font-size:14px}
 .next .rel.today{color:var(--warn)}
 .next .more{font-size:13px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
+.rychle{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 24px}
+.rychle button{background:none;cursor:pointer;border:1px solid var(--accent);color:var(--accent);border-radius:6px;padding:11px 2px;font:600 15px/1.1 var(--display);letter-spacing:.03em}
+.rychle button:hover{background:var(--accent-soft)}
+.group-h.sdatem{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.group-h.sdatem span{font-size:15px;color:var(--muted);letter-spacing:.02em}
+.radek{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);color:var(--ink);font-size:15.5px;line-height:1.35}
+.radek:hover{color:var(--accent);text-decoration:none}
+.radek .kdy{flex:0 0 4.4em;color:var(--muted)}.radek small{color:var(--muted);font-size:13px}
+.radek.zmena{background:var(--warn-soft);color:var(--warn);border:0;border-radius:6px;padding:9px 12px;margin-bottom:6px}.radek.zmena small{color:inherit}
 .cal{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:14.5px}
 .cal .btn{display:inline-block;background:none;cursor:pointer;border:1px solid var(--accent);color:var(--accent);border-radius:6px;padding:8px 14px;font:600 15px/1 var(--display);text-transform:uppercase;letter-spacing:.05em}
 .cal .btn:hover{background:var(--accent-soft);text-decoration:none}
@@ -627,16 +635,22 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
     if(!PR){ el.innerHTML = `<div class="empty">Praktické informace se zatím nenačetly.</div>`; $("#count").textContent=""; return; }
     const sv = PR.svoz, t = today(), q = dotaz(state.q);
     // tento týden: akce v příštích 7 dnech, po dnech jako v záložce Akce (probíhající kurzy a výstavy spadnou pod dnešek)
-    const lim7 = addDays(t, 7);
     const budouci = AK.filter(a => (a.konec||a.zacatek).slice(0,10) >= t);
-    const tydenAkce = budouci.filter(a => a.zacatek.slice(0,10) <= lim7).sort((a,b)=>a.zacatek.localeCompare(b.zacatek));
-    const tMistni = tydenAkce.filter(jePecky), tOkoli = tydenAkce.filter(a => !jePecky(a));
-    const zmeny = P.filter(p => LG.vyjimka(p, t)).map(p => { const v = LG.vyjimka(p, t); return `<article class="notice"><h3><a href="${p.slug ? `/podnik/${esc(p.slug)}/` : `/?podniky#p${esc(p.id)}`}">${esc(p.nazev)}</a></h3><p><strong>Do ${dm(v.do)} ${esc(vyjStav(v))}.</strong> ${esc(v.text||"")}</p><div class="meta">${vyjZdroj(v)}</div></article>`; }).join("");
+    // úvod: dnešek v pár řádcích, plné karty akcí jsou v záložce Akce
+    const U = LG.uvod(AK, t);
+    const kratce = iso => DAYN[new Date(iso+"T12:00").getDay()].slice(0,2) + " " + dm(iso);
+    const kdy = a => a.zacatek.slice(0,10) > t ? kratce(a.zacatek.slice(0,10)) : a.zacatek.slice(0,10) < t ? (a.konec ? "do " + dm(a.konec) : "probíhá") : (a.zacatek.slice(11,16) || "dnes");
+    const radek = a => `<a class="radek" href="/?akce#a${esc(a.id)}"><span class="kdy">${esc(kdy(a))}</span><span>${a.zruseno ? "Zrušeno: " : ""}${esc(a.nazev)}${jePecky(a) ? "" : ` <small>· ${esc(a.obec||"")}</small>`}</span></a>`;
+    const zmena = p => { const v = LG.vyjimka(p, t); return `<a class="radek zmena" href="${p.slug ? `/podnik/${esc(p.slug)}/` : `/?podniky#p${esc(p.id)}`}"><span>${esc(p.nazev)}: ${v.od===v.do ? "dnes" : "do " + dm(v.do)} ${esc(vyjStav(v))} <small>· zdroj: ${esc(v.zdroj||"")}</small></span></a>`; };
+    const nejvys = (v, n) => v.slice(0,n).join("") + (v.length > n ? `<details class="desc" style="margin:6px 0 0"><summary style="cursor:pointer">Zobrazit další (${v.length-n})</summary>${v.slice(n).join("")}</details>` : "");
+    const rPecky = [...P.filter(p => LG.vyjimka(p, t)).map(zmena), ...U.dnes.map(radek), ...U.tyden.map(radek)];
     const stareAkce = !(Date.now() - Date.parse((A.aktualizovano||"").replace(" ","T")+"Z") < 48*3600000);
-    const hTyden = (`<section class="prak" id="tyden"><h2 class="group-h">Tento týden v Pečkách</h2>${zmeny}
-      ${tMistni.length ? akceByDay(tMistni) : `<div class="empty" style="padding:16px 0">V Pečkách na příštích sedm dní žádnou akci nemáme.</div>`}
-      ${tOkoli.length ? `<h2 class="group-h" style="margin-top:26px">Kousek za Pečkami</h2>${akceByDay(tOkoli)}` : ""}
-      <div class="cal"><a class="btn" href="/?akce">Všechny akce (${budouci.length})</a><button type="button" class="btn" data-poslat-akci>Poslat akci nebo změnu</button><span class="muted">Z kalendáře Pečeckého regionu a aktualit města, staženo ${esc(A.aktualizovano||"")}.${stareAkce ? " Data jsou starší než dva dny, akce si ověřte u pořadatele." : ""}</span></div></section>`);
+    const hRychle = `<nav class="rychle" aria-label="Rychlé volby"><button type="button" data-rychle="svoz">Svoz</button><button type="button" data-rychle="poruchy">Poruchy</button><button type="button" data-rychle="otevreno" title="Podniky a služby, které mají právě otevřeno">Otevřeno</button><button type="button" data-rychle="deti" title="Akce, místa a výlety pro děti">S dětmi</button></nav>`;
+    const hTyden = (`<section class="prak" id="tyden"><h2 class="group-h sdatem">Dnes v Pečkách <span>${esc(fmtCz(t))}</span></h2>
+      ${rPecky.length ? nejvys(rPecky, 5) : `<div class="empty" style="padding:16px 0">V Pečkách na příštích sedm dní žádnou akci nemáme.</div>`}
+      ${U.potom && !U.tyden.length ? `<p class="desc" style="margin:10px 0 0">Další akce v Pečkách: ${esc(dm(U.potom.zacatek))} <a href="/?akce#a${esc(U.potom.id)}">${esc(U.potom.nazev)}</a></p>` : ""}
+      ${U.okoli.length ? `<h2 class="group-h" style="margin-top:26px">Dnes kousek za Pečkami</h2>${nejvys(U.okoli.map(radek), 5)}` : ""}
+      <div class="cal"><a class="btn" href="/?akce">Celý týden a dál (${budouci.length})</a><button type="button" class="btn" data-poslat-akci>Poslat akci nebo změnu</button><span class="muted">Z kalendáře Pečeckého regionu a aktualit města, staženo ${esc(A.aktualizovano||"")}.${stareAkce ? " Data jsou starší než dva dny, akce si ověřte u pořadatele." : ""}</span></div></section>`);
     // svoz: nejbližší termíny pro všechny části města v jedné tabulce
     const nextOf = (z, dr) => (sv.dny[z][dr]||[]).find(d=>d>=t);
     const cell = d => { if(!d) return `<td>–</td>`; const rel = relDay(d); return `<td><strong>${esc(fmtCz(d))}</strong><small class="${rel==="dnes"||rel==="zítra"?"soon":""}">${esc(rel)}</small></td>`; };
@@ -661,7 +675,7 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
     const por = PR.poruchy.filter(p => !q || hitText(q, p.co, p.kdo, p.pozn, p.telefon));
     const hPoruchy = (`<section class="prak" id="poruchy"><h2 class="group-h">Poruchy a odstávky: kam volat</h2><div class="grid">${por.map(p=>`<article class="card"><h3>${esc(p.co)}</h3><div>${esc(p.kdo)}</div><div style="font:600 22px/1.1 var(--display)"><a href="tel:${p.telefon.replace(/\s+/g,"")}">${esc(p.telefon)}</a></div><p class="desc">${esc(p.pozn)}</p><div class="foot"><span>zdroj: ${p.web?`<a href="${esc(p.web)}" target="_blank" rel="noopener">${esc(p.zdroj)}</a>`:esc(p.zdroj)}, ověřeno ${esc(p.overeno)}</span></div></article>`).join("")}</div></section>`);
     $("#count").textContent = "";
-    if(!q){ el.innerHTML = hTyden + hSvoz + hOmezeni + hPoruchy; return; }
+    if(!q){ el.innerHTML = hRychle + hTyden + hSvoz + hOmezeni + hPoruchy; return; }
     // s dotazem úvodní stránka prohledá celý web; delší seznamy zkrátí a odkáže do příslušné sekce
     const vic = (n, lim, mode, co) => n > lim ? `<div class="cal"><button type="button" class="btn" data-go="${mode}">${co} (${n})</button></div>` : "";
     const html = {
@@ -681,6 +695,13 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
     state.open = false; $("#openNow").setAttribute("aria-pressed", "false");
     $("#akceKdy").value = ak.kdy = "vse"; vy.km = 99; $("#vylKm").value = "99";
     setMode(b.dataset.go); window.scrollTo(0, 0);
+  });
+  // rychlé volby na úvodní stránce; bez kotvy v adrese, protože #p… a #v… při načtení otevírají jiné sekce
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-rychle]"); if(!b) return; const k = b.dataset.rychle;
+    if(k === "otevreno"){ state.open = true; $("#openNow").setAttribute("aria-pressed", "true"); setMode("podniky"); window.scrollTo(0, 0); }
+    else if(k === "deti"){ $("#q").value = state.q = "děti"; render(); }
+    else document.getElementById(k).scrollIntoView({behavior:"smooth", block:"start"});
   });
   function renderPrTabs(){ $("#tabs").innerHTML = ""; }
   tabs.addEventListener("click", e => { const a = e.target.closest("a[data-anchor]"); if(!a) return; e.preventDefault(); const t = document.getElementById(a.dataset.anchor); if(t) t.scrollIntoView({behavior:"smooth", block:"start"}); });

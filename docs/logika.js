@@ -104,6 +104,14 @@
     return { aktualni: den >= plusDny(iso, -7), nejiste: den < iso };
   }
 
-  const L = { norm, dotaz, shoda, skorePodniku, mistni, hledej, praha, plusDny, toMin, vyjimka, dnesOtevreno, otevrenoTed, stavOznameni };
+  // Úvodní stránka: co v Pečkách běží dnes, co tam začne do týdne, nejbližší akce potom a co je dnes v okolí.
+  function uvod(akce, iso) {
+    const den = a => a.zacatek.slice(0, 10), lim = plusDny(iso, 7);
+    const v = akce.filter(a => (a.konec || a.zacatek).slice(0, 10) >= iso).sort((a, b) => a.zacatek.localeCompare(b.zacatek));
+    const m = v.filter(mistni);
+    return { dnes: m.filter(a => den(a) <= iso), tyden: m.filter(a => den(a) > iso && den(a) <= lim),
+      potom: m.find(a => den(a) > lim && !a.zruseno) || null, okoli: v.filter(a => !mistni(a) && den(a) <= iso) };
+  }
+  const L = { norm, dotaz, shoda, skorePodniku, mistni, hledej, praha, plusDny, toMin, vyjimka, dnesOtevreno, otevrenoTed, stavOznameni, uvod };
   if (typeof module !== "undefined") module.exports = L; else root.PECKY_LOGIKA = L;
 })(this);
