@@ -22,7 +22,7 @@ komunitní centrum Pramínek (na webu je naposledy nabídka na 2025/2026 a krou�
 **Ověření:** test kontroly dat a hledání; náhled stránky na 375 px a na desktopu, dotazy „děti“, „kroužky“,
 „tenis“, „sokol“ na úvodní stránce.
 **Vedlejší nález:** doména vodacipecky.cz už nepatří oddílu vodní turistiky, je na ní cizí web s reklamními
-odkazy. Odkaz je z katalogu odstraněn úpravou v `data/upravy.json`.
+odkazy. Odkaz i e-mail na té doméně jsou z katalogu odstraněné úpravou v `data/upravy.json`.
 
 ## D-030 · 2026-12-30 · Víkendová stránka z dat, která už máme
 **Rozhodnutí:** Build generuje stránku `/vikend/`: nejbližší víkend od pátku do neděle (v sobotu a v neděli ten
