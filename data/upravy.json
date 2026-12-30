@@ -385,7 +385,18 @@
    "ne": []
   },
   "zdroj": "pecky.cz",
-  "zkontrolovano": "2026-09-14"
+  "zkontrolovano": "2026-09-14",
+  "vyjimky": [
+   {
+    "od": "2026-12-23",
+    "do": "2027-01-03",
+    "otevreno": [],
+    "text": "Během této doby se neobsluhují ani boxy na vracení knih (biblioboxy).",
+    "zdroj": "pececko.cz",
+    "zdrojUrl": "https://www.pececko.cz/vanocni-oteviraci-doba/",
+    "zkontrolovano": "2026-12-30"
+   }
+  ]
  },
  "pecky-6484": {
   "skryt": true,
@@ -724,5 +735,13 @@
  "firmy-13727016": {
   "skryt": true,
   "_duvod": "Dva profily téhož podniku na Firmy.cz (stejný telefon i e-mail, různé adresy). Ponechán novější firmy-13967331; která adresa platí, není ověřeno."
+ },
+ "mesto-apartman": {
+  "kategorie": "Služby",
+  "_duvod": "Ubytování není restaurace ani občerstvení (kontrola 30. 12. 2026)."
+ },
+ "firmy-12922177": {
+  "kategorie": "Služby",
+  "_duvod": "Ubytování není restaurace ani občerstvení (kontrola 30. 12. 2026)."
  }
 }

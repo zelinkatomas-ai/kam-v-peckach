@@ -4,7 +4,7 @@
 // Volá se ze scripts/build.js.
 const fs = require("fs");
 const path = require("path");
-const { stavOznameni } = require("../docs/logika.js");
+const { stavOznameni, praha } = require("../docs/logika.js");
 
 const DOCS = path.join(__dirname, "..", "docs");
 const BASE = "https://kamvpeckach.cz";
@@ -25,6 +25,9 @@ const SEO_NAMES = {
   "Město a instituce": "Úřad, školy a instituce", "Firmy a výroba": "Firmy a výroba"
 };
 
+// výjimky z rozvrhu, které ještě neskončily; s plným datem, protože stránka se generuje jednou denně
+const cz = iso => `${+iso.slice(8, 10)}. ${+iso.slice(5, 7)}. ${iso.slice(0, 4)}`;
+const vyjimkyHtml = p => (p.vyjimky || []).filter(v => v.do >= praha().iso).map(v => `<p><strong>${v.od === v.do ? cz(v.od) : cz(v.od) + " – " + cz(v.do)}: ${(v.otevreno || []).length ? "otevřeno " + v.otevreno.map(s => s.join("–")).join(", ") : "zavřeno"}.</strong> ${esc(v.text || "")} <span class="muted">Zdroj: ${v.zdrojUrl ? `<a href="${esc(v.zdrojUrl)}" rel="noopener" target="_blank">${esc(v.zdroj)}</a>` : esc(v.zdroj || "")}${v.zkontrolovano ? ", ověřeno " + esc(v.zkontrolovano) : ""}.</span></p>`).join("");
 function hoursRows(h) {
   if (!h) return "";
   const rows = DAYS.filter(d => h[d] !== undefined).map(d => `<tr><th>${DAY_NAME[d]}</th><td>${h[d].length ? h[d].map(s => s.join("–")).join(", ") : "zavřeno"}</td></tr>`).join("");
@@ -118,7 +121,7 @@ function businessPage(p, cats) {
 <p class="lead">${esc(p.podkategorie.join(", "))} · <a href="/${catSlug}/">${esc(SEO_NAMES[p.kategorie] || p.kategorie)} v Pečkách</a></p>
 ${p.popis ? `<p>${esc(p.popis)}</p>` : ""}
 <dl class="facts">${facts}</dl>
-${p.otevreno ? `<h2>Otevírací doba</h2>${hoursRows(p.otevreno)}` : `<p class="muted">Otevírací dobu zatím neznáme. Pokud ji víte, nahlaste ji v katalogu.</p>`}
+${p.otevreno ? `<h2>Otevírací doba</h2>${vyjimkyHtml(p)}${hoursRows(p.otevreno)}` : `${vyjimkyHtml(p)}<p class="muted">Otevírací dobu zatím neznáme. Pokud ji víte, nahlaste ji v katalogu.</p>`}
 <p><a class="btn primary" href="/#p${esc(p.id)}">Otevřít v katalogu</a><a class="btn" href="${mapy(p)}" rel="noopener" target="_blank">Ukázat na mapě</a></p>
 <p class="muted">Zdroj: ${esc(p.zdroj || "")}${p.zkontrolovano ? `, ověřeno ${esc(p.zkontrolovano)}` : ""}.</p>`;
   return page({ title, description, canonical, body, jsonld, crumbs: [{ text: "Kam v Pečkách", href: "/" }, { text: SEO_NAMES[p.kategorie] || p.kategorie, href: `/${catSlug}/` }, { text: p.nazev }] });

@@ -94,3 +94,22 @@ test("čas: den a hodina se počítají pro Pečky, ne pro místo, kde běží p
   assert.deepStrictEqual(L.praha(new Date("2026-12-30T12:00:00Z")), { iso: "2026-12-30", den: "st", min: 13 * 60 });
   assert.deepStrictEqual(L.praha(new Date("2026-06-30T22:30:00Z")), { iso: "2026-07-01", den: "st", min: 30 });
 });
+
+test("otevírací doba: potvrzená výjimka má přednost před týdenním rozvrhem", () => {
+  const knihovna = { ...require("../data/podniky.json").podniky.find(p => p.id === "pecky-6490"),
+    vyjimky: [{ od: "2026-12-23", do: "2027-01-03", otevreno: [] }] };
+  const v = iso => L.otevrenoTed(knihovna, L.praha(new Date(iso)));
+  assert.strictEqual(v("2026-12-30T13:00:00+01:00"), false, "středa 12–16, ale o svátcích zavřeno");
+  assert.strictEqual(v("2027-01-04T13:00:00+01:00"), true, "v pondělí po svátcích zase běžný rozvrh");
+  assert.strictEqual(v("2027-01-04T17:00:00+01:00"), false);
+  // výjimka může den i otevřít; bez rozvrhu a bez výjimky nevíme
+  assert.strictEqual(L.otevrenoTed({ otevreno: null, vyjimky: [{ od: "2026-12-31", do: "2026-12-31", otevreno: [["8:00", "11:00"]] }] }, L.praha(new Date("2026-12-31T09:00:00+01:00"))), true);
+  assert.strictEqual(L.otevrenoTed({ otevreno: null }, L.praha(new Date("2026-12-31T09:00:00+01:00"))), null);
+});
+
+test("aplikace: jméno L patří mapě (Leaflet), logika se jmenuje LG", () => {
+  // 30. 12. 2026 přestala fungovat mapa, protože `const L` v aplikaci překrylo knihovnu Leaflet
+  const html = fs.readFileSync(path.join(__dirname, "..", "docs", "index.html"), "utf8");
+  assert.ok(!/\b(const|let|var)\s+L\s*=/.test(html));
+  assert.ok(html.includes("const LG = window.PECKY_LOGIKA;"));
+});

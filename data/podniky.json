@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-17",
+ "aktualizovano": "2026-12-30",
  "kontaktEmail": "zelinka.tomas@gmail.com",
  "formEndpoint": "https://formspree.io/f/xnpqeglo",
  "kategorie": [
@@ -133,7 +133,7 @@
    "gps": null,
    "id": "mesto-apartman",
    "nazev": "Apartmán města Pečky",
-   "kategorie": "Restaurace a občerstvení",
+   "kategorie": "Služby",
    "podkategorie": [
     "Ubytování"
    ],
@@ -4862,6 +4862,17 @@
    "firmyUrl": "https://www.firmy.cz/detail/400236-mestska-knihovna-svatopluka-cecha-v-peckach-pecky.html",
    "slouceno": [
     "firmy-400236"
+   ],
+   "vyjimky": [
+    {
+     "od": "2026-12-23",
+     "do": "2027-01-03",
+     "otevreno": [],
+     "text": "Během této doby se neobsluhují ani boxy na vracení knih (biblioboxy).",
+     "zdroj": "pececko.cz",
+     "zdrojUrl": "https://www.pececko.cz/vanocni-oteviraci-doba/",
+     "zkontrolovano": "2026-12-30"
+    }
    ]
   },
   {
@@ -9373,7 +9384,7 @@
   {
    "id": "firmy-12922177",
    "nazev": "Ubytování Chvalovická 471",
-   "kategorie": "Restaurace a občerstvení",
+   "kategorie": "Služby",
    "podkategorie": [
     "Ubytování"
    ],

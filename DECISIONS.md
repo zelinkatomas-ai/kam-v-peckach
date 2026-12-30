@@ -3,6 +3,21 @@
 Krátké záznamy: datum, rozhodnutí, důvod, ověření. Nové přidávej nahoru. Záznamy do 2026-10-25 jsou doplněné
 zpětně 2026-12-05 z historie repa a poznámek k projektu.
 
+## D-026 · 2026-12-30 · Výjimky otevírací doby mají přednost před týdenním rozvrhem
+**Zjištění:** Knihovna se 30. 12. 2026 ve 13:00 ukazovala jako otevřená (středa 12–16), ačkoli má od 23. 12. do
+3. 1. zavřeno. Stav „otevřeno teď“ vycházel jen z týdenního rozvrhu a z hodin prohlížeče.
+**Rozhodnutí:** Podnik může mít pole `vyjimky`: seznam `{od, do, otevreno, text, zdroj, zdrojUrl, zkontrolovano}`,
+kde `otevreno` je `[]` (zavřeno) nebo časy pro dané období. Zapisuje se ručně do `data/upravy.json`, vždy se
+zdrojem a datem ověření. Platná výjimka přebije rozvrh v kartě, ve filtru „Otevřeno teď“, v bublině mapy, na
+úvodní stránce (blok nad akcemi) i na statické stránce podniku. Karta ji ukáže už dva týdny předem. Den a čas se
+počítají v pásmu Europe/Prague.
+**Důvod:** O svátcích a dovolených je rozvrh nejčastěji špatně a čtenář kvůli tomu jde zbytečně.
+**Co to neřeší:** Výjimky se nestahují, někdo je musí zadat. Oznámení bývají jen obrázek (knihovna). Stavy
+„po domluvě“ a „neověřeno“ v datech zatím nejsou. Strukturovaná data stránky (JSON-LD) výjimku neobsahují.
+**První záznam:** knihovna 23. 12. 2026 až 3. 1. 2027 podle pececko.cz, ověřeno 30. 12. 2026.
+**Vedlejší oprava:** Apartmán města Pečky a Ubytování Chvalovická 471 přesunuty z Restaurací do Služeb.
+**Ověření:** test s pevným časem (30. 12. 13:00 zavřeno, 4. 1. 13:00 otevřeno); náhled karty, mapy a úvodní stránky.
+
 ## D-025 · 2026-12-30 · Oznámení bez konce se drží týden, pak jsou „starší“
 **Zjištění:** Odstávka vody ze 17. 12. 2026 byla 30. 12. pořád mezi aktuálními. Město u ní nevyplnilo začátek
 ani konec (termín je jen ve větě) a stránka stáří oznámení netestovala.
