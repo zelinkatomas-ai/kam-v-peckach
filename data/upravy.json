@@ -312,8 +312,63 @@
    "Lékárna"
   ],
   "kontakt": "Mgr. Jana Žertová",
-  "zdroj": "pecky.cz, sekce Zdravotnictví",
-  "zkontrolovano": "2026-09-13"
+  "zdroj": "alphega.cz; pecky.cz, sekce Zdravotnictví",
+  "zkontrolovano": "2026-12-30",
+  "otevreno": {
+   "po": [
+    [
+     "8:00",
+     "12:00"
+    ],
+    [
+     "12:30",
+     "16:00"
+    ]
+   ],
+   "út": [
+    [
+     "8:00",
+     "12:00"
+    ],
+    [
+     "12:30",
+     "16:00"
+    ]
+   ],
+   "st": [
+    [
+     "8:00",
+     "12:00"
+    ],
+    [
+     "12:30",
+     "16:00"
+    ]
+   ],
+   "čt": [
+    [
+     "8:00",
+     "12:00"
+    ],
+    [
+     "12:30",
+     "16:00"
+    ]
+   ],
+   "pá": [
+    [
+     "8:00",
+     "12:00"
+    ],
+    [
+     "12:30",
+     "16:00"
+    ]
+   ],
+   "so": [],
+   "ne": []
+  },
+  "_duvod": "alphega.cz/010302 dne 30. 12. 2026: Po–Pá 8:00–12:00, 12:30–16:00, So a Ne zavřeno. Web města (9/2026) uváděl 7:30–12:00, 12:30–17:00 a sobotu 7:30–10:00. Bereme stránku lékárny; ověřit telefonem."
  },
  "pecky-6534": {
   "kategorie": "Zdravotnictví",
@@ -605,7 +660,7 @@
    "pozn": "Úřední dny pondělí a středa, ostatní dny po dohodě."
   },
   "zdroj": "pecky.cz",
-  "zkontrolovano": "2026-09-14"
+  "zkontrolovano": "2026-12-30"
  },
  "firmy-2537115": {
   "nazev": "Městský úřad Pečky – odbory",
@@ -665,7 +720,7 @@
    "pozn": "Úřední dny pondělí a středa, ostatní dny po dohodě."
   },
   "zdroj": "pecky.cz",
-  "zkontrolovano": "2026-09-14"
+  "zkontrolovano": "2026-12-30"
  },
  "firmy-12904492": {
   "skryt": true,
@@ -704,7 +759,7 @@
   "web": "https://pececkesluzby.cz/default/default/20745_sberny-dvur",
   "popis": "Pro obyvatele Peček a Velkých Chvalovic zdarma: elektrospotřebiče, lednice, pračky, bojlery, sporáky, baterie, plast, papír, tetrapaky, sklo, železo, oleje, pneumatiky. Nebezpečný odpad nad 2 kg, stavební suť a zemina podle ceníku; obyvatelé jiných obcí a firmy platí předem v sídle Pečeckých služeb.",
   "zdroj": "pececkesluzby.cz",
-  "zkontrolovano": "2026-10-24"
+  "zkontrolovano": "2026-12-30"
  },
  "firmy-13899064": {
   "skryt": true,
@@ -743,5 +798,131 @@
  "firmy-12922177": {
   "kategorie": "Služby",
   "_duvod": "Ubytování není restaurace ani občerstvení (kontrola 30. 12. 2026)."
+ },
+ "firmy-13878328": {
+  "adresa": "V. B. Třebízského 292, Pečky",
+  "telefony": [
+   "313 105 505"
+  ],
+  "gps": [
+   50.090778,
+   15.032812
+  ],
+  "zdroj": "ordinace-pecky.cz; Firmy.cz",
+  "zkontrolovano": "2026-12-30",
+  "vyjimky": [
+   {
+    "od": "2026-12-31",
+    "do": "2026-12-31",
+    "otevreno": [
+     [
+      "14:00",
+      "16:00"
+     ]
+    ],
+    "text": "Ordinace jen do 16:00.",
+    "zdroj": "ordinace-pecky.cz",
+    "zdrojUrl": "https://ordinace-pecky.cz/",
+    "zkontrolovano": "2026-12-30"
+   }
+  ],
+  "_duvod": "Web ordinace 30. 12. 2026: od 1. 11. 2025 ve zdravotním středisku, V. B. Třebízského 292, 1. patro, telefon 313105505. Souřadnice převzaty ze záznamu se stejnou adresou (firmy-12933593)."
+ },
+ "firmy-12933593": {
+  "otevreno": {
+   "po": [
+    [
+     "13:30",
+     "16:00"
+    ]
+   ],
+   "út": [
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "st": [
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "čt": [
+    [
+     "14:00",
+     "17:00"
+    ]
+   ],
+   "pá": [
+    [
+     "14:00",
+     "16:00"
+    ]
+   ],
+   "so": [
+    [
+     "9:00",
+     "11:00"
+    ]
+   ],
+   "ne": []
+  },
+  "zdroj": "holyvet.cz; Firmy.cz",
+  "zkontrolovano": "2026-12-30",
+  "vyjimky": [
+   {
+    "od": "2026-12-23",
+    "do": "2027-01-03",
+    "otevreno": [],
+    "text": "Dovolená. V běžném režimu ordinují od 4. 1. 2027.",
+    "zdroj": "holyvet.cz",
+    "zdrojUrl": "https://www.holyvet.cz",
+    "zkontrolovano": "2026-12-30"
+   }
+  ],
+  "_duvod": "Web ordinace 30. 12. 2026: provozní doba ordinace Pečky upravena, dovolená 23. 12. 2026 – 3. 1. 2027."
+ },
+ "firmy-216358": {
+  "vyjimky": [
+   {
+    "od": "2026-12-31",
+    "do": "2026-12-31",
+    "otevreno": [
+     [
+      "8:00",
+      "12:00"
+     ],
+     [
+      "13:00",
+      "14:00"
+     ]
+    ],
+    "text": "",
+    "zdroj": "postaonline.cz",
+    "zdrojUrl": "https://www.postaonline.cz/detail-pobocky/-/pobocky/detail/28911",
+    "zkontrolovano": "2026-12-30"
+   },
+   {
+    "od": "2027-01-01",
+    "do": "2027-01-01",
+    "otevreno": [],
+    "text": "",
+    "zdroj": "postaonline.cz",
+    "zdrojUrl": "https://www.postaonline.cz/detail-pobocky/-/pobocky/detail/28911",
+    "zkontrolovano": "2026-12-30"
+   }
+  ]
+ },
+ "firmy-13785671": {
+  "zdroj": "pizzamaximo.cz; Firmy.cz",
+  "zkontrolovano": "2026-12-30"
+ },
+ "firmy-12976987": {
+  "zdroj": "veterinasvobodova.cz; Firmy.cz",
+  "zkontrolovano": "2026-12-30"
+ },
+ "mesto-policie": {
+  "zkontrolovano": "2026-12-30"
  }
 }

@@ -4513,68 +4513,63 @@
    "otevreno": {
     "po": [
      [
-      "7:30",
+      "8:00",
       "12:00"
      ],
      [
       "12:30",
-      "17:00"
+      "16:00"
      ]
     ],
     "út": [
      [
-      "7:30",
+      "8:00",
       "12:00"
      ],
      [
       "12:30",
-      "17:00"
+      "16:00"
      ]
     ],
     "st": [
      [
-      "7:30",
+      "8:00",
       "12:00"
      ],
      [
       "12:30",
-      "17:00"
+      "16:00"
      ]
     ],
     "čt": [
      [
-      "7:30",
+      "8:00",
       "12:00"
      ],
      [
       "12:30",
-      "17:00"
+      "16:00"
      ]
     ],
     "pá": [
      [
-      "7:30",
+      "8:00",
       "12:00"
      ],
      [
       "12:30",
-      "17:00"
+      "16:00"
      ]
     ],
-    "so": [
-     [
-      "7:30",
-      "10:00"
-     ]
-    ],
+    "so": [],
     "ne": []
    },
    "gps": [
     50.090286,
     15.031604
    ],
-   "zdroj": "pecky.cz, sekce Zdravotnictví",
-   "zkontrolovano": "2026-09-13",
+   "zdroj": "alphega.cz; pecky.cz, sekce Zdravotnictví",
+   "zkontrolovano": "2026-12-30",
    "firmyUrl": "https://www.firmy.cz/detail/420856-lekarna-pecky-pecky.html",
    "slouceno": [
     "firmy-420856"
@@ -4928,7 +4923,7 @@
     "ne": []
    },
    "zdroj": "pecky.cz",
-   "zkontrolovano": "2026-09-14"
+   "zkontrolovano": "2026-12-30"
   },
   {
    "id": "firmy-355732",
@@ -5007,7 +5002,7 @@
    ],
    "firmyUrl": "https://www.firmy.cz/detail/355732-pecky-mestsky-urad-pecky.html",
    "zdroj": "pecky.cz",
-   "zkontrolovano": "2026-09-14"
+   "zkontrolovano": "2026-12-30"
   },
   {
    "id": "firmy-2537115",
@@ -5087,7 +5082,7 @@
    ],
    "firmyUrl": "https://www.firmy.cz/detail/2537112-mu-pecky-odbor-ekonomicko-spravni-pecky.html",
    "zdroj": "pecky.cz",
-   "zkontrolovano": "2026-09-14",
+   "zkontrolovano": "2026-12-30",
    "slouceno": [
     "firmy-2537117",
     "firmy-2537112"
@@ -5229,8 +5224,8 @@
    "otevreno": {
     "po": [
      [
-      "14:00",
-      "17:00"
+      "13:30",
+      "16:00"
      ]
     ],
     "út": [
@@ -5254,7 +5249,7 @@
     "pá": [
      [
       "14:00",
-      "17:00"
+      "16:00"
      ]
     ],
     "so": [
@@ -5273,10 +5268,21 @@
     "Veterinární péče"
    ],
    "firmyUrl": "https://www.firmy.cz/detail/2694567-mvdr-milan-holy-pecky.html",
-   "zdroj": "Firmy.cz",
-   "zkontrolovano": "2026-09-13",
+   "zdroj": "holyvet.cz; Firmy.cz",
+   "zkontrolovano": "2026-12-30",
    "slouceno": [
     "firmy-2694567"
+   ],
+   "vyjimky": [
+    {
+     "od": "2026-12-23",
+     "do": "2027-01-03",
+     "otevreno": [],
+     "text": "Dovolená. V běžném režimu ordinují od 4. 1. 2027.",
+     "zdroj": "holyvet.cz",
+     "zdrojUrl": "https://www.holyvet.cz",
+     "zkontrolovano": "2026-12-30"
+    }
    ]
   },
   {
@@ -5657,10 +5663,10 @@
    "podkategorie": [
     "Praktický lékař pro dospělé"
    ],
-   "adresa": "Tř. 5. května 166, Pečky",
+   "adresa": "V. B. Třebízského 292, Pečky",
    "psc": "289 11",
    "telefony": [
-    "321 785 161"
+    "313 105 505"
    ],
    "email": "pokorny@ordinace-pecky.cz",
    "web": "https://ordinace-pecky.cz/",
@@ -5702,15 +5708,31 @@
     "ne": []
    },
    "gps": [
-    50.084376,
-    15.024603
+    50.090778,
+    15.032812
    ],
    "firmyTagy": [
     "Praktičtí lékaři pro dospělé"
    ],
    "firmyUrl": "https://www.firmy.cz/detail/13878328-mudr-stepan-pokorny-pecky.html",
-   "zdroj": "Firmy.cz",
-   "zkontrolovano": "2026-09-13"
+   "zdroj": "ordinace-pecky.cz; Firmy.cz",
+   "zkontrolovano": "2026-12-30",
+   "vyjimky": [
+    {
+     "od": "2026-12-31",
+     "do": "2026-12-31",
+     "otevreno": [
+      [
+       "14:00",
+       "16:00"
+      ]
+     ],
+     "text": "Ordinace jen do 16:00.",
+     "zdroj": "ordinace-pecky.cz",
+     "zdrojUrl": "https://ordinace-pecky.cz/",
+     "zkontrolovano": "2026-12-30"
+    }
+   ]
   },
   {
    "id": "firmy-379988",
@@ -6644,8 +6666,8 @@
     "Pizzerie"
    ],
    "firmyUrl": "https://www.firmy.cz/detail/13785671-pizza-maximo-pecky.html",
-   "zdroj": "Firmy.cz",
-   "zkontrolovano": "2026-09-13"
+   "zdroj": "pizzamaximo.cz; Firmy.cz",
+   "zkontrolovano": "2026-12-30"
   },
   {
    "id": "firmy-2002996",
@@ -6841,7 +6863,36 @@
    ],
    "firmyUrl": "https://www.firmy.cz/detail/216358-posta-pecky-pecky.html",
    "zdroj": "Firmy.cz",
-   "zkontrolovano": "2026-09-13"
+   "zkontrolovano": "2026-09-13",
+   "vyjimky": [
+    {
+     "od": "2026-12-31",
+     "do": "2026-12-31",
+     "otevreno": [
+      [
+       "8:00",
+       "12:00"
+      ],
+      [
+       "13:00",
+       "14:00"
+      ]
+     ],
+     "text": "",
+     "zdroj": "postaonline.cz",
+     "zdrojUrl": "https://www.postaonline.cz/detail-pobocky/-/pobocky/detail/28911",
+     "zkontrolovano": "2026-12-30"
+    },
+    {
+     "od": "2027-01-01",
+     "do": "2027-01-01",
+     "otevreno": [],
+     "text": "",
+     "zdroj": "postaonline.cz",
+     "zdrojUrl": "https://www.postaonline.cz/detail-pobocky/-/pobocky/detail/28911",
+     "zkontrolovano": "2026-12-30"
+    }
+   ]
   },
   {
    "id": "firmy-13058433",
@@ -8247,7 +8298,7 @@
    ],
    "firmyUrl": "https://www.firmy.cz/detail/1908650-sberny-dvur-pecky-pecky.html",
    "zdroj": "pececkesluzby.cz",
-   "zkontrolovano": "2026-10-24"
+   "zkontrolovano": "2026-12-30"
   },
   {
    "id": "firmy-12789818",
@@ -9821,8 +9872,8 @@
     "Veterinární ordinace"
    ],
    "firmyUrl": "https://www.firmy.cz/detail/12976987-veterinarni-ordinace-pecky-pecky.html",
-   "zdroj": "Firmy.cz",
-   "zkontrolovano": "2026-09-13"
+   "zdroj": "veterinasvobodova.cz; Firmy.cz",
+   "zkontrolovano": "2026-12-30"
   },
   {
    "id": "firmy-13332473",

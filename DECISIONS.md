@@ -3,6 +3,23 @@
 Krátké záznamy: datum, rozhodnutí, důvod, ověření. Nové přidávej nahoru. Záznamy do 2026-10-25 jsou doplněné
 zpětně 2026-12-05 z historie repa a poznámek k projektu.
 
+## D-028 · 2026-12-30 · Kontrola klíčových míst podle jejich vlastních webů
+**Rozhodnutí:** U míst, která lidé hledají nejčastěji (úřad, pošta, lékaři, lékárny, veterináři, obchody), se
+údaje ověřují na vlastním webu provozovatele, jedna stránka na místo, čtená ručně spuštěným dotazem. Co se
+potvrdí, dostane do `zdroj` vlastní web na první místo a nové `zkontrolovano`. Když se vlastní web a starší
+zdroj liší, platí vlastní web a rozdíl se zapíše do `_duvod` v `data/upravy.json`.
+**Výsledek 30. 12. 2026:** změna u tří míst. Praktický lékař MUDr. Pokorný má novou adresu a telefon (ordinace
+je podle svého webu od 1. 11. 2025 ve zdravotním středisku), veterinář MVDr. Holý zkrácenou ordinační dobu
+a dovolenou do 3. 1. 2027, Lékárna na náměstí podle stránky v síti Alphega kratší otevírací dobu než na webu
+města. Pošta dostala výjimky na 31. 12. a 1. 1. Beze změny potvrzeno: městský úřad, městská policie, sběrný dvůr,
+Pizza Maximo, veterinární ordinace MVDr. Svobodové.
+**Co se neověřilo a proč:** Tesco (stránka prodejny ukazuje jen svátkový týden a jinou adresu než katalog, nechává
+se beze změny), Western Saloon (web má poslední novinky z roku 2023, hodiny z něj nepřebíráme), Billa, Penny,
+Rossmann, TETA, BENU, Česká spořitelna, COOP a Asian WOK (stránku konkrétní provozovny jsem nenašel nebo se
+nenačetla), lékaři bez webu. Tyhle zbývají na telefon nebo osobní ověření.
+**Omezení:** Státní svátky web nezná. Kdo nemá na svátek zapsanou výjimku, ukazuje se podle běžného týdne.
+**Ověření:** rozdíl `data/podniky.json` před a po: 10 záznamů, žádný nepřibyl ani neubyl; náhled karet lékaře a pošty.
+
 ## D-027 · 2026-12-30 · Ruční akce a úpravy ve vlastním souboru; tipy přes stávající formulář
 **Rozhodnutí:** Ručně ověřené akce a úpravy stažených akcí (zrušení, oprava, skrytí) jsou v
 `data/akce-rucni.json`. Crawler ten soubor nečte ani nepřepisuje; s ostatními akcemi ho skládá až build
