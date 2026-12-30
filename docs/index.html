@@ -157,6 +157,8 @@ select{padding:9px 32px 9px 10px;border:1px solid var(--line-strong);border-radi
 .cal{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:14.5px}
 .cal .btn{display:inline-block;background:none;cursor:pointer;border:1px solid var(--accent);color:var(--accent);border-radius:6px;padding:8px 14px;font:600 15px/1 var(--display);text-transform:uppercase;letter-spacing:.05em}
 .cal .btn:hover{background:var(--accent-soft);text-decoration:none}
+.cal.dny{gap:6px}.cal.dny a{min-width:34px;text-align:center;border:1px solid var(--accent);border-radius:6px;padding:4px 8px}
+.cal.dny a:hover,.cal.dny a[aria-current]{background:var(--accent-soft);text-decoration:none}.cal.dny a[aria-current]{font-weight:600}
 .status{display:inline-block;border-radius:4px;padding:2px 8px;font-size:13px;font-weight:600}
 .status.open{background:var(--accent-soft);color:var(--accent)}.status.closed{background:var(--warn-soft);color:var(--warn)}
 .zdravi{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
@@ -652,11 +654,14 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
     const rPecky = [...oz.filter(o => !ozStav(o).nejiste).map(omez), ...P.filter(p => LG.vyjimka(p, t)).map(zmena), ...U.dnes.map(radek), ...U.tyden.map(radek)];
     const stareAkce = !(Date.now() - Date.parse((A.aktualizovano||"").replace(" ","T")+"Z") < 48*3600000);
     const hRychle = `<nav class="rychle" aria-label="Rychlé volby"><button type="button" data-rychle="svoz">Svoz</button><button type="button" data-rychle="poruchy">Poruchy</button><button type="button" data-rychle="otevreno" title="Podniky a služby, které mají právě otevřeno">Otevřeno</button><button type="button" data-rychle="deti" title="Akce, místa a výlety pro děti">S dětmi</button></nav>`;
+    // kroužky podle dne: odkazy na filtr stránky /krouzky/, jen dny, kdy se něco koná
+    const dnesD = DAYN[new Date(t+"T12:00").getDay()].slice(0,2), celyDen = d => DAYN.find(n => n.startsWith(d));
+    const hDny = KR.length ? `<div class="cal dny"><span>Kroužky a sport podle dne:</span>${"po út st čt pá so ne".split(" ").filter(d => KR.some(k => k.terminy.some(x => x.dny.includes(d)))).map(d => `<a href="/krouzky/?den=${LG.norm(d)}" aria-label="Kroužky a sport: ${d===dnesD ? "dnes, " : ""}${celyDen(d)}"${d===dnesD ? ` aria-current="date"` : ""}>${d===dnesD ? "dnes" : d}</a>`).join("")}</div>` : "";
     const hTyden = (`<section class="prak" id="tyden"><h2 class="group-h sdatem">Dnes v Pečkách <span>${esc(fmtCz(t))}</span></h2>
       ${rPecky.length ? nejvys(rPecky, 5) : `<div class="empty" style="padding:16px 0">V Pečkách na příštích sedm dní žádnou akci nemáme.</div>`}
       ${U.potom && !U.tyden.length ? `<p class="desc" style="margin:10px 0 0">Další akce v Pečkách: ${esc(dm(U.potom.zacatek))} <a href="/?akce#a${esc(U.potom.id)}">${esc(U.potom.nazev)}</a></p>` : ""}
       ${U.okoli.length ? `<h2 class="group-h" style="margin-top:26px">Dnes kousek za Pečkami</h2>${nejvys(U.okoli.map(radek), 5)}` : ""}
-      <div class="cal"><a class="btn" href="/?akce">Celý týden a dál (${budouci.length})</a><a class="btn" href="/vikend/">Víkend</a><a class="btn" href="/krouzky/">Kroužky a sport</a><button type="button" class="btn" data-poslat-akci>Poslat akci nebo změnu</button><span class="muted">Z kalendáře Pečeckého regionu a aktualit města, staženo ${esc(A.aktualizovano||"")}.${stareAkce ? " Data jsou starší než dva dny, akce si ověřte u pořadatele." : ""}</span></div></section>`);
+      <div class="cal"><a class="btn" href="/?akce">Celý týden a dál (${budouci.length})</a><a class="btn" href="/vikend/">Víkend</a><a class="btn" href="/krouzky/">Kroužky a sport</a><button type="button" class="btn" data-poslat-akci>Poslat akci nebo změnu</button><span class="muted">Z kalendáře Pečeckého regionu a aktualit města, staženo ${esc(A.aktualizovano||"")}.${stareAkce ? " Data jsou starší než dva dny, akce si ověřte u pořadatele." : ""}</span></div>${hDny}</section>`);
     // svoz: nejbližší termíny pro všechny části města v jedné tabulce
     const nextOf = (z, dr) => (sv.dny[z][dr]||[]).find(d=>d>=t);
     const cell = d => { if(!d) return `<td>–</td>`; const rel = relDay(d); return `<td><strong>${esc(fmtCz(d))}</strong><small class="${rel==="dnes"||rel==="zítra"?"soon":""}">${esc(rel)}</small></td>`; };

@@ -156,7 +156,8 @@ styl `leaflet.css` v repozitáři). Akce souřadnice nemají, tam je mapa vypnut
 ## Praktické Pečky
 
 Úvodní stránka webu (`/`): čtyři rychlé volby a blok „Dnes v Pečkách“ s nejvýš pěti řádky (uzavírky a odstávky
-s jistým termínem, dnešní změny otevírací doby, akce dnes a do týdne, D-029), tabulka nejbližších svozů pro
+s jistým termínem, dnešní změny otevírací doby, akce dnes a do týdne, D-029) a odkazy na kroužky podle dne
+(vedou na filtr stránky `/krouzky/?den=po`, dnešní den je zvýrazněný), tabulka nejbližších svozů pro
 všechny části města s odkazy na kalendáře, aktuální uzavírky a odstávky, telefony na poruchy. Podniky se
 otevírají přes záložku nebo `/?podniky`.
 Z lišty má jen pole hledání, bez filtrů. Hledá v celém webu: poruchy, uzavírky, svoz, akce, podniky i výlety.
