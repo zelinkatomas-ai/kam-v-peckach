@@ -13,6 +13,8 @@ které z ní už zmizely. Nové pořadatele nepřidává: 27. 12. 2026 v něm by
 Koncert Telegraf + Roxor v něm nebyl.
 **Podmínky zdroje:** `pecky.cz/robots.txt` nemá pravidlo pro `User-agent: *`; zakazuje jen jmenované roboty
 (ClaudeBot, Amazonbot, SemrushBot, AhrefsBot a další). Náš skript mezi ně nepatří a posílá jeden požadavek navíc.
+Doplněno 30. 12. 2026: `robots.txt` říká jen, co se smí procházet, licenci k dalšímu užití obsahu nedokládá.
+Zdroj je proto ve stavu „ověřit“, dokud nemáme vyjádření města nebo jeho podmínky užití.
 **Facebook – tohle neděláme:** Facebook ani Instagram strojově nečteme: žádný přihlášený prohlížeč, agent,
 automatické snímky obrazovky ani zachytávání interních odpovědí stránky. Vylučuje to `CLAUDE.md`. Akce, které
 jsou jen na Facebooku, doplňujeme ručně (viz README) nebo domluvou s pořadatelem.
