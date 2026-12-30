@@ -1,6 +1,9 @@
 // Kroužky a sport: zkontroluje ručně psaný data/krouzky.json a vrátí jen to, co smí na web (D-031).
 const DNY = ["po", "út", "st", "čt", "pá", "so", "ne"], CAS = /^\d{1,2}:\d\d$/;
 
+// věk pro filtr: termín přebíjí aktivitu; kde číslo chybí, rozhoduje komu (děti do 17 let, dospělí od 18)
+const vek = (a, t = {}) => [t.vekOd ?? a.vekOd ?? (a.komu === "dospeli" ? 18 : 0), t.vekDo ?? a.vekDo ?? (a.komu === "deti" ? 17 : 99)];
+
 function slozKrouzky(src, podniky) {
   const ids = new Set(podniky.map(p => p.id));
   const verejne = o => Object.fromEntries(Object.entries(o).filter(([k]) => !k.startsWith("_")));
@@ -12,6 +15,8 @@ function slozKrouzky(src, podniky) {
     if (!["deti", "vsichni", "dospeli"].includes(a.komu)) chyba(a, "má komu jiné než deti, vsichni nebo dospeli");
     if (!(a.terminy || []).length) chyba(a, "nemá žádný termín");
     for (const t of a.terminy) if (!(t.dny || []).length || !t.dny.every(d => DNY.includes(d)) || !CAS.test(t.od) || (t.do && !CAS.test(t.do))) chyba(a, `má termín v jiném tvaru než {dny: ["po"], od: "16:00", do: "17:00"}`);
+    for (const x of [a, ...a.terminy]) for (const kl of ["vekOd", "vekDo"]) if (x[kl] != null && !(Number.isInteger(x[kl]) && x[kl] >= 0 && x[kl] <= 99)) chyba(a, `má ${kl} jiné než celé číslo 0–99`);
+    for (const t of a.terminy) if (vek(a, t)[0] > vek(a, t)[1]) chyba(a, "má věk od větší než věk do");
     return verejne(a);
   });
   if (new Set(aktivity.map(a => a.id)).size !== aktivity.length) throw new Error("data/krouzky.json: dvě aktivity mají stejné id");
@@ -19,4 +24,4 @@ function slozKrouzky(src, podniky) {
   return { obdobi: src.obdobi || "", platiDo: src.platiDo || "", aktivity, bezRozvrhu };
 }
 
-module.exports = { slozKrouzky };
+module.exports = { slozKrouzky, vek, DNY };

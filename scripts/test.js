@@ -220,6 +220,11 @@ test("kroužky: data projdou kontrolou, poznámky nejdou na web a hledání je n
   assert.throws(() => slozKrouzky({ aktivity: [{ ...a, podnik: "neni" }] }, podniky), /neznámý podnik/);
   assert.throws(() => slozKrouzky({ aktivity: [{ ...a, zdroj: "" }] }, podniky), /zdroj/);
   assert.throws(() => slozKrouzky({ aktivity: [a, a] }, podniky), /stejné id/);
+  // věk pro filtr na stránce: termín přebíjí aktivitu, bez čísla rozhoduje komu
+  const { vek } = require("./krouzky.js");
+  assert.deepStrictEqual([vek(a), vek(b), vek({ komu: "vsichni", vekOd: 11 }, { vekOd: 55 }), vek({ komu: "vsichni" }, { vekDo: 17 })], [[0, 17], [18, 99], [55, 99], [0, 17]]);
+  assert.throws(() => slozKrouzky({ aktivity: [{ ...a, vekOd: 8, vekDo: 6 }] }, podniky), /věk od/);
+  assert.throws(() => slozKrouzky({ aktivity: [{ ...a, vekOd: "6" }] }, podniky), /vekOd/);
   const d = { poruchy: [], oznameni: [], svoz: "", krouzky: k.aktivity, akce: [], podniky: [], vylety: [] };
   const najde = q => (L.hledej(q, d, "2026-12-30").find(x => x[0] === "krouzky") || [0, []])[1].map(x => x.nazev);
   assert.deepStrictEqual(najde("děti"), ["Předškoláci"]);          // „S dětmi“ nenabídne badminton dospělých

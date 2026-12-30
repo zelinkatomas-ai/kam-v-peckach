@@ -3,6 +3,23 @@
 Krátké záznamy: datum, rozhodnutí, důvod, ověření. Nové přidávej nahoru. Záznamy do 2026-10-25 jsou doplněné
 zpětně 2026-12-05 z historie repa a poznámek k projektu.
 
+## D-034 · 2026-12-30 · Filtr podle dne a věku na stránce kroužků
+**Rozhodnutí:** Stránka `/krouzky/` má dva výběry, den a věk (1–17 let nebo dospělí). Filtr skryje termíny,
+které nevyhovují, a karty, kterým žádný termín nezbyl. Bez JavaScriptu se formulář nezobrazí a stránka ukazuje
+všechno jako dřív.
+**Data:** nepovinná čísla `vekOd` a `vekDo` u aktivity nebo u termínu, jen kde pořadatel věk uvádí. Texty na
+kartě se nemění, čísla slouží jen filtru.
+**Ročníky:** kde oddíl uvádí ročníky narození (basketbal, všestrannost), počítá se věk ve školním roce
+2026/2027 jako 2026 − nejmladší ročník až 2027 − nejstarší ročník. Rozsah je o rok širší, aby filtr dítě
+nevyřadil jen kvůli tomu, že má narozeniny na jaře. S novým rozvrhem se čísla přepočítají.
+**Kde věk chybí:** kroužek pro děti se nabízí všem do 17 let, kroužek pro dospělé všem od 18, kroužek pro
+děti i dospělé vždy. Na stránce je to napsané pod filtrem. Důvod: filtr nemá schovat kroužek, o kterém nevíme,
+že se nehodí.
+**Co filtr neumí:** nepamatuje si výběr v adrese (nejde sdílet odkaz na „pondělí, 6 let“) a část Bez zveřejněného
+rozvrhu neskrývá.
+**Ověření:** test rozsahu věku a kontroly dat; náhled na 375 px a na desktopu (pondělí + 6 let, 2 roky, neděle +
+dospělí, zrušení filtru), konzole bez chyb.
+
 ## D-033 · 2026-12-30 · Kroužky Vzdělávacího centra na stránce Kroužky a sport
 **Rozhodnutí:** Do `data/krouzky.json` přibyly kroužky a kurzy Vzdělávacího centra Pečecka na školní rok
 2026/2027: 20 karet z 38 kroužků (jazyky, výtvarné a keramické kroužky, pohyb, předškoláci, příprava na

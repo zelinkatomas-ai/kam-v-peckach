@@ -1,5 +1,5 @@
 {
- "_popis": "Pravidelné kroužky, tréninky a cvičení v Pečkách. Jen to, co pořadatel sám zveřejnil, časy 1:1 ze zdroje. Osobní kontakty cvičitelů se sem nepřepisují, odkazuje se na stránku oddílu (D-031). komu: deti | vsichni | dospeli. Termín bez konce má do: \"\".",
+ "_popis": "Pravidelné kroužky, tréninky a cvičení v Pečkách. Jen to, co pořadatel sám zveřejnil, časy 1:1 ze zdroje. Osobní kontakty cvičitelů se sem nepřepisují, odkazuje se na stránku oddílu (D-031). komu: deti | vsichni | dospeli. Termín bez konce má do: \"\". vekOd a vekDo (u aktivity nebo u termínu) jsou čísla pro filtr na stránce, jen kde věk pořadatel uvádí; ročníky se přepočítávají na věk ve školním roce (D-034).",
  "obdobi": "školní rok 2026/2027",
  "platiDo": "2027-06-30",
  "aktivity": [
@@ -10,6 +10,8 @@
    "podnik": "pecky-11407",
    "komu": "deti",
    "pro": "děti od 2 do 4 let v doprovodu dospělého",
+   "vekOd": 2,
+   "vekDo": 4,
    "misto": "sokolovna",
    "terminy": [
     {
@@ -38,6 +40,8 @@
    "podnik": "pecky-11407",
    "komu": "deti",
    "pro": "děti 4–6 let",
+   "vekOd": 4,
+   "vekDo": 6,
    "misto": "sokolovna",
    "terminy": [
     {
@@ -60,6 +64,8 @@
    "podnik": "pecky-11407",
    "komu": "deti",
    "pro": "dívky a kluci 6–15 let",
+   "vekOd": 6,
+   "vekDo": 15,
    "misto": "sokolovna",
    "terminy": [
     {
@@ -68,6 +74,8 @@
      ],
      "od": "16:00",
      "do": "17:00",
+     "vekOd": 6,
+     "vekDo": 9,
      "skupina": "nejmladší, ročníky 2018–2020"
     },
     {
@@ -76,6 +84,8 @@
      ],
      "od": "17:00",
      "do": "18:00",
+     "vekOd": 8,
+     "vekDo": 11,
      "skupina": "starší, ročníky 2016–2018"
     },
     {
@@ -84,6 +94,8 @@
      ],
      "od": "18:00",
      "do": "19:00",
+     "vekOd": 10,
+     "vekDo": 17,
      "skupina": "nejstarší, ročníky 2010–2016"
     }
    ],
@@ -98,6 +110,8 @@
    "podnik": "pecky-11407",
    "komu": "deti",
    "pro": "děti a mládež, ročníky 2010–2022",
+   "vekOd": 4,
+   "vekDo": 17,
    "misto": "sportovní hala a sokolovna",
    "terminy": [
     {
@@ -106,6 +120,8 @@
      ],
      "od": "16:00",
      "do": "17:00",
+     "vekOd": 4,
+     "vekDo": 6,
      "skupina": "mladší přípravka, ročníky 2021–2022",
      "misto": "sokolovna"
     },
@@ -115,6 +131,8 @@
      ],
      "od": "17:00",
      "do": "19:00",
+     "vekOd": 6,
+     "vekDo": 9,
      "skupina": "starší přípravka, ročníky 2018–2020",
      "misto": "sokolovna"
     },
@@ -124,6 +142,8 @@
      ],
      "od": "15:00",
      "do": "16:00",
+     "vekOd": 8,
+     "vekDo": 12,
      "skupina": "nejmladší minižáci a minižákyně, ročníky 2015–2018",
      "misto": "sportovní hala"
     },
@@ -133,6 +153,8 @@
      ],
      "od": "16:00",
      "do": "17:15",
+     "vekOd": 8,
+     "vekDo": 12,
      "skupina": "nejmladší minižáci a minižákyně, ročníky 2015–2018",
      "misto": "sportovní hala"
     },
@@ -142,6 +164,8 @@
      ],
      "od": "16:00",
      "do": "17:00",
+     "vekOd": 9,
+     "vekDo": 12,
      "skupina": "mladší minižákyně, ročníky 2015–2017",
      "misto": "sportovní hala"
     },
@@ -151,6 +175,8 @@
      ],
      "od": "16:30",
      "do": "18:00",
+     "vekOd": 12,
+     "vekDo": 14,
      "skupina": "mladší žáci, ročníky 2013–2014",
      "misto": "sportovní hala"
     },
@@ -160,6 +186,8 @@
      ],
      "od": "17:00",
      "do": "18:30",
+     "vekOd": 12,
+     "vekDo": 14,
      "skupina": "mladší žáci, ročníky 2013–2014",
      "misto": "sportovní hala"
     },
@@ -169,6 +197,8 @@
      ],
      "od": "18:30",
      "do": "19:30",
+     "vekOd": 14,
+     "vekDo": 17,
      "skupina": "mladší dorostenci, ročníky 2010–2012",
      "misto": "sportovní hala"
     },
@@ -178,6 +208,8 @@
      ],
      "od": "17:00",
      "do": "18:30",
+     "vekOd": 14,
+     "vekDo": 17,
      "skupina": "mladší dorostenci, ročníky 2010–2012",
      "misto": "sportovní hala"
     },
@@ -187,6 +219,8 @@
      ],
      "od": "18:30",
      "do": "20:00",
+     "vekOd": 13,
+     "vekDo": 17,
      "skupina": "mladší dorostenky a starší žákyně, ročníky 2010–2013",
      "misto": "sportovní hala"
     },
@@ -196,6 +230,8 @@
      ],
      "od": "18:00",
      "do": "20:00",
+     "vekOd": 13,
+     "vekDo": 17,
      "skupina": "mladší dorostenky a starší žákyně, ročníky 2010–2013",
      "misto": "sportovní hala"
     },
@@ -205,6 +241,8 @@
      ],
      "od": "18:30",
      "do": "20:00",
+     "vekOd": 13,
+     "vekDo": 17,
      "skupina": "mladší dorostenky a starší žákyně, ročníky 2010–2013",
      "misto": "sportovní hala"
     }
@@ -223,6 +261,8 @@
    "podnik": "pecky-11407",
    "komu": "deti",
    "pro": "děti od 9 do 17 let",
+   "vekOd": 9,
+   "vekDo": 17,
    "misto": "sokolovna",
    "terminy": [
     {
@@ -288,6 +328,7 @@
    "podnik": "firmy-13077506",
    "komu": "deti",
    "pro": "děti od 6 let",
+   "vekOd": 6,
    "misto": "v létě tenisové kurty, v zimě sokolovna",
    "terminy": [
     {
@@ -344,6 +385,7 @@
      ],
      "od": "15:00",
      "do": "16:00",
+     "vekDo": 17,
      "skupina": "děti"
     },
     {
@@ -352,6 +394,7 @@
      ],
      "od": "16:00",
      "do": "17:00",
+     "vekOd": 18,
      "skupina": "dospělí"
     }
    ],
@@ -467,6 +510,7 @@
    "podnik": "pecky-11407",
    "komu": "dospeli",
    "pro": "muži od 15 let",
+   "vekOd": 15,
    "misto": "sokolovna",
    "terminy": [
     {
@@ -509,6 +553,8 @@
    "podnik": "pecky-6779",
    "komu": "deti",
    "pro": "děti 1–3 roky s rodičem (v popisu kroužku 1,5–3 roky)",
+   "vekOd": 1,
+   "vekDo": 3,
    "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
    "terminy": [
     {
@@ -530,6 +576,8 @@
    "podnik": "pecky-6779",
    "komu": "deti",
    "pro": "děti 2–3 roky bez doprovodu rodičů",
+   "vekOd": 2,
+   "vekDo": 3,
    "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
    "terminy": [
     {
@@ -551,6 +599,8 @@
    "podnik": "pecky-6779",
    "komu": "deti",
    "pro": "pohybová všestrannost, 3–11 let",
+   "vekOd": 3,
+   "vekDo": 11,
    "misto": "atletický stadion",
    "terminy": [
     {
@@ -559,6 +609,8 @@
      ],
      "od": "15:00",
      "do": "17:00",
+     "vekOd": 6,
+     "vekDo": 11,
      "skupina": "1. stupeň ZŠ (6–11 let)"
     },
     {
@@ -567,6 +619,8 @@
      ],
      "od": "15:15",
      "do": "16:15",
+     "vekOd": 3,
+     "vekDo": 6,
      "skupina": "MŠ (3–6 let)"
     }
    ],
@@ -582,6 +636,8 @@
    "podnik": "pecky-6779",
    "komu": "deti",
    "pro": "předškoláci a prvňáci (5–7 let)",
+   "vekOd": 5,
+   "vekDo": 7,
    "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
    "terminy": [
     {
@@ -603,6 +659,8 @@
    "podnik": "pecky-6779",
    "komu": "deti",
    "pro": "4–7 let",
+   "vekOd": 4,
+   "vekDo": 7,
    "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
    "terminy": [
     {
@@ -633,6 +691,8 @@
    "podnik": "pecky-6779",
    "komu": "deti",
    "pro": "5–6 let",
+   "vekOd": 5,
+   "vekDo": 6,
    "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
    "terminy": [
     {
@@ -663,6 +723,8 @@
    "podnik": "pecky-6779",
    "komu": "deti",
    "pro": "deskové hry, 4–11 let",
+   "vekOd": 4,
+   "vekDo": 11,
    "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
    "terminy": [
     {
@@ -671,6 +733,8 @@
      ],
      "od": "13:30",
      "do": "14:30",
+     "vekOd": 6,
+     "vekDo": 11,
      "skupina": "deskovky, ZŠ (6–11 let)"
     },
     {
@@ -679,6 +743,8 @@
      ],
      "od": "14:45",
      "do": "15:30",
+     "vekOd": 4,
+     "vekDo": 6,
      "skupina": "MŠ (4–6 let)"
     }
    ],
@@ -693,6 +759,8 @@
    "podnik": "pecky-6779",
    "komu": "deti",
    "pro": "4–10 let",
+   "vekOd": 4,
+   "vekDo": 10,
    "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
    "terminy": [
     {
@@ -701,6 +769,8 @@
      ],
      "od": "15:25",
      "do": "16:10",
+     "vekOd": 4,
+     "vekDo": 6,
      "skupina": "Malý hrdina, MŠ (4–6 let)"
     },
     {
@@ -709,6 +779,8 @@
      ],
      "od": "16:15",
      "do": "17:15",
+     "vekOd": 6,
+     "vekDo": 10,
      "skupina": "Velký hrdina, ZŠ (6–10 let)"
     }
    ],
@@ -723,6 +795,8 @@
    "podnik": "pecky-6779",
    "komu": "deti",
    "pro": "předškoláci a 1.–4. třída ZŠ",
+   "vekOd": 5,
+   "vekDo": 10,
    "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
    "terminy": [
     {
@@ -731,6 +805,8 @@
      ],
      "od": "13:15",
      "do": "14:00",
+     "vekOd": 6,
+     "vekDo": 7,
      "skupina": "1. třída ZŠ, pokročilí (6–7 let)"
     },
     {
@@ -739,6 +815,8 @@
      ],
      "od": "14:05",
      "do": "14:50",
+     "vekOd": 7,
+     "vekDo": 10,
      "skupina": "2.–4. třída ZŠ, pokročilí (7–10 let)"
     },
     {
@@ -747,6 +825,8 @@
      ],
      "od": "14:55",
      "do": "15:40",
+     "vekOd": 5,
+     "vekDo": 6,
      "skupina": "předškoláci, začátečníci (5–6 let)"
     }
    ],
@@ -761,6 +841,8 @@
    "podnik": "pecky-6779",
    "komu": "deti",
    "pro": "tvoření, předškolačky až 3. třída ZŠ (5–9 let)",
+   "vekOd": 5,
+   "vekDo": 9,
    "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
    "terminy": [
     {
@@ -782,6 +864,8 @@
    "podnik": "pecky-6779",
    "komu": "deti",
    "pro": "1. stupeň ZŠ (6–11 let)",
+   "vekOd": 6,
+   "vekDo": 11,
    "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
    "terminy": [
     {
@@ -828,6 +912,8 @@
    "podnik": "pecky-6779",
    "komu": "deti",
    "pro": "kresba a malba, 1. stupeň ZŠ (6–11 let)",
+   "vekOd": 6,
+   "vekDo": 11,
    "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
    "terminy": [
     {
@@ -858,6 +944,8 @@
    "podnik": "pecky-6779",
    "komu": "deti",
    "pro": "tvoření pro děvčata, 3.–9. třída ZŠ (10–15 let)",
+   "vekOd": 10,
+   "vekDo": 15,
    "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
    "terminy": [
     {
@@ -879,6 +967,8 @@
    "podnik": "pecky-6779",
    "komu": "deti",
    "pro": "příprava na talentové zkoušky, 13–20 let",
+   "vekOd": 13,
+   "vekDo": 20,
    "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
    "terminy": [
     {
@@ -900,6 +990,8 @@
    "podnik": "pecky-6779",
    "komu": "deti",
    "pro": "9. třída (14–15 let)",
+   "vekOd": 14,
+   "vekDo": 15,
    "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
    "terminy": [
     {
@@ -946,6 +1038,7 @@
    "podnik": "pecky-6779",
    "komu": "vsichni",
    "pro": "kresba a malba, od 11 let",
+   "vekOd": 11,
    "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
    "terminy": [
     {
@@ -968,6 +1061,7 @@
    "podnik": "pecky-6779",
    "komu": "dospeli",
    "pro": "od 12 let",
+   "vekOd": 12,
    "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
    "terminy": [
     {
@@ -989,6 +1083,7 @@
    "podnik": "pecky-6779",
    "komu": "dospeli",
    "pro": "od 16 let, skupina pro seniory od 55 let",
+   "vekOd": 16,
    "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
    "terminy": [
     {
@@ -997,6 +1092,7 @@
      ],
      "od": "16:30",
      "do": "18:00",
+     "vekOd": 55,
      "skupina": "senioři, pokročilí B1"
     },
     {
@@ -1035,6 +1131,7 @@
    "podnik": "pecky-6779",
    "komu": "dospeli",
    "pro": "od 16 let",
+   "vekOd": 16,
    "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
    "terminy": [
     {
@@ -1065,6 +1162,8 @@
    "podnik": "pecky-6779",
    "komu": "dospeli",
    "pro": "15–75 let",
+   "vekOd": 15,
+   "vekDo": 75,
    "misto": "Vzdělávací centrum, Tř. Jana Švermy 141",
    "terminy": [
     {
