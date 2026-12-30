@@ -147,6 +147,11 @@ Sběrný dvůr je v Podnicích (kategorie Město a instituce) s hodinami ověře
   a pro každou zónu kalendář `docs/svoz-<zona>.ics` s připomínkou večer před svozem. Kalendář lze stáhnout
   nebo odebírat (`webcal://kamvpeckach.cz/svoz-sever.ics`), při změně harmonogramu se odběratelům sám aktualizuje.
 - Nový rok: přepsat `rok`, zkontrolovat pravidla proti novému PDF města (zvlášť bioodpad), aktualizovat `overeno`.
+- `docs/logika.js`: hledání, „otevřeno teď“ v čase Europe/Prague a stáří oznámení. Načítá ji aplikace i testy,
+  proto v ní není nic, co sahá na stránku. Slovník synonym pro hledání je na jejím začátku.
+- Oznámení se zobrazuje jako aktuální do vyplněného konce, jinak týden po termínu (D-025). Ruční oprava jednoho
+  oznámení: klíč `oznameniUpravy` v `data/prakticke.json`, například
+  `"oznameniUpravy": {"mesto-510647": {"do": "2026-12-17T12:00", "_duvod": "termín z textu"}}`.
 - `data/oznameni.json` plní `scripts/crawl-akce.js`: aktuality města obsahující klíčová slova (uzavírka, odstávka,
   porucha, …) se drží 45 dní. Denní workflow je commituje spolu s akcemi.
 - Statická stránka `/prakticke/` s nejbližšími termíny všech zón vzniká v `build-pages.js`.

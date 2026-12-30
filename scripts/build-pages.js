@@ -4,6 +4,7 @@
 // Volá se ze scripts/build.js.
 const fs = require("fs");
 const path = require("path");
+const { stavOznameni } = require("../docs/logika.js");
 
 const DOCS = path.join(__dirname, "..", "docs");
 const BASE = "https://kamvpeckach.cz";
@@ -198,7 +199,7 @@ module.exports = function buildPages(data, akce, vylety, prakticke) {
     const fmtD = d => d ? `${+d.slice(8, 10)}. ${+d.slice(5, 7)}.` : "–";
     const zoneRows = sv.zony.map(z => `<tr><th>${esc(z.nazev)}</th>${sv.druhy.map(dr => `<td>${fmtD(nextOf(z.id, dr.id))}</td>`).join("")}<td><a href="/svoz-${z.id}.ics">kalendář</a></td></tr>`).join("");
     const pravidla = sv.druhy.map(dr => `<li><strong>${esc(dr.nazev)}:</strong> ${esc([...new Set(dr.pravidla.map(r => r.popis))].join("; "))}${dr.popis ? ` (${esc(dr.popis)})` : ""}</li>`).join("");
-    const oz = (prakticke.oznameni.polozky || []).slice(0, 10).map(o => `<li class="card"><h3><a href="${esc(o.url)}" rel="noopener" target="_blank">${esc(o.nazev)}</a></h3><div class="muted">${o.od ? `od ${fmtD(o.od)}${o.do ? ` do ${fmtD(o.do)}` : ""} · ` : ""}zveřejněno ${fmtD(o.zverejneno)}</div><p class="muted">${esc(o.text.slice(0, 240))}</p></li>`).join("");
+    const oz = (prakticke.oznameni.polozky || []).filter(o => stavOznameni(o, today).aktualni).slice(0, 10).map(o => `<li class="card"><h3><a href="${esc(o.url)}" rel="noopener" target="_blank">${esc(o.nazev)}</a></h3><div class="muted">${o.od ? `od ${fmtD(o.od)}${o.do ? ` do ${fmtD(o.do)}` : ""} · ` : ""}zveřejněno ${fmtD(o.zverejneno)}</div><p class="muted">${esc(o.text.slice(0, 240))}</p></li>`).join("");
     const body = `<h1>Praktické Pečky</h1><p class="lead">Co se děje tento týden, kdy je svoz odpadu, aktuální uzavírky a odstávky, kam volat při poruše a kdo z lékařů má dnes otevřeno. Údaje mají vždy uvedený zdroj a datum ověření.</p>
 <h2>Tento týden v Pečkách a okolí</h2>${tyden.length ? `<ul class="list">${tyden.slice(0, 8).map(a => `<li class="card"><h3>${a.url ? `<a href="${esc(a.url)}" rel="noopener" target="_blank">${esc(a.nazev)}</a>` : esc(a.nazev)}</h3><div><strong>${fmtA(a)}</strong> · ${esc([a.misto, a.obec].filter((x, i, arr) => x && arr.indexOf(x) === i).join(", "))}</div></li>`).join("")}</ul>` : `<p class="muted">V příštích sedmi dnech zatím nic nahlášeného.</p>`}<p><a class="btn" href="/akce/">Všechny akce</a></p>
 <h2>Svoz odpadu ${sv.rok}: nejbližší termíny</h2>

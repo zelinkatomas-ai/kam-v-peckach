@@ -3,6 +3,33 @@
 Krátké záznamy: datum, rozhodnutí, důvod, ověření. Nové přidávej nahoru. Záznamy do 2026-10-25 jsou doplněné
 zpětně 2026-12-05 z historie repa a poznámek k projektu.
 
+## D-025 · 2026-12-30 · Oznámení bez konce se drží týden, pak jsou „starší“
+**Zjištění:** Odstávka vody ze 17. 12. 2026 byla 30. 12. pořád mezi aktuálními. Město u ní nevyplnilo začátek
+ani konec (termín je jen ve větě) a stránka stáří oznámení netestovala.
+**Rozhodnutí:** Uchování a zobrazení jsou oddělené. Crawler drží oznámení 45 dní jako dosud. O zobrazení rozhoduje
+`stavOznameni` v `docs/logika.js`: s vyplněným koncem platí oznámení do něj; bez konce se bere začátek, jinak
+poslední datum zmíněné v textu, jinak den zveřejnění, a oznámení zůstává mezi aktuálními ještě sedm dní. Když termín
+uplynul a konec vyplněný není, karta to řekne a pošle čtenáře ověřit stav u provozovatele. Starší oznámení jsou
+na úvodní stránce sbalená, statická stránka a hledání je neukazují.
+**Důvod:** Uplynulý plánovaný termín nedokazuje, že je opraveno, takže oznámení nemizí hned. Měsíc stará odstávka
+mezi aktuálními ale čtenáře mate víc, než mu pomáhá.
+**Ruční oprava:** `data/prakticke.json`, klíč `oznameniUpravy` podle id (`od`, `do`, `text`, `skryt`; klíče
+s `_` jsou poznámky a nezveřejňují se). Měkké spojovníky ze zdroje se odstraňují při stažení i při buildu.
+**Ověření:** test s odstávkou 510647 (17. 12. aktuální, 20. 12. aktuální s upozorněním, 30. 12. starší) a s uzavírkou
+ohlášenou předem; náhled na mobilu i desktopu.
+
+## D-024 · 2026-12-30 · Hledání: synonyma, řazení podle shody, místní před okolím
+**Zjištění:** „oběd“ vracel výrobce forem (kvůli telefonům se slepoval celý text a „ztraceného bednění“ dalo
+„obed“), „zubar“ a „nejde voda“ nevracely nic, u „knihovna“ byla první jiná instituce podle abecedy.
+**Rozhodnutí:** Hledání je v `docs/logika.js` a má testy. Telefon bez mezer se hledá jen v telefonech. Slova bez
+významu („nejde“, „kde“) se vynechávají, delší slovo se hledá bez koncové samohlásky. Malý slovník převádí běžné
+dotazy na to, co je v datech (oběd → restaurace, bistra a hospody; zubař → zubní lékař; voda → vodovod). Podniky se
+řadí podle shody: účel dotazu, název, podkategorie, kategorie, kontakty, popis. Na úvodní stránce jdou akce z okolí
+až za podniky z Peček; v přehledu týdne a v záložce Akce jsou Pečky a Velké Chvalovice před okolím.
+**Co to neřeší:** „oběd“ nabídne restaurace, denní menu v datech není. „děti“ najde podniky a akce pro děti,
+rozvrh kroužků v datech není.
+**Ověření:** devět dotazů z kontroly 30. 12. 2026 jako test, v náhledu stejný výsledek.
+
 ## D-023 · 2026-12-27 · Kalendář událostí pecky.cz jako další zdroj akcí; Facebook dál nečteme
 **Rozhodnutí:** `crawl-akce.js` čte i kalendář města (`pecky.cz/default/events`, stejné rozhraní, které volá
 stránka kalendáře: `?do=eventCalendar-getEvents&start=…&end=…` v unixových sekundách, jeden požadavek na běh).

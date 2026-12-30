@@ -50,3 +50,47 @@ test("import: slučování nespojuje různé podniky a spojuje tytéž z různý
   assert.strictEqual(najdi(/zvěrokruh/i).length, 1);
   assert.match(najdi(/^Pema Cyklo$/)[0].adresa, /\d/);
 });
+
+// ---- logika aplikace (docs/logika.js): hledání, čas v Pečkách, stáří oznámení ----
+const L = require("../docs/logika.js");
+const odstavka = { id: "mesto-510647", nazev: "ODSTÁVKA PITNÉ VODY – OPRAVA HAVARIJNÍHO STAVU", zverejneno: "2026-12-16T12:42", od: null, do: null,
+  text: "Z důvodu havárie na vodovodním řadu bude ve čtvrtek 17. 12\u00ad. 2026 od 8:00 do přibližně 12:00 hodin dočasně přerušena dodávka pitné vody v části Peček – sever." };
+
+test("hledání: devět dotazů z kontroly 30. 12. 2026 vrací jako první to, co člověk hledá", () => {
+  const pr = require("../data/prakticke.json");
+  const d = { poruchy: pr.poruchy, oznameni: [odstavka], svoz: "svoz odpadu odpad popelnice kalendář", podniky: require("../data/podniky.json").podniky, vylety: [],
+    akce: [{ nazev: "Ohlédnutí se za rokem", misto: "fotbalové hřiště", obec: "Chotutice", zacatek: "2026-12-31T17:00", popis: "", kategorie: [] }] };
+  const prvni = q => { const r = L.hledej(q, d, "2026-12-30"); return r.length ? { typ: r[0][0], x: r[0][1][0], vse: r } : { typ: "nic" }; };
+  const obed = prvni("oběd");
+  assert.strictEqual(obed.typ, "podniky"); assert.strictEqual(obed.x.kategorie, "Restaurace a občerstvení");
+  assert.ok(!obed.vse[0][1].some(p => /KOBRA/.test(p.nazev)), "výrobce forem není oběd");
+  assert.ok(prvni("zubar").x.podkategorie.includes("Zubní lékař"));
+  assert.strictEqual(prvni("nejde voda").typ, "poruchy"); assert.match(prvni("nejde voda").x.co, /Voda/);
+  assert.ok(!prvni("nejde voda").vse.some(([typ]) => typ === "oznameni"), "odstávka ze 17. 12. už 30. 12. není aktuální");
+  assert.match(prvni("knihovna").x.nazev, /knihovna/i);
+  assert.ok(prvni("děti").x.podkategorie.includes("Děti a rodina"));
+  assert.deepStrictEqual([prvni("fotbal").typ, prvni("fotbal").x.nazev], ["podniky", "AFK Pečky"]);   // místní oddíl před akcí v Chotuticích
+  assert.strictEqual(prvni("popelnice").typ, "svoz");
+  assert.match(prvni("sběrný dvůr").x.nazev, /Sběrný dvůr/);
+  assert.match(prvni("lékarna").x.nazev, /Lékárna/);
+  // telefon napsaný bez mezer pořád najde podnik
+  const sTel = d.podniky.find(p => (p.telefony || []).some(t => /^\d{3} \d{3} \d{3}$/.test(t)));
+  assert.ok(L.hledej(sTel.telefony[0].replace(/ /g, ""), d, "2026-12-30")[0][1].includes(sTel));
+});
+
+test("oznámení: odstávka bez konce se drží týden, pak patří mezi starší", () => {
+  assert.deepStrictEqual(L.stavOznameni(odstavka, "2026-12-17"), { aktualni: true, nejiste: false });
+  assert.deepStrictEqual(L.stavOznameni(odstavka, "2026-12-20"), { aktualni: true, nejiste: true });
+  assert.strictEqual(L.stavOznameni(odstavka, "2026-12-30").aktualni, false);
+  // vyplněný konec platí přesně; z více dat v textu rozhoduje poslední, takže předem ohlášená uzavírka nezmizí
+  assert.strictEqual(L.stavOznameni({ ...odstavka, do: "2027-01-15T12:00" }, "2027-01-15").aktualni, true);
+  assert.strictEqual(L.stavOznameni({ ...odstavka, do: "2027-01-15T12:00" }, "2027-01-16").aktualni, false);
+  const uzavirka = { zverejneno: "2026-12-16T08:00", text: "Uzavírka od 5. 1. 2027 do 9. 1. 2027." };
+  assert.deepStrictEqual(["2026-12-30", "2027-01-09", "2027-01-12", "2027-01-17"].map(d => L.stavOznameni(uzavirka, d).aktualni), [true, true, true, false]);
+  assert.strictEqual(L.stavOznameni({ zverejneno: "2026-12-16T08:00", text: "Bez termínu." }, "2026-12-24").aktualni, false);
+});
+
+test("čas: den a hodina se počítají pro Pečky, ne pro místo, kde běží prohlížeč nebo server", () => {
+  assert.deepStrictEqual(L.praha(new Date("2026-12-30T12:00:00Z")), { iso: "2026-12-30", den: "st", min: 13 * 60 });
+  assert.deepStrictEqual(L.praha(new Date("2026-06-30T22:30:00Z")), { iso: "2026-07-01", den: "st", min: 30 });
+});

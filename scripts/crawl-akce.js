@@ -111,7 +111,7 @@ async function mesto() {
     const detail = ((html.match(/<section class="report-detail">([\s\S]*?)<\/section>/) || [])[1] || "").split(/>\s*Přílohy\s*</)[0].replace(/<[^>]*$/, "");
     const text = paras(detail).filter(p => !/^(Zveřejněno|Platí pro|Událost$|Začátek události|Konec události|Přílohy|Zobrazit|Stáhnout|\/)/.test(p) && !/\.(png|jpg|jpeg|pdf)$/i.test(p));
     const nazev = g(/<h1 class="title-subpages">([^<]*)<\/h1>/);
-    const cistyText = text.join(" ").replace(/^(Zpravodaj|Úřední deska|Aktuality|Kontakty)\s+/, "").replace(/Platí pro:\s*(Celé město|Pečky|Velké Chvalovice)\s*/g, "").trim();
+    const cistyText = text.join(" ").replace(/\u00ad/g, "").replace(/^(Zpravodaj|Úřední deska|Aktuality|Kontakty)\s+/, "").replace(/Platí pro:\s*(Celé město|Pečky|Velké Chvalovice)\s*/g, "").trim();
     const hay = (nazev + " " + cistyText).toLowerCase();
     if (KLICOVA.some(k => hay.includes(k.toLowerCase()))) {
       oznameni.push({ id: "mesto-" + id, nazev, url: MESTO + href, zverejneno: czDate(g(/Zveřejněno:\s*([^<]*)</)), platiPro: g(/Platí pro:\s*([^<]*)</), text: cistyText.slice(0, 700),

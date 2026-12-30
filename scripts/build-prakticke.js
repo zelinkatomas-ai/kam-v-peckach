@@ -63,10 +63,14 @@ function ics(svoz, zona, dny) {
 module.exports = function buildPrakticke(prakticke, oznameni) {
   const dny = compute(prakticke.svoz);
   for (const z of prakticke.svoz.zony) fs.writeFileSync(path.join(DOCS, `svoz-${z.id}.ics`), ics(prakticke.svoz, z, dny[z.id]), "utf8");
-  const data = { ...prakticke, svoz: { ...prakticke.svoz, dny }, oznameni: oznameni || { aktualizovano: "", polozky: [] } };
+  // oznámení: bez měkkých spojovníků ze zdroje a s ručními opravami z prakticke.json (oznameniUpravy podle id; klíče s _ jsou poznámky)
+  const { oznameniUpravy = {}, ...zbytek } = prakticke;
+  const oprava = u => Object.fromEntries(Object.entries(u || {}).filter(([k]) => !k.startsWith("_")));
+  const polozky = ((oznameni || {}).polozky || []).map(o => ({ ...o, text: (o.text || "").replace(/\u00ad/g, ""), ...oprava(oznameniUpravy[o.id]) })).filter(o => !o.skryt);
+  const data = { ...zbytek, svoz: { ...prakticke.svoz, dny }, oznameni: { aktualizovano: (oznameni || {}).aktualizovano || "", polozky } };
   fs.writeFileSync(path.join(DOCS, "prakticke.js"), "// Generováno skriptem scripts/build.js z data/prakticke.json a data/oznameni.json – neupravovat ručně.\nwindow.PECKY_PRAKTICKE = " + JSON.stringify(data) + ";\n", "utf8");
   const n = Object.values(dny).reduce((s, z) => s + Object.values(z).reduce((a, b) => a + b.length, 0), 0);
-  console.log(`prakticke.js: ${n} svozových termínů, ${prakticke.svoz.zony.length} kalendářů .ics, ${(oznameni && oznameni.polozky || []).length} oznámení`);
+  console.log(`prakticke.js: ${n} svozových termínů, ${prakticke.svoz.zony.length} kalendářů .ics, ${polozky.length} oznámení`);
   return data;
 };
 module.exports.compute = compute;
