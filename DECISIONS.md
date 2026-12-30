@@ -3,6 +3,30 @@
 Krátké záznamy: datum, rozhodnutí, důvod, ověření. Nové přidávej nahoru. Záznamy do 2026-10-25 jsou doplněné
 zpětně 2026-12-05 z historie repa a poznámek k projektu.
 
+## D-032 · 2026-12-30 · Odkazy na weby v katalogu: co se odstraňuje a co zůstává
+**Rozhodnutí:** Odkaz na web (a e-mail na stejné doméně) se z katalogu odstraní, když doména už není
+registrovaná, je v registru neaktivní, byla nově registrovaná někým, koho nejde ověřit, nebo když hostingová
+služba hlásí, že web neexistuje. Odstraňuje se úpravou v `data/upravy.json` s důvodem a datem, zdrojová data
+zůstávají. Web, který jen vrací chybu, ale doména je dál registrovaná na dlouho, v katalogu zůstává a zkontroluje
+se znovu.
+**Důvod:** volnou doménu si může zaregistrovat kdokoli a čtenář by z katalogu odešel na cizí web nebo poslal
+e-mail cizímu člověku (případ z D-031). Chyba serveru naproti tomu bývá dočasná.
+**Kontrola 30. 12. 2026:** 164 adres z `data/podniky.json`, jeden dotaz na adresu s pauzou, podezřelé ověřené
+druhým dotazem, u domén .cz dotaz do registru CZ.NIC. Facebook a Instagram se nekontrolovaly (13 adres).
+Skript byl jednorázový a v repu není.
+**Odstraněno:** novodobasanitka.cz (neaktivní, registrace vypršela 20. 11. 2026), paringstav.cz a trinity-pecky.cz
+(neregistrované), tabor-hryzely.cz (nově registrovaná 9. 3. 2026, web neodpovídá, bez poštovního záznamu),
+zedniciobkladaci1.webnode.cz (web neexistuje).
+**Opraveno:** obchod Zvěrokruh v OC měl v ručním záznamu adresu zverokruh.cz, což je web s horoskopy. Správně je
+zverokruh-shop.cz (shoduje se s e-mailem obchodu).
+**Ponecháno k rozhodnutí:** webstudio-jv.cz (server neodpovídá), filipkorec.cz (prázdný web, chyba 404),
+frostyport.cz (web není zveřejněný), Z-BOX Tř. Jana Švermy (stránka výdejního místa u Zásilkovny neexistuje),
+autoruzicka.cz (na adrese autobazaru je teď web jiné služby jiného člověka téhož příjmení), asianwok.cz (web
+řetězce pobočku v Pečkách neuvádí). U těchto záznamů nejde z webu poznat, jestli podnik funguje.
+**Bez nálezu:** alza.cz a moneta.cz odmítají strojové dotazy (403), policie.gov.cz běží v provizorním režimu (503);
+přesměrování knihovnapecky.cz, minigolfpecky.cz, okna-petiss.cz a uregule.cz vedou na weby týchž podniků.
+**Ověření:** porovnání `data/podniky.json` před importem a po něm: změnilo se jen těchto šest záznamů.
+
 ## D-031 · 2026-12-30 · Kroužky a sport podle rozvrhů, které oddíly samy zveřejnily
 **Rozhodnutí:** Nový ručně vedený soubor `data/krouzky.json` a stránka `/krouzky/`: pravidelné tréninky a cvičení
 s dnem, časem, místem, věkem a odkazem na stránku oddílu. Aktivity jsou i v hledání na úvodní stránce (dotazy
