@@ -16,7 +16,7 @@ nevyřadil jen kvůli tomu, že má narozeniny na jaře. S novým rozvrhem se č
 děti i dospělé vždy. Na stránce je to napsané pod filtrem. Důvod: filtr nemá schovat kroužek, o kterém nevíme,
 že se nehodí.
 **Co filtr neumí:** část Bez zveřejněného rozvrhu se dnem ani věkem nefiltruje (nemá je).
-**Pořadatel (doplněno týž den):** třetí výběr s pořadateli, kteří mají aspoň jeden kroužek s rozvrhem. Do adresy se
+**Pořadatel (doplněno týž den):** třetí výběr se všemi pořadateli na stránce, i s těmi bez zveřejněného rozvrhu (AFK Pečky). Do adresy se
 zapisuje jako `poradatel=sokol-pecky`. Karty v části Bez zveřejněného rozvrhu se řídí jen tímto výběrem.
 **Doplněno týž den:** výběr se zapisuje do adresy (`/krouzky/?den=po&vek=6`, dny bez diakritiky: po, ut, st, ct, pa,
 ne; dospělí jsou `vek=18`), takže jde odkaz sdílet. Neznámá hodnota v adrese se ignoruje. Kanonická adresa stránky

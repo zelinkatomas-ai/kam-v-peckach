@@ -78,7 +78,7 @@ const SKRIPT_KROUZKY = `<script>
   var p = new URLSearchParams(location.search);
   ["den", "vek", "poradatel"].forEach(function (n) { f[n].value = p.get(n) || ""; if (f[n].selectedIndex < 0) f[n].value = ""; });
   function pouzij() {
-    var den = f.den.value, vek = +f.vek.value, kdo = f.poradatel.value, n = 0;
+    var den = f.den.value, vek = +f.vek.value, kdo = f.poradatel.value, n = 0, b = 0;
     karty.forEach(function (c) {
       var ok = 0;
       c.querySelectorAll(".terminy li").forEach(function (t) {
@@ -88,9 +88,9 @@ const SKRIPT_KROUZKY = `<script>
       if (kdo && c.dataset.kdo !== kdo) ok = 0;
       c.hidden = !ok; if (ok) n++;
     });
-    bez.forEach(function (c) { c.hidden = !!kdo && c.dataset.kdo !== kdo; });   // karty bez rozvrhu se řídí jen pořadatelem
+    bez.forEach(function (c) { c.hidden = !!kdo && c.dataset.kdo !== kdo; if (!c.hidden) b++; });   // karty bez rozvrhu se řídí jen pořadatelem
     document.querySelectorAll("[data-skupina]").forEach(function (s) { s.hidden = !s.querySelector("li.card:not([hidden])"); });
-    stav.textContent = den || vek || kdo ? (n ? "Zobrazeno " + n + " z " + karty.length + " kroužků, u každého jen vyhovující termíny." : "Tomu nevyhovuje žádný kroužek.") : "";
+    stav.textContent = den || vek || kdo ? (n ? "Zobrazeno " + n + " z " + karty.length + " kroužků, u každého jen vyhovující termíny." : kdo && b ? "Kroužek s rozvrhem tomu nevyhovuje žádný. Níže je pořadatel, který časy nezveřejnil." : "Tomu nevyhovuje žádný kroužek.") : "";
     var q = new URLSearchParams(); if (den) q.set("den", den); if (vek) q.set("vek", vek); if (kdo) q.set("poradatel", kdo);
     history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash);
   }
@@ -256,7 +256,7 @@ ${V.okoli.length ? `<h2>Kousek za Pečkami</h2><ul class="list">${V.okoli.map(ka
     const DEN = { po: "pondělí", út: "úterý", st: "středa", čt: "čtvrtek", pá: "pátek", so: "sobota", ne: "neděle" };
     const roky = n => n === 1 ? "1 rok" : n < 5 ? `${n} roky` : `${n} let`;
     // formulář je bez skriptu skrytý, stránka pak ukazuje všechno
-    const filtrK = `<form class="filtr" id="filtr" hidden><label>Den <select name="den"><option value="">kterýkoli</option>${DNY_K.filter(d => krouzky.aktivity.some(k => k.terminy.some(t => t.dny.includes(d)))).map(d => `<option value="${slug(d)}">${DEN[d]}</option>`).join("")}</select></label><label>Věk <select name="vek"><option value="">jakýkoli</option>${Array.from({ length: 17 }, (_, i) => `<option value="${i + 1}">${roky(i + 1)}</option>`).join("")}<option value="18">dospělí</option></select></label><label>Pořadatel <select name="poradatel"><option value="">kterýkoli</option>${[...new Set(krouzky.aktivity.map(k => k.poradatel))].map(p => `<option value="${slug(p)}">${esc(p)}</option>`).join("")}</select></label><button type="reset" class="btn">Zrušit filtr</button></form>
+    const filtrK = `<form class="filtr" id="filtr" hidden><label>Den <select name="den"><option value="">kterýkoli</option>${DNY_K.filter(d => krouzky.aktivity.some(k => k.terminy.some(t => t.dny.includes(d)))).map(d => `<option value="${slug(d)}">${DEN[d]}</option>`).join("")}</select></label><label>Věk <select name="vek"><option value="">jakýkoli</option>${Array.from({ length: 17 }, (_, i) => `<option value="${i + 1}">${roky(i + 1)}</option>`).join("")}<option value="18">dospělí</option></select></label><label>Pořadatel <select name="poradatel"><option value="">kterýkoli</option>${[...new Set([...krouzky.aktivity, ...krouzky.bezRozvrhu].map(k => k.poradatel))].sort((a, b) => a.localeCompare(b, "cs")).map(p => `<option value="${slug(p)}">${esc(p)}</option>`).join("")}</select></label><button type="reset" class="btn">Zrušit filtr</button></form>
 <p class="muted">Kde pořadatel věk neuvádí, bere se kroužek jako vhodný pro všechny děti, nebo pro všechny dospělé. Ročníky jsou přepočítané na věk ve ${esc(krouzky.obdobi.replace(/^školní rok/, "školním roce"))}. <strong id="filtr-stav" role="status"></strong></p>`;
     const kBody = `<h1>Kroužky a sport v Pečkách</h1><p class="lead">Pravidelné kroužky, tréninky a cvičení podle rozvrhů, které pořadatelé sami zveřejnili, na ${esc(krouzky.obdobi)}. Kontakt, cenu a volná místa najdete na stránce pořadatele. Chybí tu váš kroužek nebo se změnil čas? <a href="/?akce">Pošlete nám to</a>.</p>
 ${filtrK}
