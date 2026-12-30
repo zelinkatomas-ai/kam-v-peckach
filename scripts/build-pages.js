@@ -63,32 +63,42 @@ table.hours{border-collapse:collapse;font-variant-numeric:tabular-nums}table.hou
 .btn.primary{background:var(--accent);color:#fff}
 .links{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;margin-top:40px}footer .wrap{padding:18px 20px 30px}
-.terminy{margin:6px 0;padding-left:18px}
+footer .cats{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;padding:0;list-style:none}
+`;
+
+const CSS_KROUZKY = `.terminy{margin:6px 0;padding-left:18px}
 .filtr{display:flex;flex-wrap:wrap;align-items:end;gap:10px 16px;margin:0 0 6px}.filtr[hidden]{display:none}.filtr label{display:grid;gap:2px;font-size:14px;color:var(--muted)}
 .filtr select{font:16px/1.2 var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--muted);border-radius:6px;padding:8px 10px;min-height:40px}
 button.btn{background:none;cursor:pointer;margin:0}
-footer .cats{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;padding:0;list-style:none}
+details.den{border-bottom:1px solid var(--line)}details.den summary{cursor:pointer;padding:8px 0;font:600 19px/1.15 var(--display)}
+.rozvrh{list-style:none;margin:0 0 10px;padding:0}.rozvrh li{padding:5px 0;border-top:1px solid var(--line)}.rozvrh strong{display:inline-block;min-width:104px;font-variant-numeric:tabular-nums}
 `;
 
 const SKRIPT_KROUZKY = `<script>
 (function () {
   var f = document.getElementById("filtr"), stav = document.getElementById("filtr-stav"), karty = document.querySelectorAll("li.card[id^=k-]"), bez = document.querySelectorAll("li.card[data-kdo]:not([id])");
+  var prehled = document.getElementById("po-dnech"), dnes = prehled.querySelector('details[data-den="' + ["ne", "po", "ut", "st", "ct", "pa", "so"][new Date().getDay()] + '"]');
+  if (dnes) dnes.open = true;   // dnešek rozbalený
   f.hidden = false;
   // výběr z adresy (?den=po&vek=6&poradatel=sokol-pecky), ať jde odkaz sdílet; neznámá hodnota se ignoruje
   var p = new URLSearchParams(location.search);
   ["den", "vek", "poradatel"].forEach(function (n) { f[n].value = p.get(n) || ""; if (f[n].selectedIndex < 0) f[n].value = ""; });
   function pouzij() {
     var den = f.den.value, vek = +f.vek.value, kdo = f.poradatel.value, n = 0, b = 0;
+    var sedi = function (t) { return (!den || t.dataset.dny.split(" ").indexOf(den) > -1) && (!vek || (vek === 18 ? +t.dataset.do >= 18 : +t.dataset.od <= vek && vek <= +t.dataset.do)); };
     karty.forEach(function (c) {
       var ok = 0;
       c.querySelectorAll(".terminy li").forEach(function (t) {
-        var v = (!den || t.dataset.dny.split(" ").indexOf(den) > -1) && (!vek || (vek === 18 ? +t.dataset.do >= 18 : +t.dataset.od <= vek && vek <= +t.dataset.do));
+        var v = sedi(t);
         t.hidden = !v; if (v) ok++;
       });
       if (kdo && c.dataset.kdo !== kdo) ok = 0;
       c.hidden = !ok; if (ok) n++;
     });
     bez.forEach(function (c) { c.hidden = !!kdo && c.dataset.kdo !== kdo; if (!c.hidden) b++; });   // karty bez rozvrhu se řídí jen pořadatelem
+    prehled.querySelectorAll("li").forEach(function (t) { t.hidden = !sedi(t) || (!!kdo && t.dataset.kdo !== kdo); });
+    prehled.querySelectorAll("details").forEach(function (d) { d.hidden = !d.querySelector("li:not([hidden])"); if (den && !d.hidden) d.open = true; });
+    prehled.hidden = !prehled.querySelector("li:not([hidden])");
     document.querySelectorAll("[data-skupina]").forEach(function (s) { s.hidden = !s.querySelector("li.card:not([hidden])"); });
     stav.textContent = den || vek || kdo ? (n ? "Zobrazeno " + n + " z " + karty.length + " kroužků, u každého jen vyhovující termíny." : kdo && b ? "Kroužek s rozvrhem tomu nevyhovuje žádný. Níže je pořadatel, který časy nezveřejnil." : "Tomu nevyhovuje žádný kroužek.") : "";
     var q = new URLSearchParams(); if (den) q.set("den", den); if (vek) q.set("vek", vek); if (kdo) q.set("poradatel", kdo);
@@ -100,7 +110,7 @@ const SKRIPT_KROUZKY = `<script>
 })();
 </script>`;
 
-function page({ title, description, canonical, body, jsonld, crumbs }) {
+function page({ title, description, canonical, body, jsonld, crumbs, css = "" }) {
   const crumbHtml = crumbs && crumbs.length ? `<nav class="crumbs" aria-label="Drobečková navigace">${crumbs.map(c => c.href ? `<a href="${c.href}">${esc(c.text)}</a>` : esc(c.text)).join(" › ")}</nav>` : "";
   return `<!doctype html>
 <html lang="cs">
@@ -112,7 +122,7 @@ function page({ title, description, canonical, body, jsonld, crumbs }) {
 <link rel="canonical" href="${canonical}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}"><meta property="og:type" content="website"><meta property="og:locale" content="cs_CZ">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap">
-<style>${CSS}</style>
+<style>${CSS}${css}</style>
 ${[jsonld, crumbs && crumbs.length > 1 && { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.text, item: c.href ? BASE + c.href : canonical })) }].filter(Boolean).map(j => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, "\\u003c")}</script>`).join("\n")}
 </head>
 <body>
@@ -258,12 +268,17 @@ ${V.okoli.length ? `<h2>Kousek za Pečkami</h2><ul class="list">${V.okoli.map(ka
     // formulář je bez skriptu skrytý, stránka pak ukazuje všechno
     const filtrK = `<form class="filtr" id="filtr" hidden><label>Den <select name="den"><option value="">kterýkoli</option>${DNY_K.filter(d => krouzky.aktivity.some(k => k.terminy.some(t => t.dny.includes(d)))).map(d => `<option value="${slug(d)}">${DEN[d]}</option>`).join("")}</select></label><label>Věk <select name="vek"><option value="">jakýkoli</option>${Array.from({ length: 17 }, (_, i) => `<option value="${i + 1}">${roky(i + 1)}</option>`).join("")}<option value="18">dospělí</option></select></label><label>Pořadatel <select name="poradatel"><option value="">kterýkoli</option>${[...new Set([...krouzky.aktivity, ...krouzky.bezRozvrhu].map(k => k.poradatel))].sort((a, b) => a.localeCompare(b, "cs")).map(p => `<option value="${slug(p)}">${esc(p)}</option>`).join("")}</select></label><button type="reset" class="btn">Zrušit filtr</button></form>
 <p class="muted">Kde pořadatel věk neuvádí, bere se kroužek jako vhodný pro všechny děti, nebo pro všechny dospělé. Ročníky jsou přepočítané na věk ve ${esc(krouzky.obdobi.replace(/^školní rok/, "školním roce"))}. <strong id="filtr-stav" role="status"></strong></p>`;
+    // přehled po dnech: každý termín jako řádek pod svým dnem, podle času; filtr ho skrývá stejně jako karty
+    const minut = c => { const [h, m] = c.split(":"); return h * 60 + +m; };
+    const radkyDne = d => krouzky.aktivity.flatMap(k => k.terminy.filter(t => t.dny.includes(d)).map(t => ({ k, t }))).sort((a, b) => minut(a.t.od) - minut(b.t.od) || a.k.nazev.localeCompare(b.k.nazev, "cs"));
+    const prehledK = `<section id="po-dnech"><h2>Přehled po dnech</h2>${DNY_K.map(d => [d, radkyDne(d)]).filter(([, r]) => r.length).map(([d, r]) => `<details class="den" data-den="${slug(d)}"><summary>${DEN[d][0].toUpperCase() + DEN[d].slice(1)}</summary><ul class="rozvrh">${r.map(({ k, t }) => `<li data-dny="${slug(d)}" data-od="${vek(k, t)[0]}" data-do="${vek(k, t)[1]}" data-kdo="${slug(k.poradatel)}"><strong>${t.do ? `${t.od}–${t.do}` : `od ${t.od}`}</strong> <a href="#k-${esc(k.id)}">${esc(k.nazev)}</a><span class="muted">${[t.skupina, k.poradatel].filter(Boolean).map(x => " · " + esc(x)).join("")}</span></li>`).join("")}</ul></details>`).join("")}</section>`;
     const kBody = `<h1>Kroužky a sport v Pečkách</h1><p class="lead">Pravidelné kroužky, tréninky a cvičení podle rozvrhů, které pořadatelé sami zveřejnili, na ${esc(krouzky.obdobi)}. Kontakt, cenu a volná místa najdete na stránce pořadatele. Chybí tu váš kroužek nebo se změnil čas? <a href="/?akce">Pošlete nám to</a>.</p>
 ${filtrK}
+${prehledK}
 ${skupinaK("Pro děti a mládež", "deti")}${skupinaK("Pro děti i dospělé", "vsichni")}${skupinaK("Pro dospělé", "dospeli")}
 ${krouzky.bezRozvrhu.length ? `<section data-skupina><h2>Bez zveřejněného rozvrhu</h2><ul class="list">${krouzky.bezRozvrhu.map(b => `<li class="card" data-kdo="${slug(b.poradatel)}"><h3>${esc(b.poradatel)}</h3><div>${esc(b.co)}</div>${b.pozn ? `<p class="muted">${esc(b.pozn)}</p>` : ""}${odkazyK(b)}${zdrojK(b)}</li>`).join("")}</ul></section>` : ""}
 ${SKRIPT_KROUZKY}`;
-    emit("krouzky/index.html", page({ title: "Kroužky a sport v Pečkách: kroužky a tréninky pro děti i dospělé | Kam v Pečkách", description: `Kroužky, kurzy a tréninky v Pečkách: ${krouzky.aktivity.slice(0, 6).map(k => k.nazev).join(", ")} a další. Dny, časy, věk a odkaz na pořadatele, ${krouzky.obdobi}.`, canonical: `${BASE}/krouzky/`, body: kBody, crumbs: [{ text: "Kam v Pečkách", href: "/" }, { text: "Kroužky a sport" }] }));
+    emit("krouzky/index.html", page({ css: CSS_KROUZKY, title: "Kroužky a sport v Pečkách: kroužky a tréninky pro děti i dospělé | Kam v Pečkách", description: `Kroužky, kurzy a tréninky v Pečkách: ${krouzky.aktivity.slice(0, 6).map(k => k.nazev).join(", ")} a další. Dny, časy, věk a odkaz na pořadatele, ${krouzky.obdobi}.`, canonical: `${BASE}/krouzky/`, body: kBody, crumbs: [{ text: "Kam v Pečkách", href: "/" }, { text: "Kroužky a sport" }] }));
     urls.push({ loc: `${BASE}/krouzky/`, priority: "0.8", changefreq: "monthly" });
   }
 

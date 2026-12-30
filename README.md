@@ -197,7 +197,8 @@ Zapisuje se jen to, co pořadatel sám zveřejnil (Sokol, TJ Spartak, Vzděláva
 `komu` je `deti`, `vsichni` nebo `dospeli`. Termín bez známého konce má `"do": ""`. Jména, e-maily a telefony
 cvičitelů a lektorů se nepřepisují, karta odkazuje na stránku pořadatele. Ceny a volná místa se taky nepřepisují
 (mění se). Více skupin téhož kroužku je jedna karta s více termíny. Co nemá zveřejněný čas, patří do `bezRozvrhu`.
-Filtr podle dne, věku a pořadatele na stránce (výběr se zapisuje do adresy, např.
+Stránka má nahoře přehled po dnech (termíny podle času, generuje se z týchž dat). Filtr podle dne, věku
+a pořadatele (výběr se zapisuje do adresy, např.
 `/krouzky/?den=po&vek=6&poradatel=sokol-pecky`) čte pro věk nepovinná čísla `vekOd` a `vekDo` u aktivity nebo u termínu (termín má přednost).
 Zapisují se jen tam, kde pořadatel věk uvádí; ročníky se přepočítají na věk ve školním roce (D-034). Bez čísla se
 kroužek pro děti nabízí všem do 17 let a kroužek pro dospělé všem od 18.
