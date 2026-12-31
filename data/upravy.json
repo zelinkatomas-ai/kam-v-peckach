@@ -2018,5 +2018,122 @@
   "zdroj": "vasizamecnici.cz; Firmy.cz",
   "zkontrolovano": "2026-12-31",
   "_duvod": "„OTEVÍRACÍ DOBA Po - Pá: 08:00 - 16:00 hod. / dle dohody“, provozovna Žerotínova 281 se shoduje. Zdroj: https://www.vasizamecnici.cz/kontakt, čteno 31. 12. 2026."
+ },
+ "firmy-2114366": {
+  "otevreno": {
+   "po": [
+    [
+     "7:00",
+     "18:00"
+    ]
+   ],
+   "út": [
+    [
+     "7:00",
+     "18:00"
+    ]
+   ],
+   "st": [
+    [
+     "7:00",
+     "18:00"
+    ]
+   ],
+   "čt": [
+    [
+     "7:00",
+     "18:00"
+    ]
+   ],
+   "pá": [
+    [
+     "7:00",
+     "18:00"
+    ]
+   ],
+   "pozn": "Havárie nonstop po domluvě."
+  },
+  "adresa": "Dobřichov 177",
+  "gps": [
+   50.07832,
+   15.033551
+  ],
+  "zdroj": "instalaterzpecek.cz; Firmy.cz",
+  "zkontrolovano": "2026-12-31",
+  "_duvod": "„Po–Pá 7:00–18:00, Havárie nonstop po domluvě“, adresa na webu Dobřichov 177 (katalog měl Tř. Jana Švermy 255); čp. 177 v Dobřichově je v RÚIAN, souřadnice odtud. ARES 31. 12. neodpovídal, sídlo podle něj ověřené není. Zdroj: https://www.instalaterzpecek.cz/, čteno 31. 12. 2026."
+ },
+ "firmy-12936016": {
+  "otevreno": {
+   "po": [
+    [
+     "8:00",
+     "16:00"
+    ]
+   ],
+   "út": [
+    [
+     "8:00",
+     "16:00"
+    ]
+   ],
+   "st": [
+    [
+     "8:00",
+     "16:00"
+    ]
+   ],
+   "čt": [
+    [
+     "8:00",
+     "16:00"
+    ]
+   ],
+   "pá": [
+    [
+     "8:00",
+     "16:00"
+    ]
+   ]
+  },
+  "zdroj": "proskolyakancelare.cz; Firmy.cz",
+  "zkontrolovano": "2026-12-31",
+  "_duvod": "„Sídlo a hlavní výdejní místo … v Pečkách. Otevírací doba: PO - PÁ | 8:00 - 16:00“. Hlavní web téže firmy (kenast.cz/kontakt) uvádí 7:30–16:00, u záznamu Kenast je proto 7:30. Zdroj: https://www.proskolyakancelare.cz/o-nas, čteno 31. 12. 2026."
+ },
+ "firmy-2530271": {
+  "otevreno": {
+   "po": [
+    [
+     "19:00",
+     "21:00"
+    ]
+   ],
+   "út": [
+    [
+     "19:00",
+     "21:00"
+    ]
+   ],
+   "st": [
+    [
+     "19:00",
+     "21:00"
+    ]
+   ],
+   "čt": [
+    [
+     "19:00",
+     "21:00"
+    ]
+   ],
+   "pá": [
+    [
+     "19:00",
+     "21:00"
+    ]
+   ]
+  },
+  "zdroj": "masazepohodicka.cz; Firmy.cz",
+  "zkontrolovano": "2026-12-31",
+  "_duvod": "„Otevírací doba: Po - Pá: 19:00 - 21:00“, adresa Hellichova 600 se shoduje s webem i s ARES (živnost trvá). Patička webu má rok 2020, novější údaj nikde není. Zdroj: https://www.masazepohodicka.cz/kontakt, čteno 31. 12. 2026."
  }
 }

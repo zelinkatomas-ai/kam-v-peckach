@@ -251,6 +251,13 @@ v Dobřichově, katalog Tř. 5. května 186), MANVER (web mluví o osobním odb�
 (stránka na eatbu.com bez data, nejde poznat, jestli je aktuální), Western Saloon (viz výš), Co2shop (doba
 „nepravidelná“), Euro Autoškola (doba kanceláře v Kolíně), Penny (obecná doba sítě, ne prodejny), školy a školka
 (provozní doba není otevírací doba pro veřejnost). Zbylých 73 webů dobu neuvádí.
+**Druhé kolo téhož dne:** u těchto webů jsem prošel až šest dalších vnitřních stránek (provoz, ordinace, o nás,
+ceník) a strukturovaná data. Doba se našla u čtyř. Zapsáno: instalatér Petr Klokočník (Po–Pá 7:00–18:00, adresa
+podle jeho webu Dobřichov 177, čp. ověřeno v RÚIAN), Vše pro školy a kanceláře (8:00–16:00 podle stránky e-shopu;
+hlavní web téže firmy uvádí 7:30, ten platí pro záznam Kenast) a Masáže Pohodička (Po–Pá 19:00–21:00, živnost
+podle ARES trvá). Nezapsáno: Vzdělávací centrum Pečecka a ZUŠ (úřední hodiny kanceláře a podatelny; karta by
+ukazovala „zavřeno“ v době, kdy běží kroužky a výuka). Účetnictví Piknerovi zůstává beze změny, dokud adresu
+v Dobřichově nepotvrdí ARES, který 31. 12. neodpovídal. MANVER má podle vlastního webu sídlo i provozovnu v Kolíně.
 **Ověření:** rozdíl `data/podniky.json` před a po: 10 záznamů, žádný nepřibyl ani neubyl; náhled karet lékaře a pošty.
 
 ## D-027 · 2026-12-30 · Ruční akce a úpravy ve vlastním souboru; tipy přes stávající formulář

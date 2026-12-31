@@ -1418,7 +1418,38 @@
    "kontakt": "",
    "ico": "",
    "popis": "Poskytuji relaxační a rekondiční masáže. Provádím sportovní, havajské Lomi Lomi a masáže horkými lávovými kameny. Poskytuji také kávový peeling.",
-   "otevreno": null,
+   "otevreno": {
+    "po": [
+     [
+      "19:00",
+      "21:00"
+     ]
+    ],
+    "út": [
+     [
+      "19:00",
+      "21:00"
+     ]
+    ],
+    "st": [
+     [
+      "19:00",
+      "21:00"
+     ]
+    ],
+    "čt": [
+     [
+      "19:00",
+      "21:00"
+     ]
+    ],
+    "pá": [
+     [
+      "19:00",
+      "21:00"
+     ]
+    ]
+   },
    "gps": [
     50.095948,
     15.035549
@@ -1427,8 +1458,8 @@
     "Masáže"
    ],
    "firmyUrl": "https://www.firmy.cz/detail/2530271-dagmar-mala-pecky.html",
-   "zdroj": "Firmy.cz",
-   "zkontrolovano": "2026-09-13"
+   "zdroj": "masazepohodicka.cz; Firmy.cz",
+   "zkontrolovano": "2026-12-31"
   },
   {
    "id": "pecky-6519",
@@ -7010,7 +7041,7 @@
    "podkategorie": [
     "Řemesla: voda, topení, elektro"
    ],
-   "adresa": "Tř. Jana Švermy 255, Pečky",
+   "adresa": "Dobřichov 177",
    "psc": "289 11",
    "telefony": [
     "734 113 981"
@@ -7020,17 +7051,49 @@
    "kontakt": "",
    "ico": "",
    "popis": "Nabízím instalatérské a topenářské práce - přípojky vody, kanalizace a plynu, rekonstrukce koupelen a vytápění. Čištění kanalizace v termínu dle dohody. Konzultace a cenové nabídky zdarma. Každý měsíc akce na montáž s určeným typem zboží.",
-   "otevreno": null,
+   "otevreno": {
+    "po": [
+     [
+      "7:00",
+      "18:00"
+     ]
+    ],
+    "út": [
+     [
+      "7:00",
+      "18:00"
+     ]
+    ],
+    "st": [
+     [
+      "7:00",
+      "18:00"
+     ]
+    ],
+    "čt": [
+     [
+      "7:00",
+      "18:00"
+     ]
+    ],
+    "pá": [
+     [
+      "7:00",
+      "18:00"
+     ]
+    ],
+    "pozn": "Havárie nonstop po domluvě."
+   },
    "gps": [
-    50.092574,
-    15.034405
+    50.07832,
+    15.033551
    ],
    "firmyTagy": [
     "Instalatérství a topenářství"
    ],
    "firmyUrl": "https://www.firmy.cz/detail/2114366-petr-klokocnik-vodoinstalaterstvi-a-topenarstvi-pecky.html",
-   "zdroj": "Firmy.cz",
-   "zkontrolovano": "2026-09-13"
+   "zdroj": "instalaterzpecek.cz; Firmy.cz",
+   "zkontrolovano": "2026-12-31"
   },
   {
    "id": "firmy-13225700",
@@ -10677,7 +10740,38 @@
    "kontakt": "",
    "ico": "",
    "popis": "Provozujeme e-shop. Nabízíme kancelářský nábytek a židle, kancelářské potřeby, spotřební materiál, školní nábytek, školní a výtvarné potřeby a vybavení pro školy a školky. Prodáváme kancelářskou techniku a tiskárny a kopírky KYOCERA, automaty na vodu, barelovou vodu a kvalitní kancelářský papír.",
-   "otevreno": null,
+   "otevreno": {
+    "po": [
+     [
+      "8:00",
+      "16:00"
+     ]
+    ],
+    "út": [
+     [
+      "8:00",
+      "16:00"
+     ]
+    ],
+    "st": [
+     [
+      "8:00",
+      "16:00"
+     ]
+    ],
+    "čt": [
+     [
+      "8:00",
+      "16:00"
+     ]
+    ],
+    "pá": [
+     [
+      "8:00",
+      "16:00"
+     ]
+    ]
+   },
    "gps": [
     50.090609,
     15.029869
@@ -10686,8 +10780,8 @@
     "On-line prodej kancelářského nábytku"
    ],
    "firmyUrl": "https://www.firmy.cz/detail/12936016-vse-pro-skoly-a-kancelare-cz-pecky.html",
-   "zdroj": "Firmy.cz",
-   "zkontrolovano": "2026-09-13"
+   "zdroj": "proskolyakancelare.cz; Firmy.cz",
+   "zkontrolovano": "2026-12-31"
   },
   {
    "id": "firmy-13731003",
