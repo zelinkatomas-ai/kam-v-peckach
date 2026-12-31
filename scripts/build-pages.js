@@ -70,6 +70,7 @@ const CSS_KROUZKY = `.terminy{margin:6px 0;padding-left:18px}
 .filtr{display:flex;flex-wrap:wrap;align-items:end;gap:10px 16px;margin:0 0 6px}.filtr[hidden]{display:none}.filtr label{display:grid;gap:2px;font-size:14px;color:var(--muted)}
 .filtr select{font:16px/1.2 var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--muted);border-radius:6px;padding:8px 10px;min-height:40px}
 button.btn{background:none;cursor:pointer;margin:0}
+.k-filtru{margin:0 0 6px;font-size:14.5px}.k-filtru a{display:inline-block;padding:3px 0}
 details.den{border-bottom:1px solid var(--line)}details.den summary{cursor:pointer;padding:8px 0;font:600 19px/1.15 var(--display)}details.den summary small{font:400 14px/1 var(--body);color:var(--muted);margin-left:6px}
 .rozvrh{list-style:none;margin:0 0 10px;padding:0}.rozvrh li{padding:5px 0;border-top:1px solid var(--line)}.rozvrh strong{display:inline-block;min-width:104px;font-variant-numeric:tabular-nums}
 @media (max-width:640px){.rozvrh strong{min-width:92px}.rozvrh .uzke-ne{display:none}}   /* na mobilu jen jedno z dvojice pořadatel a místo, bez poznámky k času a bez věku u kroužků s vekJenSirsi */
@@ -80,7 +81,7 @@ const SKRIPT_KROUZKY = `<script>
   var f = document.getElementById("filtr"), stav = document.getElementById("filtr-stav"), karty = document.querySelectorAll("li.card[id^=k-]"), bez = document.querySelectorAll("li.card[data-kdo]:not([id])");
   var prehled = document.getElementById("po-dnech"), dnes = prehled.querySelector('details[data-den="' + ["ne", "po", "ut", "st", "ct", "pa", "so"][new Date().getDay()] + '"]');
   if (dnes) dnes.open = true;   // dnešek rozbalený
-  f.hidden = false;
+  f.hidden = false; prehled.querySelector(".k-filtru").hidden = false;   // filtr i odkaz na něj jen s JavaScriptem
   // výběr z adresy (?den=po&vek=6&poradatel=sokol-pecky), ať jde odkaz sdílet; neznámá hodnota se ignoruje
   var p = new URLSearchParams(location.search);
   ["den", "vek", "poradatel"].forEach(function (n) { f[n].value = p.get(n) || ""; if (f[n].selectedIndex < 0) f[n].value = ""; });
@@ -281,7 +282,7 @@ ${V.okoli.length ? `<h2>Kousek za Pečkami</h2><ul class="list">${V.okoli.map(ka
     const jeAdresa = m => /\d/.test(m || "");
     const uzke = (skryt, x) => x ? `<span${skryt ? ' class="uzke-ne"' : ""}> · ${esc(x)}</span>` : "";
     const radkyDne = d => krouzky.aktivity.flatMap(k => k.terminy.filter(t => t.dny.includes(d)).map(t => ({ k, t }))).sort((a, b) => minut(a.t.od) - minut(b.t.od) || a.k.nazev.localeCompare(b.k.nazev, "cs"));
-    const prehledK = `<section id="po-dnech"><h2>Přehled po dnech</h2>${DNY_K.map(d => [d, radkyDne(d)]).filter(([, r]) => r.length).map(([d, r]) => `<details class="den" data-den="${slug(d)}"><summary>${DEN[d][0].toUpperCase() + DEN[d].slice(1)} <small data-pocet>${terminu(r.length)}</small></summary><ul class="rozvrh">${r.map(({ k, t }) => `<li data-dny="${slug(d)}" data-od="${vek(k, t)[0]}" data-do="${vek(k, t)[1]}" data-kdo="${slug(k.poradatel)}"><strong>${t.do ? `${t.od}–${t.do}` : `od ${t.od}`}</strong> <a href="#k-${esc(k.id)}">${esc(k.nazev)}</a><span class="muted">${t.skupina ? " · " + esc(t.skupina) : ""}${uzke(k.vekJenSirsi, vekText(k, t))}${uzke(true, t.pozn)}${uzke(!jeAdresa(t.misto || k.misto), k.poradatel)}${uzke(jeAdresa(t.misto || k.misto), t.misto || k.misto)}</span></li>`).join("")}</ul></details>`).join("")}</section>`;
+    const prehledK = `<section id="po-dnech"><h2>Přehled po dnech</h2><p class="k-filtru" hidden><a href="#filtr">Změnit den, věk nebo pořadatele</a></p>${DNY_K.map(d => [d, radkyDne(d)]).filter(([, r]) => r.length).map(([d, r]) => `<details class="den" data-den="${slug(d)}"><summary>${DEN[d][0].toUpperCase() + DEN[d].slice(1)} <small data-pocet>${terminu(r.length)}</small></summary><ul class="rozvrh">${r.map(({ k, t }) => `<li data-dny="${slug(d)}" data-od="${vek(k, t)[0]}" data-do="${vek(k, t)[1]}" data-kdo="${slug(k.poradatel)}"><strong>${t.do ? `${t.od}–${t.do}` : `od ${t.od}`}</strong> <a href="#k-${esc(k.id)}">${esc(k.nazev)}</a><span class="muted">${t.skupina ? " · " + esc(t.skupina) : ""}${uzke(k.vekJenSirsi, vekText(k, t))}${uzke(true, t.pozn)}${uzke(!jeAdresa(t.misto || k.misto), k.poradatel)}${uzke(jeAdresa(t.misto || k.misto), t.misto || k.misto)}</span></li>`).join("")}</ul></details>`).join("")}</section>`;
     const kBody = `<h1>Kroužky a sport v Pečkách</h1><p class="lead">Pravidelné kroužky, tréninky a cvičení podle rozvrhů, které pořadatelé sami zveřejnili, na ${esc(krouzky.obdobi)}. Kontakt, cenu a volná místa najdete na stránce pořadatele. Chybí tu váš kroužek nebo se změnil čas? <a href="/?akce">Pošlete nám to</a>.</p>
 ${filtrK}
 ${prehledK}
