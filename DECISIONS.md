@@ -84,6 +84,23 @@ autoruzicka.cz (na adrese autobazaru je teď web jiné služby jiného člověka
 **Bez nálezu:** alza.cz a moneta.cz odmítají strojové dotazy (403), policie.gov.cz běží v provizorním režimu (503);
 přesměrování knihovnapecky.cz, minigolfpecky.cz, okna-petiss.cz a uregule.cz vedou na weby týchž podniků.
 **Ověření:** porovnání `data/podniky.json` před importem a po něm: změnilo se jen těchto šest záznamů.
+**Doplnění 31. 12. 2026, šest ponechaných záznamů:** znovu zkontrolováno (web, DNS, registr domén, u firem
+dotaz do veřejného rejstříku ARES, jestli subjekt existuje). Všechny čtyři firmy podle ARES existují a mají
+aktivní živnost, takže v katalogu zůstávají; řešily se jen odkazy.
+- Autobazar Růžička: odkaz odstraněn. Doména autoruzicka.cz byla 13. 2. 2023 nově registrovaná a je na ní web
+  jiného člověka s jinou službou a jinými kontakty. E-mail autobazaru je na seznam.cz a zůstává.
+- Frostyport: odkaz odstraněn, hostingová služba hlásí, že stránka není zveřejněna. E-mail na doméně zůstává,
+  protože doména patří firmě a má poštovní záznamy (důvod z D-031, cizí držitel domény, tu neplatí).
+- Z-BOX Tř. Jana Švermy: odkaz opraven na stránku, pod kterou box vede Zásilkovna dnes, a doplněno číslo
+  popisné 1258 ze stejného zdroje.
+- Webstudio JV: beze změny. Server neodpovídá (30. i 31. 12.), ale doména je registrovaná od roku 2009, v prosinci
+  2026 prodloužená do 23. 11. 2027 a má poštovní záznamy. Podle pravidla výše zůstává a zkontroluje se znovu.
+- Filip Korec: beze změny. Web vrací chybu 404, doména je jeho a registrovaná do 28. 9. 2027. Doména nemá poštovní
+  záznam, takže e-mail reality@filipkorec.cz možná nefunguje; neověřovalo se to.
+- Asian WOK: beze změny. Bistro v OC podle ocpecky.cz existuje (otevírací doba souhlasí), odkaz vede na web
+  sítě Asian Wok, která pobočku v Pečkách ani telefon z katalogu neuvádí. Jestli bistro k síti patří, z webu
+  poznat nejde.
+ARES slouží jen k ověření existence firmy, údaje se z něj do katalogu nepřebírají.
 
 ## D-031 · 2026-12-30 · Kroužky a sport podle rozvrhů, které oddíly samy zveřejnily
 **Rozhodnutí:** Nový ručně vedený soubor `data/krouzky.json` a stránka `/krouzky/`: pravidelné tréninky a cvičení

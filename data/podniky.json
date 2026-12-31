@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-30",
+ "aktualizovano": "2026-12-31",
  "kontaktEmail": "zelinka.tomas@gmail.com",
  "formEndpoint": "https://formspree.io/f/xnpqeglo",
  "kategorie": [
@@ -237,7 +237,7 @@
     "602 181 154"
    ],
    "email": "autoruzicka@seznam.cz",
-   "web": "http://www.autoruzicka.cz/",
+   "web": "",
    "kontakt": "Jaroslav Růžička",
    "ico": "11293942",
    "popis": "Prodej, protiúčet a výkup vozů.",
@@ -2400,7 +2400,7 @@
     "777 103 203"
    ],
    "email": "info@frostyport.cz",
-   "web": "https://www.frostyport.cz",
+   "web": "",
    "kontakt": "",
    "ico": "",
    "popis": "Nákladní autodoprava převážející zboží pod kontrolovanou teplotou.",
@@ -10188,13 +10188,13 @@
    "podkategorie": [
     "Zásilky, pošta a boxy"
    ],
-   "adresa": "Tř. Jana Švermy, Pečky",
+   "adresa": "Tř. Jana Švermy 1258, Pečky",
    "psc": "289 11",
    "telefony": [
     "216 216 516"
    ],
    "email": "",
-   "web": "https://www.zasilkovna.cz/pobocky/z-box-pecky-tr-jana-svermy-113",
+   "web": "https://www.zasilkovna.cz/pobocky/pecky-tr-jana-svermy-1258",
    "kontakt": "",
    "ico": "",
    "popis": "Z-BOX je samoobslužné výdejní místo Zásilkovny, díky kterému už nikdy nemusíte být jako na trní a čekat, až vám zavolá kurýr. Nově můžete přes Z-BOX své zásilky také posílat.",

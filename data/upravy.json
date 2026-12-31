@@ -153,7 +153,9 @@
   "podkategorie": [
    "Prodej aut, karavanů a dílů"
   ],
-  "kategorie": "Auto-moto"
+  "kategorie": "Auto-moto",
+  "web": "",
+  "_duvod": "31. 12. 2026: doména autoruzicka.cz byla 13. 2. 2023 nově registrovaná a je na ní web jiné služby jiného člověka (prověřování ojetých vozů, jiný telefon i e-mail, bez zmínky o Pečkách). Odstraněn odkaz; autobazar podle ARES dál existuje (IČO 11293942, živnost aktivní), ostatní údaje beze změny."
  },
  "pecky-6518": {
   "podkategorie": [
@@ -947,5 +949,14 @@
  "firmy-13259001": {
   "web": "",
   "_duvod": "30. 12. 2026: web zedniciobkladaci1.webnode.cz už neexistuje (Webnode adresu nabízí k nové registraci). Odstraněn odkaz, ostatní údaje beze změny."
+ },
+ "firmy-13668041": {
+  "web": "",
+  "_duvod": "31. 12. 2026: na frostyport.cz hostingová služba hlásí, že stránka není zveřejněna (30. i 31. 12.). Odstraněn odkaz. E-mail zůstává: doména patří firmě a má poštovní záznamy, firma podle ARES existuje (IČO 21410348)."
+ },
+ "firmy-13751455": {
+  "web": "https://www.zasilkovna.cz/pobocky/pecky-tr-jana-svermy-1258",
+  "adresa": "Tř. Jana Švermy 1258, Pečky",
+  "_duvod": "31. 12. 2026: stará stránka výdejního místa u Zásilkovny neexistuje. V seznamu výdejních míst na zasilkovna.cz je box veden jako Z-BOX Pečky, Tř. Jana Švermy 1258; odkaz a číslo popisné jsou odtud."
  }
 }
