@@ -59,7 +59,7 @@ Statický web bez serveru. Celý veřejný web je složka `docs/` (`index.html`,
 - `vyjimky`: dočasná změna otevírací doby (svátky, dovolená), zapisuje se do `data/upravy.json` a má přednost
   před rozvrhem (D-026). Příklad:
   `"vyjimky": [{"od": "2026-12-23", "do": "2027-01-03", "otevreno": [], "text": "…", "zdroj": "pececko.cz", "zdrojUrl": "https://…", "zkontrolovano": "2026-12-30"}]`.
-  `otevreno: []` znamená zavřeno, jinak časy jako v rozvrhu (`[["8:00","11:00"]]`). Prošlé výjimky se nezobrazují.
+  `otevreno: []` znamená zavřeno, jinak časy jako v rozvrhu (`[["8:00","11:00"]]`). `otevreno: null` znamená, že provozovatel změnu ohlásil, ale časy neuvedl: karta napíše „otevírací doba se liší“ a stav se neukáže. Prošlé výjimky se nezobrazují.
   O svátku se rozvrh nepoužije: kdo nemá na ten den výjimku, nemá stav „otevřeno“ ani „zavřeno“ (D-037).
 - `rucne: true`: záznam se při novém importu z pecky.cz nepřepíše. Pole `otevreno`, `poznamka`, `zkontrolovano` a `aktualne` se zachovají vždy.
 - Nové záznamy z jiných zdrojů dávejte `id` s jiným prefixem než `pecky-` (třeba `fb-kadernictvi-tesoro`).

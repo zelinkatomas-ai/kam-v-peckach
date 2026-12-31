@@ -118,7 +118,8 @@
   ],
   "zdroj": "stehovani-hrabak.cz; katalog firem pecky.cz; Firmy.cz",
   "zkontrolovano": "2026-12-31",
-  "_duvod": "Stránka Kontakty: PO–PÁ 7:00–18:00, SO–NE 8:00–12:00, shoda. Jako adresu firmy uvádí Pečecká 47, katalog Velké Chvalovice 44; neměněno. Čteno 31. 12. 2026."
+  "_duvod": "Stránka Kontakty: PO–PÁ 7:00–18:00, SO–NE 8:00–12:00, shoda. Adresa opravena z „Velké Chvalovice 44“ na Pečecká 47, Velké Chvalovice: uvádí ji vlastní web i ARES (sídlo) a souřadnice v katalogu už na ni ukazovaly (shoda s RÚIAN). Čteno 31. 12. 2026.",
+  "adresa": "Pečecká 47, Velké Chvalovice, Pečky"
  },
  "pecky-6502": {
   "podkategorie": [
@@ -131,7 +132,12 @@
   ],
   "zdroj": "krizuvmlyn.cz; katalog firem pecky.cz; Firmy.cz",
   "zkontrolovano": "2026-12-31",
-  "_duvod": "Stránka Kontakt: PO 7:00–16:00, ÚT 7:00–15:00, ST a ČT 7:00–16:00, PÁ 7:00–14:00, shoda. Adresu uvádí Sladkovského 1117, katalog 73; neměněno, není čím rozhodnout. Čteno 31. 12. 2026."
+  "_duvod": "Stránka Kontakt: PO 7:00–16:00, ÚT 7:00–15:00, ST a ČT 7:00–16:00, PÁ 7:00–14:00, shoda. Adresa opravena z čp. 73 na 1117 podle vlastního webu, který ji uvádí u otevírací doby prodejny; v RÚIAN existují obě, souřadnice jsou adresního místa čp. 1117 z RÚIAN. Čteno 31. 12. 2026.",
+  "adresa": "Sladkovského 1117, Pečky",
+  "gps": [
+   50.090595,
+   15.038195
+  ]
  },
  "pecky-6505": {
   "podkategorie": [
@@ -1375,7 +1381,7 @@
   },
   "zdroj": "relay.cz; Firmy.cz",
   "zkontrolovano": "2026-12-31",
-  "_duvod": "Stránka prodejny Pečky vlakové nádraží na relay.cz (31. 12. 2026): pondělí až pátek 05.00–18.00, sobota 06.30–13.00, neděle zavřeno; Firmy.cz mělo všední dny od 4:30, platí vlastní web (D-028). Telefon se shoduje. Adresu uvádí J. A. Komenského 120, katalog podle Firmy.cz 102; neměněno, není čím rozhodnout. Sváteční dobu stránka neuvádí."
+  "_duvod": "Stránka prodejny Pečky vlakové nádraží na relay.cz (31. 12. 2026): pondělí až pátek 05.00–18.00, sobota 06.30–13.00, neděle zavřeno; Firmy.cz mělo všední dny od 4:30, platí vlastní web (D-028). Telefon se shoduje. Adresu uvádí J. A. Komenského 120, katalog podle Firmy.cz 102; neměněno: podle RÚIAN má čp. 120 v Pečkách ulice Jeronýmova, v ulici J. A. Komenského je čp. 102. Sváteční dobu stránka neuvádí."
  },
  "firmy-13468514": {
   "zdroj": "ceproas.cz; Firmy.cz",
@@ -1409,10 +1415,28 @@
     "zkontrolovano": "2026-12-31"
    },
    {
+    "od": "2027-01-02",
+    "do": "2027-01-02",
+    "otevreno": null,
+    "text": "Řeznictví píše, že v tento den má každá prodejna otevřeno jinak. Ověřte si to na tel. 702 244 465.",
+    "zdroj": "reznictvirabbit.cz",
+    "zdrojUrl": "https://www.reznictvirabbit.cz/vase-reznictvi/pecky.html",
+    "zkontrolovano": "2026-12-31"
+   },
+   {
     "od": "2027-01-03",
     "do": "2027-01-03",
     "otevreno": [],
-    "text": "V sobotu 2. 1. a v pondělí 4. 1. má podle řeznictví každá prodejna otevřeno jinak, ověřte si to na tel. 702 244 465.",
+    "text": "",
+    "zdroj": "reznictvirabbit.cz",
+    "zdrojUrl": "https://www.reznictvirabbit.cz/vase-reznictvi/pecky.html",
+    "zkontrolovano": "2026-12-31"
+   },
+   {
+    "od": "2027-01-04",
+    "do": "2027-01-04",
+    "otevreno": null,
+    "text": "Řeznictví píše, že v tento den má každá prodejna otevřeno jinak. Ověřte si to na tel. 702 244 465.",
     "zdroj": "reznictvirabbit.cz",
     "zdrojUrl": "https://www.reznictvirabbit.cz/vase-reznictvi/pecky.html",
     "zkontrolovano": "2026-12-31"

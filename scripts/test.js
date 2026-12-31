@@ -110,6 +110,8 @@ test("otevírací doba: potvrzená výjimka má přednost před týdenním rozvr
   // výjimka může den i otevřít; bez rozvrhu a bez výjimky nevíme
   assert.strictEqual(L.otevrenoTed({ otevreno: null, vyjimky: [{ od: "2026-12-31", do: "2026-12-31", otevreno: [["8:00", "11:00"]] }] }, L.praha(new Date("2026-12-31T09:00:00+01:00"))), true);
   assert.strictEqual(L.otevrenoTed({ otevreno: null }, L.praha(new Date("2026-12-31T09:00:00+01:00"))), null);
+  // výjimka s otevreno: null = změna bez uvedených časů: rozvrh neplatí a stav nevíme
+  assert.strictEqual(L.otevrenoTed({ otevreno: { so: [["7:00", "16:00"]] }, vyjimky: [{ od: "2027-01-02", do: "2027-01-02", otevreno: null }] }, L.praha(new Date("2027-01-02T09:00:00+01:00"))), null);
 });
 
 test("otevírací doba: o svátku bez potvrzené výjimky rozvrh neplatí", () => {

@@ -346,7 +346,7 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
   }
   // výjimka z týdenního rozvrhu (svátky, dovolená): "23. 12. – 3. 1.: zavřeno"
   const dm = iso => `${+iso.slice(8,10)}. ${+iso.slice(5,7)}.`;
-  const vyjStav = v => (v.otevreno||[]).length ? "otevřeno " + v.otevreno.map(s=>s.join("–")).join(", ") : "zavřeno";
+  const vyjStav = v => v.otevreno === null ? "otevírací doba se liší" : (v.otevreno||[]).length ? "otevřeno " + v.otevreno.map(s=>s.join("–")).join(", ") : "zavřeno";
   const vyjObdobi = v => v.od===v.do ? dm(v.od) : `${dm(v.od)} – ${dm(v.do)}`;
   const vyjZdroj = v => `zdroj: ${v.zdrojUrl ? `<a href="${esc(v.zdrojUrl)}" target="_blank" rel="noopener">${esc(v.zdroj)}</a>` : esc(v.zdroj||"")}${v.zkontrolovano ? `, ověřeno ${esc(v.zkontrolovano)}` : ""}`;
   function hoursHtml(p){

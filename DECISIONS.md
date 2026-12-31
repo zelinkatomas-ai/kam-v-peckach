@@ -229,10 +229,14 @@ Sváteční dobu neuvádí ani jeden. Česká spořitelna má pobočky jen ve vy
 otevírací dobu s katalogem. Opraveno podle vlastního webu: Půjčovna Pečky (sobota a neděle od 7:30, ne od 8:00)
 a Femont VTZ (pátek do 16:30, ne do 15:00). Řeznictví Rabbit má na stránce pečecké prodejny sváteční dobu: 31. 12.
 do 12 hodin (začátek neuvádí, zapsán podle běžné doby a na kartě je to řečeno), 1. 1. a 3. 1. zavřeno; na 2. 1. a 4. 1.
-píše „podle prodejny“, to výjimka vyjádřit neumí, takže je to jen v textu u 3. 1. Potvrzeno beze změny: AB drogerie,
+píše „podle prodejny“, zapsáno jako výjimka bez časů (doplnění D-026). Potvrzeno beze změny: AB drogerie,
 Čistírna peří Mareš, Krby Turyna, Křížův mlýn, Stěhování Hrabák, Elektroservis Pečky (oba záznamy). Nepřevzato:
 JABBON uvádí pátek do 16:30, ale stránka má v patičce rok 2017 (stejný důvod jako u Western Saloonu výš). Adresy,
-které se liší od katalogu (RELAY, Křížův mlýn, Stěhování Hrabák), zůstaly beze změny a rozdíl je v `_duvod`.
+které se liší od katalogu (RELAY, Křížův mlýn, Stěhování Hrabák), jsem ověřil ve veřejném registru adres RÚIAN
+(vyhledávací služba ČÚZK); slouží jen k ověření, že adresa existuje, a k souřadnicím adresního místa, jiné údaje
+se z něj nepřebírají. RELAY zůstává na J. A. Komenského 102 (čp. 120 má v Pečkách jiná ulice, na webu sítě je překlep).
+Stěhování Hrabák má adresu Pečecká 47, Velké Chvalovice (vlastní web, sídlo v ARES; souřadnice v katalogu na ni už
+ukazovaly). Křížův mlýn má Sladkovského 1117 podle vlastního webu, v registru existuje i čp. 73 z katalogu města.
 Bez otevírací doby na webu: Diana Fish, Zahradnictví Skolilová, Autoslužby U Čerta, Josef Hájek, Stěhování Vais,
 Účetnictví Kopejtková, Veronika Machová, Siňorita, Elektroservis Dvořáček.
 **Ověření:** rozdíl `data/podniky.json` před a po: 10 záznamů, žádný nepřibyl ani neubyl; náhled karet lékaře a pošty.
@@ -267,6 +271,9 @@ počítají v pásmu Europe/Prague.
 **Co to neřeší:** Výjimky se nestahují, někdo je musí zadat. Oznámení bývají jen obrázek (knihovna). Stavy
 „po domluvě“ a „neověřeno“ v datech zatím nejsou. Strukturovaná data stránky (JSON-LD) výjimku neobsahují.
 **První záznam:** knihovna 23. 12. 2026 až 3. 1. 2027 podle pececko.cz, ověřeno 30. 12. 2026.
+**Doplnění 31. 12. 2026:** výjimka může mít `otevreno: null`. Znamená to, že provozovatel změnu ohlásil, ale časy
+neuvedl (řeznictví Rabbit na 2. 1. a 4. 1. 2027 píše „podle prodejny“). Karta ukáže „otevírací doba se liší“ s textem
+výjimky, štítek „otevřeno“ ani „zavřeno“ se neukáže a filtr „Otevřeno teď“ místo nevybere. Test v `scripts/test.js`.
 **Vedlejší oprava:** Apartmán města Pečky a Ubytování Chvalovická 471 přesunuty z Restaurací do Služeb.
 **Ověření:** test s pevným časem (30. 12. 13:00 zavřeno, 4. 1. 13:00 otevřeno); náhled karty, mapy a úvodní stránky.
 

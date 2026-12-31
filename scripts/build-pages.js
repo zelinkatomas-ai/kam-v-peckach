@@ -29,7 +29,7 @@ const SEO_NAMES = {
 
 // výjimky z rozvrhu, které ještě neskončily; s plným datem, protože stránka se generuje jednou denně
 const cz = iso => `${+iso.slice(8, 10)}. ${+iso.slice(5, 7)}. ${iso.slice(0, 4)}`;
-const vyjimkyHtml = p => (p.vyjimky || []).filter(v => v.do >= praha().iso).map(v => `<p><strong>${v.od === v.do ? cz(v.od) : cz(v.od) + " – " + cz(v.do)}: ${(v.otevreno || []).length ? "otevřeno " + v.otevreno.map(s => s.join("–")).join(", ") : "zavřeno"}.</strong> ${esc(v.text || "")} <span class="muted">Zdroj: ${v.zdrojUrl ? `<a href="${esc(v.zdrojUrl)}" rel="noopener" target="_blank">${esc(v.zdroj)}</a>` : esc(v.zdroj || "")}${v.zkontrolovano ? ", ověřeno " + esc(v.zkontrolovano) : ""}.</span></p>`).join("");
+const vyjimkyHtml = p => (p.vyjimky || []).filter(v => v.do >= praha().iso).map(v => `<p><strong>${v.od === v.do ? cz(v.od) : cz(v.od) + " – " + cz(v.do)}: ${v.otevreno === null ? "otevírací doba se liší" : (v.otevreno || []).length ? "otevřeno " + v.otevreno.map(s => s.join("–")).join(", ") : "zavřeno"}.</strong> ${esc(v.text || "")} <span class="muted">Zdroj: ${v.zdrojUrl ? `<a href="${esc(v.zdrojUrl)}" rel="noopener" target="_blank">${esc(v.zdroj)}</a>` : esc(v.zdroj || "")}${v.zkontrolovano ? ", ověřeno " + esc(v.zkontrolovano) : ""}.</span></p>`).join("");
 const svatkyHtml = p => { const s = svatkyBezVyjimky(p, praha().iso, 14); return s.length ? `<p><strong>${s.map(x => `${cz(x.iso)} (${esc(x.nazev)})`).join(", ")}:</strong> na svátek nemáme otevírací dobu potvrzenou, běžný rozvrh platit nemusí.</p>` : ""; };
 function hoursRows(h) {
   if (!h) return "";

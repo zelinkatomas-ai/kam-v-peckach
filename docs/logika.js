@@ -100,7 +100,7 @@
   // Dnešní časy: pole rozsahů, [] = zavřeno, null = nevíme.
   function dnesOtevreno(p, t) {
     const v = vyjimka(p, t.iso);
-    if (v) return v.otevreno || [];
+    if (v) return v.otevreno === null ? null : v.otevreno || [];   // null = provozovatel hlásí změnu, ale časy neuvádí
     if (svatek(t.iso)) return null;   // o svátku týdenní rozvrh neplatí, dokud sváteční dobu nepotvrdí výjimka
     return p.otevreno ? (p.otevreno[t.den] || []) : null;
   }
