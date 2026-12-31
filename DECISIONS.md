@@ -3,6 +3,26 @@
 Krátké záznamy: datum, rozhodnutí, důvod, ověření. Nové přidávej nahoru. Záznamy do 2026-10-25 jsou doplněné
 zpětně 2026-12-05 z historie repa a poznámek k projektu.
 
+## D-035 · 2026-12-31 · Svoz odpadu 2027 podle harmonogramu města
+**Rozhodnutí:** `data/prakticke.json` má od 31. 12. 2026 pravidla svozu na rok 2027 místo roku 2026 (jak počítalo
+D-017). Zdroj je PDF „Harmonogram svozu odpadů z domácností 2027“ na pecky.cz (soubor s datem 27. 11. 2026),
+termíny jsou přepsané z barevných polí kalendáře, ne z legendy.
+**Co se proti roku 2026 změnilo:**
+- Komunální odpad jednou za 14 dní vychází na liché týdny (rok 2026 měl 53 týdnů, proto se parita obrátila).
+- Pečky sever a Velké Chvalovice mají navíc pondělí 27. 12., Pečky jih úterý 28. 12. (dva svozy po sobě).
+- Pečky jih: legenda říká „červen až srpen 1x za 7 dní“, ale úterý 1. 6. je v kalendáři bez svozu. Platí kalendář,
+  týdenní svoz je zapsaný od 8. 6.
+- Bioodpad v zimě není jednou za 14 dní, jen 5. 1., 2. 2. a 7. 12.; od 2. 3. do 30. 11. každé úterý.
+- Plast a papír: první pátek v měsíci (v lednu je to 1. 1.) a navíc pátek 31. 12.
+**Zápis:** jednotlivé dny mimo vzor jsou pravidla s `od` a `do` na jeden den, aby se jejich popis ukázal
+v pravidlech na stránce; `navic` se letos nepoužívá.
+**Ověření:** vypsané termíny všech druhů pro sever, jih, sídliště a Chvalovice porovnané s PDF den po dni
+(komunál 33 termínů, sídliště 52, bioodpad 43, plast a papír 13); `scripts/test.js` drží vzorek včetně výjimek.
+V náhledu úvodní stránka i `/prakticke/` ukazují nejbližší termíny 1. 1., 4. 1. a 5. 1. 2027 a věta o nezveřejněném
+harmonogramu zmizela.
+**Zbývá:** svátek 1. 1. je v harmonogramu jako svozový den plastu a papíru; případný posun město oznamuje samo
+a v datech není. Na konci roku 2027 stejný postup s harmonogramem 2028.
+
 ## D-034 · 2026-12-30 · Filtr podle dne a věku na stránce kroužků
 **Rozhodnutí:** Stránka `/krouzky/` má dva výběry, den a věk (1–17 let nebo dospělí). Filtr skryje termíny,
 které nevyhovují, a karty, kterým žádný termín nezbyl. Bez JavaScriptu se formulář nezobrazí a stránka ukazuje
@@ -274,7 +294,7 @@ Termíny na další rok se neodhadují.
 **Důvod:** Město k 2026-12-05 harmonogram 2027 nevydalo (na pecky.cz je jen PDF 2026, úvodní stránka pececkesluzby.cz ho nezmiňuje).
 Pravidla se mezi roky mění (bioodpad, sudé a liché týdny), odhad by byl vymyšlený údaj (audit A-04).
 **Ověření:** V náhledu s datem 10. 12. 2026 a 3. 1. 2027 se věta zobrazuje, tabulka ukazuje pomlčky.
-**Zbývá:** po zveřejnění PDF 2027 přepsat pravidla a `rok` v `data/prakticke.json` a test v `scripts/test.js`.
+**Zbývá:** po zveřejnění PDF 2027 přepsat pravidla a `rok` v `data/prakticke.json` a test v `scripts/test.js`. Hotovo 2026-12-31, viz D-035.
 
 Pozn. k ohleduplnosti: pececkyregion.cz má v robots.txt `Crawl-Delay: 3`, crawler akcí ho od 2026-12-05 dodržuje.
 pecky.cz a pecky.as4u.cz obecné stahování nezakazují.
@@ -326,7 +346,7 @@ a odstávky, telefony na poruchy. Blok „Zdraví dnes“ a sběrný dvůr odtud
 a kalendáře `.ics` pro každou zónu. Hranice zón sever/jih neznáme přesně, popis je orientační.
 **Důvod:** Harmonogram města je PDF s pravidelným vzorem; pravidla se dají zkontrolovat proti PDF a jednou ročně
 přepsat. **Ověření:** `scripts/test.js` porovnává vybrané termíny s PDF 2026.
-**Otevřené:** harmonogram 2027 město k 2026-12-05 nezveřejnilo; od 1. 1. 2027 tabulka neukáže nic.
+**Otevřené:** harmonogram 2027 město k 2026-12-05 nezveřejnilo; od 1. 1. 2027 tabulka neukáže nic. Vyřešeno 2026-12-31, viz D-035.
 
 ## D-011 · 2026-10-24 · Odstávky a uzavírky jen z aktualit města
 **Rozhodnutí:** Oznámení se berou z aktualit pecky.cz podle klíčových slov. ČEZ Distribuce a NDIC se nenapojují.

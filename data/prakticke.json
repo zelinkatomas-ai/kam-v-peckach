@@ -1,10 +1,10 @@
 {
  "_popis": "Ručně udržovaná praktická data. Svoz odpadu je zapsaný jako pravidla + výjimky podle harmonogramu města; scripts/build-prakticke.js z nich spočítá konkrétní dny a vyrobí kalendáře .ics. Každý blok má zdroj a datum ověření, které se zobrazuje na stránce.",
  "svoz": {
-  "rok": 2026,
-  "zdroj": "Harmonogram svozu odpadů z domácností 2026, město Pečky (PDF)",
-  "zdrojUrl": "https://pecky.cz/files/pecky/gallery/18641/6999802843bb9_Harmonogram-svozu-odpadu-z-domacnosti-2026-final.pdf",
-  "overeno": "2026-10-24",
+  "rok": 2027,
+  "zdroj": "Harmonogram svozu odpadů z domácností 2027, město Pečky (PDF)",
+  "zdrojUrl": "https://pecky.cz/files/pecky/gallery/18641/6b2a1404745f7_Harmonogram-svozu-odpadu-z-domacnosti-2027-FINAL-27.11.2026.pdf",
+  "overeno": "2026-12-31",
   "poznamka": "O státních svátcích se svoz může posunout, město změnu oznamuje na svém webu a v aplikaci Mobilní rozhlas.",
   "zony": [
    {
@@ -40,7 +40,7 @@
        "chvalovice"
       ],
       "den": "po",
-      "interval": "sude-tydny",
+      "interval": "liche-tydny",
       "popis": "pondělí jednou za 14 dní"
      },
      {
@@ -56,10 +56,21 @@
      },
      {
       "zony": [
+       "sever",
+       "chvalovice"
+      ],
+      "den": "po",
+      "interval": "tydne",
+      "od": "12-27",
+      "do": "12-27",
+      "popis": "navíc v pondělí 27. 12."
+     },
+     {
+      "zony": [
        "jih"
       ],
       "den": "út",
-      "interval": "sude-tydny",
+      "interval": "liche-tydny",
       "popis": "úterý jednou za 14 dní"
      },
      {
@@ -68,9 +79,19 @@
       ],
       "den": "út",
       "interval": "tydne",
-      "od": "06-01",
+      "od": "06-08",
       "do": "08-31",
-      "popis": "červen až srpen každé úterý"
+      "popis": "od 8. června do konce srpna každé úterý"
+     },
+     {
+      "zony": [
+       "jih"
+      ],
+      "den": "út",
+      "interval": "tydne",
+      "od": "12-28",
+      "do": "12-28",
+      "popis": "navíc v úterý 28. 12."
      },
      {
       "zony": [
@@ -95,10 +116,10 @@
        "chvalovice"
       ],
       "den": "út",
-      "interval": "sude-tydny",
-      "od": "01-01",
-      "do": "02-28",
-      "popis": "leden a únor jednou za 14 dní"
+      "interval": "tydne",
+      "od": "03-01",
+      "do": "11-30",
+      "popis": "březen až listopad každé úterý"
      },
      {
       "zony": [
@@ -109,13 +130,36 @@
       ],
       "den": "út",
       "interval": "tydne",
-      "od": "03-01",
-      "do": "11-30",
-      "popis": "březen až listopad každé úterý"
+      "od": "01-05",
+      "do": "01-05",
+      "popis": "v zimě jen 5. 1., 2. 2. a 7. 12."
+     },
+     {
+      "zony": [
+       "sever",
+       "jih",
+       "sidliste",
+       "chvalovice"
+      ],
+      "den": "út",
+      "interval": "tydne",
+      "od": "02-02",
+      "do": "02-02",
+      "popis": "v zimě jen 5. 1., 2. 2. a 7. 12."
+     },
+     {
+      "zony": [
+       "sever",
+       "jih",
+       "sidliste",
+       "chvalovice"
+      ],
+      "den": "út",
+      "interval": "tydne",
+      "od": "12-07",
+      "do": "12-07",
+      "popis": "v zimě jen 5. 1., 2. 2. a 7. 12."
      }
-    ],
-    "navic": [
-     "2026-12-01"
     ],
     "popis": "úterý podle rozpisu města"
    },
@@ -134,6 +178,19 @@
       "den": "pá",
       "interval": "prvni-v-mesici",
       "popis": "první pátek v měsíci"
+     },
+     {
+      "zony": [
+       "sever",
+       "jih",
+       "sidliste",
+       "chvalovice"
+      ],
+      "den": "pá",
+      "interval": "tydne",
+      "od": "12-31",
+      "do": "12-31",
+      "popis": "navíc v pátek 31. 12."
      }
     ]
    },
@@ -152,6 +209,19 @@
       "den": "pá",
       "interval": "prvni-v-mesici",
       "popis": "první pátek v měsíci"
+     },
+     {
+      "zony": [
+       "sever",
+       "jih",
+       "sidliste",
+       "chvalovice"
+      ],
+      "den": "pá",
+      "interval": "tydne",
+      "od": "12-31",
+      "do": "12-31",
+      "popis": "navíc v pátek 31. 12."
      }
     ]
    }

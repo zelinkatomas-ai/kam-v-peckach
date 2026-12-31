@@ -7,10 +7,10 @@ X-WR-CALNAME:Svoz odpadu – Pečky sever
 X-WR-TIMEZONE:Europe/Prague
 X-WR-CALDESC:Svoz odpadu podle harmonogramu města Pečky. Připomínka večer před svozem.
 BEGIN:VEVENT
-UID:svoz-sever-komunal-20260105@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260105
-DTEND;VALUE=DATE:20260106
+UID:svoz-sever-komunal-20270104@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
 SUMMARY:Komunální odpad – svoz
 DESCRIPTION:Svoz: Komunální odpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -20,10 +20,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-komunal-20260119@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260119
-DTEND;VALUE=DATE:20260120
+UID:svoz-sever-komunal-20270118@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
 SUMMARY:Komunální odpad – svoz
 DESCRIPTION:Svoz: Komunální odpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -33,10 +33,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-komunal-20260202@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260202
-DTEND;VALUE=DATE:20260203
+UID:svoz-sever-komunal-20270201@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
 SUMMARY:Komunální odpad – svoz
 DESCRIPTION:Svoz: Komunální odpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -46,10 +46,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-komunal-20260216@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260216
-DTEND;VALUE=DATE:20260217
+UID:svoz-sever-komunal-20270215@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
 SUMMARY:Komunální odpad – svoz
 DESCRIPTION:Svoz: Komunální odpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -59,10 +59,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-komunal-20260302@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260302
-DTEND;VALUE=DATE:20260303
+UID:svoz-sever-komunal-20270301@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
 SUMMARY:Komunální odpad – svoz
 DESCRIPTION:Svoz: Komunální odpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -72,10 +72,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-komunal-20260316@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260316
-DTEND;VALUE=DATE:20260317
+UID:svoz-sever-komunal-20270315@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
 SUMMARY:Komunální odpad – svoz
 DESCRIPTION:Svoz: Komunální odpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -85,10 +85,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-komunal-20260330@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260330
-DTEND;VALUE=DATE:20260331
+UID:svoz-sever-komunal-20270329@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270330
 SUMMARY:Komunální odpad – svoz
 DESCRIPTION:Svoz: Komunální odpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -98,10 +98,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-komunal-20260413@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260413
-DTEND;VALUE=DATE:20260414
+UID:svoz-sever-komunal-20270412@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270412
+DTEND;VALUE=DATE:20270413
 SUMMARY:Komunální odpad – svoz
 DESCRIPTION:Svoz: Komunální odpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -111,10 +111,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-komunal-20260427@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260427
-DTEND;VALUE=DATE:20260428
+UID:svoz-sever-komunal-20270426@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270426
+DTEND;VALUE=DATE:20270427
 SUMMARY:Komunální odpad – svoz
 DESCRIPTION:Svoz: Komunální odpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -124,10 +124,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-komunal-20260511@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260511
-DTEND;VALUE=DATE:20260512
+UID:svoz-sever-komunal-20270510@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270510
+DTEND;VALUE=DATE:20270511
 SUMMARY:Komunální odpad – svoz
 DESCRIPTION:Svoz: Komunální odpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -137,10 +137,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-komunal-20260525@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260525
-DTEND;VALUE=DATE:20260526
+UID:svoz-sever-komunal-20270524@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270524
+DTEND;VALUE=DATE:20270525
 SUMMARY:Komunální odpad – svoz
 DESCRIPTION:Svoz: Komunální odpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -150,10 +150,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-komunal-20260601@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260601
-DTEND;VALUE=DATE:20260602
+UID:svoz-sever-komunal-20270607@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270607
+DTEND;VALUE=DATE:20270608
 SUMMARY:Komunální odpad – svoz
 DESCRIPTION:Svoz: Komunální odpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -163,10 +163,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-komunal-20260608@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260608
-DTEND;VALUE=DATE:20260609
+UID:svoz-sever-komunal-20270614@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270614
+DTEND;VALUE=DATE:20270615
 SUMMARY:Komunální odpad – svoz
 DESCRIPTION:Svoz: Komunální odpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -176,10 +176,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-komunal-20260615@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260615
-DTEND;VALUE=DATE:20260616
+UID:svoz-sever-komunal-20270621@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270621
+DTEND;VALUE=DATE:20270622
 SUMMARY:Komunální odpad – svoz
 DESCRIPTION:Svoz: Komunální odpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -189,10 +189,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-komunal-20260622@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260622
-DTEND;VALUE=DATE:20260623
+UID:svoz-sever-komunal-20270628@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270628
+DTEND;VALUE=DATE:20270629
 SUMMARY:Komunální odpad – svoz
 DESCRIPTION:Svoz: Komunální odpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -202,10 +202,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-komunal-20260629@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260629
-DTEND;VALUE=DATE:20260630
+UID:svoz-sever-komunal-20270705@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270705
+DTEND;VALUE=DATE:20270706
 SUMMARY:Komunální odpad – svoz
 DESCRIPTION:Svoz: Komunální odpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -215,10 +215,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-komunal-20260706@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260706
-DTEND;VALUE=DATE:20260707
+UID:svoz-sever-komunal-20270712@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270712
+DTEND;VALUE=DATE:20270713
 SUMMARY:Komunální odpad – svoz
 DESCRIPTION:Svoz: Komunální odpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -228,10 +228,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-komunal-20260713@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260713
-DTEND;VALUE=DATE:20260714
+UID:svoz-sever-komunal-20270719@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270719
+DTEND;VALUE=DATE:20270720
 SUMMARY:Komunální odpad – svoz
 DESCRIPTION:Svoz: Komunální odpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -241,10 +241,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-komunal-20260720@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260720
-DTEND;VALUE=DATE:20260721
+UID:svoz-sever-komunal-20270726@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270726
+DTEND;VALUE=DATE:20270727
 SUMMARY:Komunální odpad – svoz
 DESCRIPTION:Svoz: Komunální odpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -254,10 +254,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-komunal-20260727@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260727
-DTEND;VALUE=DATE:20260728
+UID:svoz-sever-komunal-20270802@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270802
+DTEND;VALUE=DATE:20270803
 SUMMARY:Komunální odpad – svoz
 DESCRIPTION:Svoz: Komunální odpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -267,10 +267,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-komunal-20260803@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260803
-DTEND;VALUE=DATE:20260804
+UID:svoz-sever-komunal-20270809@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270809
+DTEND;VALUE=DATE:20270810
 SUMMARY:Komunální odpad – svoz
 DESCRIPTION:Svoz: Komunální odpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -280,10 +280,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-komunal-20260810@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260810
-DTEND;VALUE=DATE:20260811
+UID:svoz-sever-komunal-20270816@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270816
+DTEND;VALUE=DATE:20270817
 SUMMARY:Komunální odpad – svoz
 DESCRIPTION:Svoz: Komunální odpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -293,10 +293,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-komunal-20260817@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260817
-DTEND;VALUE=DATE:20260818
+UID:svoz-sever-komunal-20270823@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270823
+DTEND;VALUE=DATE:20270824
 SUMMARY:Komunální odpad – svoz
 DESCRIPTION:Svoz: Komunální odpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -306,10 +306,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-komunal-20260824@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260824
-DTEND;VALUE=DATE:20260825
+UID:svoz-sever-komunal-20270830@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270830
+DTEND;VALUE=DATE:20270831
 SUMMARY:Komunální odpad – svoz
 DESCRIPTION:Svoz: Komunální odpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -319,10 +319,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-komunal-20260831@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260831
-DTEND;VALUE=DATE:20260901
+UID:svoz-sever-komunal-20270913@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270913
+DTEND;VALUE=DATE:20270914
 SUMMARY:Komunální odpad – svoz
 DESCRIPTION:Svoz: Komunální odpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -332,10 +332,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-komunal-20260914@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260914
-DTEND;VALUE=DATE:20260915
+UID:svoz-sever-komunal-20270927@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270927
+DTEND;VALUE=DATE:20270928
 SUMMARY:Komunální odpad – svoz
 DESCRIPTION:Svoz: Komunální odpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -345,10 +345,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-komunal-20260928@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260928
-DTEND;VALUE=DATE:20260929
+UID:svoz-sever-komunal-20271011@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271011
+DTEND;VALUE=DATE:20271012
 SUMMARY:Komunální odpad – svoz
 DESCRIPTION:Svoz: Komunální odpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -358,10 +358,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-komunal-20261012@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261012
-DTEND;VALUE=DATE:20261013
+UID:svoz-sever-komunal-20271025@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271025
+DTEND;VALUE=DATE:20271026
 SUMMARY:Komunální odpad – svoz
 DESCRIPTION:Svoz: Komunální odpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -371,10 +371,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-komunal-20261026@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261026
-DTEND;VALUE=DATE:20261027
+UID:svoz-sever-komunal-20271108@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271108
+DTEND;VALUE=DATE:20271109
 SUMMARY:Komunální odpad – svoz
 DESCRIPTION:Svoz: Komunální odpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -384,10 +384,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-komunal-20261109@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261109
-DTEND;VALUE=DATE:20261110
+UID:svoz-sever-komunal-20271122@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271122
+DTEND;VALUE=DATE:20271123
 SUMMARY:Komunální odpad – svoz
 DESCRIPTION:Svoz: Komunální odpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -397,10 +397,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-komunal-20261123@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261123
-DTEND;VALUE=DATE:20261124
+UID:svoz-sever-komunal-20271206@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271206
+DTEND;VALUE=DATE:20271207
 SUMMARY:Komunální odpad – svoz
 DESCRIPTION:Svoz: Komunální odpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -410,10 +410,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-komunal-20261207@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261207
-DTEND;VALUE=DATE:20261208
+UID:svoz-sever-komunal-20271220@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271220
+DTEND;VALUE=DATE:20271221
 SUMMARY:Komunální odpad – svoz
 DESCRIPTION:Svoz: Komunální odpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -423,10 +423,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-komunal-20261221@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261221
-DTEND;VALUE=DATE:20261222
+UID:svoz-sever-komunal-20271227@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271227
+DTEND;VALUE=DATE:20271228
 SUMMARY:Komunální odpad – svoz
 DESCRIPTION:Svoz: Komunální odpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -436,10 +436,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260106@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260106
-DTEND;VALUE=DATE:20260107
+UID:svoz-sever-bio-20270105@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -449,10 +449,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260120@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260120
-DTEND;VALUE=DATE:20260121
+UID:svoz-sever-bio-20270202@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -462,10 +462,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260203@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260203
-DTEND;VALUE=DATE:20260204
+UID:svoz-sever-bio-20270302@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270302
+DTEND;VALUE=DATE:20270303
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -475,10 +475,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260217@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260217
-DTEND;VALUE=DATE:20260218
+UID:svoz-sever-bio-20270309@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270309
+DTEND;VALUE=DATE:20270310
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -488,10 +488,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260303@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260303
-DTEND;VALUE=DATE:20260304
+UID:svoz-sever-bio-20270316@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270316
+DTEND;VALUE=DATE:20270317
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -501,10 +501,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260310@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260310
-DTEND;VALUE=DATE:20260311
+UID:svoz-sever-bio-20270323@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270323
+DTEND;VALUE=DATE:20270324
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -514,10 +514,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260317@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260317
-DTEND;VALUE=DATE:20260318
+UID:svoz-sever-bio-20270330@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270330
+DTEND;VALUE=DATE:20270331
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -527,10 +527,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260324@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260324
-DTEND;VALUE=DATE:20260325
+UID:svoz-sever-bio-20270406@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270406
+DTEND;VALUE=DATE:20270407
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -540,10 +540,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260331@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260331
-DTEND;VALUE=DATE:20260401
+UID:svoz-sever-bio-20270413@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270413
+DTEND;VALUE=DATE:20270414
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -553,10 +553,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260407@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260407
-DTEND;VALUE=DATE:20260408
+UID:svoz-sever-bio-20270420@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270421
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -566,10 +566,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260414@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260414
-DTEND;VALUE=DATE:20260415
+UID:svoz-sever-bio-20270427@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270427
+DTEND;VALUE=DATE:20270428
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -579,10 +579,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260421@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260421
-DTEND;VALUE=DATE:20260422
+UID:svoz-sever-bio-20270504@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270504
+DTEND;VALUE=DATE:20270505
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -592,10 +592,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260428@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260428
-DTEND;VALUE=DATE:20260429
+UID:svoz-sever-bio-20270511@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270511
+DTEND;VALUE=DATE:20270512
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -605,10 +605,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260505@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260505
-DTEND;VALUE=DATE:20260506
+UID:svoz-sever-bio-20270518@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270518
+DTEND;VALUE=DATE:20270519
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -618,10 +618,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260512@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260512
-DTEND;VALUE=DATE:20260513
+UID:svoz-sever-bio-20270525@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270525
+DTEND;VALUE=DATE:20270526
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -631,10 +631,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260519@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260519
-DTEND;VALUE=DATE:20260520
+UID:svoz-sever-bio-20270601@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -644,10 +644,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260526@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260526
-DTEND;VALUE=DATE:20260527
+UID:svoz-sever-bio-20270608@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270608
+DTEND;VALUE=DATE:20270609
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -657,10 +657,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260602@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260602
-DTEND;VALUE=DATE:20260603
+UID:svoz-sever-bio-20270615@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -670,10 +670,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260609@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260609
-DTEND;VALUE=DATE:20260610
+UID:svoz-sever-bio-20270622@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270622
+DTEND;VALUE=DATE:20270623
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -683,10 +683,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260616@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260616
-DTEND;VALUE=DATE:20260617
+UID:svoz-sever-bio-20270629@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270629
+DTEND;VALUE=DATE:20270630
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -696,10 +696,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260623@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260623
-DTEND;VALUE=DATE:20260624
+UID:svoz-sever-bio-20270706@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270706
+DTEND;VALUE=DATE:20270707
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -709,10 +709,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260630@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260630
-DTEND;VALUE=DATE:20260701
+UID:svoz-sever-bio-20270713@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270713
+DTEND;VALUE=DATE:20270714
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -722,10 +722,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260707@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260707
-DTEND;VALUE=DATE:20260708
+UID:svoz-sever-bio-20270720@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270720
+DTEND;VALUE=DATE:20270721
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -735,10 +735,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260714@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260714
-DTEND;VALUE=DATE:20260715
+UID:svoz-sever-bio-20270727@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270727
+DTEND;VALUE=DATE:20270728
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -748,10 +748,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260721@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260721
-DTEND;VALUE=DATE:20260722
+UID:svoz-sever-bio-20270803@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270803
+DTEND;VALUE=DATE:20270804
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -761,10 +761,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260728@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260728
-DTEND;VALUE=DATE:20260729
+UID:svoz-sever-bio-20270810@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270810
+DTEND;VALUE=DATE:20270811
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -774,10 +774,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260804@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260804
-DTEND;VALUE=DATE:20260805
+UID:svoz-sever-bio-20270817@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270817
+DTEND;VALUE=DATE:20270818
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -787,10 +787,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260811@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260811
-DTEND;VALUE=DATE:20260812
+UID:svoz-sever-bio-20270824@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270824
+DTEND;VALUE=DATE:20270825
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -800,10 +800,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260818@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260818
-DTEND;VALUE=DATE:20260819
+UID:svoz-sever-bio-20270831@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270831
+DTEND;VALUE=DATE:20270901
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -813,10 +813,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260825@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260825
-DTEND;VALUE=DATE:20260826
+UID:svoz-sever-bio-20270907@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270907
+DTEND;VALUE=DATE:20270908
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -826,10 +826,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260901@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260901
-DTEND;VALUE=DATE:20260902
+UID:svoz-sever-bio-20270914@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270914
+DTEND;VALUE=DATE:20270915
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -839,10 +839,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260908@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260908
-DTEND;VALUE=DATE:20260909
+UID:svoz-sever-bio-20270921@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270921
+DTEND;VALUE=DATE:20270922
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -852,10 +852,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260915@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260915
-DTEND;VALUE=DATE:20260916
+UID:svoz-sever-bio-20270928@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270928
+DTEND;VALUE=DATE:20270929
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -865,10 +865,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260922@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260922
-DTEND;VALUE=DATE:20260923
+UID:svoz-sever-bio-20271005@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271005
+DTEND;VALUE=DATE:20271006
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -878,10 +878,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20260929@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260929
-DTEND;VALUE=DATE:20260930
+UID:svoz-sever-bio-20271012@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271012
+DTEND;VALUE=DATE:20271013
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -891,10 +891,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20261006@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261006
-DTEND;VALUE=DATE:20261007
+UID:svoz-sever-bio-20271019@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271019
+DTEND;VALUE=DATE:20271020
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -904,10 +904,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20261013@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261013
-DTEND;VALUE=DATE:20261014
+UID:svoz-sever-bio-20271026@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271026
+DTEND;VALUE=DATE:20271027
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -917,10 +917,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20261020@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261020
-DTEND;VALUE=DATE:20261021
+UID:svoz-sever-bio-20271102@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271102
+DTEND;VALUE=DATE:20271103
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -930,10 +930,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20261027@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261027
-DTEND;VALUE=DATE:20261028
+UID:svoz-sever-bio-20271109@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271109
+DTEND;VALUE=DATE:20271110
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -943,10 +943,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20261103@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261103
-DTEND;VALUE=DATE:20261104
+UID:svoz-sever-bio-20271116@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271116
+DTEND;VALUE=DATE:20271117
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -956,10 +956,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20261110@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261110
-DTEND;VALUE=DATE:20261111
+UID:svoz-sever-bio-20271123@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271123
+DTEND;VALUE=DATE:20271124
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -969,10 +969,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20261117@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261117
-DTEND;VALUE=DATE:20261118
+UID:svoz-sever-bio-20271130@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271130
+DTEND;VALUE=DATE:20271201
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -982,10 +982,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20261124@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261124
-DTEND;VALUE=DATE:20261125
+UID:svoz-sever-bio-20271207@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271207
+DTEND;VALUE=DATE:20271208
 SUMMARY:Bioodpad – svoz
 DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -995,23 +995,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-bio-20261201@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261201
-DTEND;VALUE=DATE:20261202
-SUMMARY:Bioodpad – svoz
-DESCRIPTION:Svoz: Bioodpad, zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Zítra svoz: Bioodpad
-TRIGGER:-PT6H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:svoz-sever-plast-20260102@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260102
-DTEND;VALUE=DATE:20260103
+UID:svoz-sever-plast-20270101@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
 SUMMARY:Plast (pytle od domu) – svoz
 DESCRIPTION:Svoz: Plast (pytle od domu), zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -1021,10 +1008,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-plast-20260206@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260206
-DTEND;VALUE=DATE:20260207
+UID:svoz-sever-plast-20270205@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
 SUMMARY:Plast (pytle od domu) – svoz
 DESCRIPTION:Svoz: Plast (pytle od domu), zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -1034,10 +1021,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-plast-20260306@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260306
-DTEND;VALUE=DATE:20260307
+UID:svoz-sever-plast-20270305@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
 SUMMARY:Plast (pytle od domu) – svoz
 DESCRIPTION:Svoz: Plast (pytle od domu), zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -1047,10 +1034,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-plast-20260403@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260403
-DTEND;VALUE=DATE:20260404
+UID:svoz-sever-plast-20270402@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270402
+DTEND;VALUE=DATE:20270403
 SUMMARY:Plast (pytle od domu) – svoz
 DESCRIPTION:Svoz: Plast (pytle od domu), zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -1060,10 +1047,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-plast-20260501@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260501
-DTEND;VALUE=DATE:20260502
+UID:svoz-sever-plast-20270507@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270507
+DTEND;VALUE=DATE:20270508
 SUMMARY:Plast (pytle od domu) – svoz
 DESCRIPTION:Svoz: Plast (pytle od domu), zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -1073,10 +1060,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-plast-20260605@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260605
-DTEND;VALUE=DATE:20260606
+UID:svoz-sever-plast-20270604@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270604
+DTEND;VALUE=DATE:20270605
 SUMMARY:Plast (pytle od domu) – svoz
 DESCRIPTION:Svoz: Plast (pytle od domu), zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -1086,10 +1073,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-plast-20260703@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260703
-DTEND;VALUE=DATE:20260704
+UID:svoz-sever-plast-20270702@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270702
+DTEND;VALUE=DATE:20270703
 SUMMARY:Plast (pytle od domu) – svoz
 DESCRIPTION:Svoz: Plast (pytle od domu), zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -1099,10 +1086,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-plast-20260807@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260807
-DTEND;VALUE=DATE:20260808
+UID:svoz-sever-plast-20270806@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270806
+DTEND;VALUE=DATE:20270807
 SUMMARY:Plast (pytle od domu) – svoz
 DESCRIPTION:Svoz: Plast (pytle od domu), zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -1112,10 +1099,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-plast-20260904@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260904
-DTEND;VALUE=DATE:20260905
+UID:svoz-sever-plast-20270903@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270903
+DTEND;VALUE=DATE:20270904
 SUMMARY:Plast (pytle od domu) – svoz
 DESCRIPTION:Svoz: Plast (pytle od domu), zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -1125,10 +1112,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-plast-20261002@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261002
-DTEND;VALUE=DATE:20261003
+UID:svoz-sever-plast-20271001@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271001
+DTEND;VALUE=DATE:20271002
 SUMMARY:Plast (pytle od domu) – svoz
 DESCRIPTION:Svoz: Plast (pytle od domu), zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -1138,10 +1125,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-plast-20261106@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261106
-DTEND;VALUE=DATE:20261107
+UID:svoz-sever-plast-20271105@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271105
+DTEND;VALUE=DATE:20271106
 SUMMARY:Plast (pytle od domu) – svoz
 DESCRIPTION:Svoz: Plast (pytle od domu), zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -1151,10 +1138,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-plast-20261204@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261204
-DTEND;VALUE=DATE:20261205
+UID:svoz-sever-plast-20271203@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271203
+DTEND;VALUE=DATE:20271204
 SUMMARY:Plast (pytle od domu) – svoz
 DESCRIPTION:Svoz: Plast (pytle od domu), zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -1164,10 +1151,23 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-papir-20260102@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260102
-DTEND;VALUE=DATE:20260103
+UID:svoz-sever-plast-20271231@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
+SUMMARY:Plast (pytle od domu) – svoz
+DESCRIPTION:Svoz: Plast (pytle od domu), zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Zítra svoz: Plast (pytle od domu)
+TRIGGER:-PT6H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:svoz-sever-papir-20270101@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
 SUMMARY:Papír (pytle od domu) – svoz
 DESCRIPTION:Svoz: Papír (pytle od domu), zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -1177,10 +1177,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-papir-20260206@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260206
-DTEND;VALUE=DATE:20260207
+UID:svoz-sever-papir-20270205@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
 SUMMARY:Papír (pytle od domu) – svoz
 DESCRIPTION:Svoz: Papír (pytle od domu), zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -1190,10 +1190,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-papir-20260306@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260306
-DTEND;VALUE=DATE:20260307
+UID:svoz-sever-papir-20270305@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
 SUMMARY:Papír (pytle od domu) – svoz
 DESCRIPTION:Svoz: Papír (pytle od domu), zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -1203,10 +1203,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-papir-20260403@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260403
-DTEND;VALUE=DATE:20260404
+UID:svoz-sever-papir-20270402@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270402
+DTEND;VALUE=DATE:20270403
 SUMMARY:Papír (pytle od domu) – svoz
 DESCRIPTION:Svoz: Papír (pytle od domu), zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -1216,10 +1216,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-papir-20260501@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260501
-DTEND;VALUE=DATE:20260502
+UID:svoz-sever-papir-20270507@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270507
+DTEND;VALUE=DATE:20270508
 SUMMARY:Papír (pytle od domu) – svoz
 DESCRIPTION:Svoz: Papír (pytle od domu), zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -1229,10 +1229,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-papir-20260605@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260605
-DTEND;VALUE=DATE:20260606
+UID:svoz-sever-papir-20270604@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270604
+DTEND;VALUE=DATE:20270605
 SUMMARY:Papír (pytle od domu) – svoz
 DESCRIPTION:Svoz: Papír (pytle od domu), zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -1242,10 +1242,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-papir-20260703@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260703
-DTEND;VALUE=DATE:20260704
+UID:svoz-sever-papir-20270702@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270702
+DTEND;VALUE=DATE:20270703
 SUMMARY:Papír (pytle od domu) – svoz
 DESCRIPTION:Svoz: Papír (pytle od domu), zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -1255,10 +1255,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-papir-20260807@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260807
-DTEND;VALUE=DATE:20260808
+UID:svoz-sever-papir-20270806@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270806
+DTEND;VALUE=DATE:20270807
 SUMMARY:Papír (pytle od domu) – svoz
 DESCRIPTION:Svoz: Papír (pytle od domu), zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -1268,10 +1268,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-papir-20260904@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20260904
-DTEND;VALUE=DATE:20260905
+UID:svoz-sever-papir-20270903@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270903
+DTEND;VALUE=DATE:20270904
 SUMMARY:Papír (pytle od domu) – svoz
 DESCRIPTION:Svoz: Papír (pytle od domu), zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -1281,10 +1281,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-papir-20261002@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261002
-DTEND;VALUE=DATE:20261003
+UID:svoz-sever-papir-20271001@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271001
+DTEND;VALUE=DATE:20271002
 SUMMARY:Papír (pytle od domu) – svoz
 DESCRIPTION:Svoz: Papír (pytle od domu), zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -1294,10 +1294,10 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-papir-20261106@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261106
-DTEND;VALUE=DATE:20261107
+UID:svoz-sever-papir-20271105@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271105
+DTEND;VALUE=DATE:20271106
 SUMMARY:Papír (pytle od domu) – svoz
 DESCRIPTION:Svoz: Papír (pytle od domu), zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM
@@ -1307,10 +1307,23 @@ TRIGGER:-PT6H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:svoz-sever-papir-20261204@kamvpeckach.cz
-DTSTAMP:20261024T000000Z
-DTSTART;VALUE=DATE:20261204
-DTEND;VALUE=DATE:20261205
+UID:svoz-sever-papir-20271203@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271203
+DTEND;VALUE=DATE:20271204
+SUMMARY:Papír (pytle od domu) – svoz
+DESCRIPTION:Svoz: Papír (pytle od domu), zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Zítra svoz: Papír (pytle od domu)
+TRIGGER:-PT6H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:svoz-sever-papir-20271231@kamvpeckach.cz
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20271231
+DTEND;VALUE=DATE:20280101
 SUMMARY:Papír (pytle od domu) – svoz
 DESCRIPTION:Svoz: Papír (pytle od domu), zóna Pečky sever. Nádobu nebo pytle připravte večer před svozem. Zdroj: harmonogram města Pečky.
 BEGIN:VALARM

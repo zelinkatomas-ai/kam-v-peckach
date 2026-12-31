@@ -5,15 +5,20 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 
-test("svoz: pravidla dávají termíny z harmonogramu města 2026", () => {
+test("svoz: pravidla dávají termíny z harmonogramu města 2027", () => {
   const { compute } = require("./build-prakticke.js");
   const d = compute(require("../data/prakticke.json").svoz);
-  // namátkou z PDF města: sever komunál pondělí sudé týdny, v létě týdně; plast první pátek
-  assert.deepStrictEqual(d.sever.komunal.filter(x => x.startsWith("2026-01")), ["2026-01-05", "2026-01-19"]);
-  assert.ok(d.sever.komunal.includes("2026-07-06") && d.sever.komunal.includes("2026-07-13"));
-  assert.deepStrictEqual(d.jih.komunal.filter(x => x.startsWith("2026-03")), ["2026-03-03", "2026-03-17", "2026-03-31"]);
-  assert.strictEqual(d.sever.plast[0], "2026-01-02");
-  assert.ok(d.sever.bio.includes("2026-12-01") && !d.sever.bio.includes("2026-12-08"));
+  // namátkou z PDF města: sever komunál pondělí liché týdny, v létě týdně, v prosinci navíc 27. 12.; plast první pátek a 31. 12.
+  const mesic = (a, m) => a.filter(x => x.startsWith("2027-" + m));
+  assert.deepStrictEqual(mesic(d.sever.komunal, "01"), ["2027-01-04", "2027-01-18"]);
+  assert.ok(d.sever.komunal.includes("2027-07-05") && d.sever.komunal.includes("2027-07-12"));
+  assert.deepStrictEqual(mesic(d.chvalovice.komunal, "12"), ["2027-12-06", "2027-12-20", "2027-12-27"]);
+  assert.deepStrictEqual(mesic(d.jih.komunal, "03"), ["2027-03-02", "2027-03-16", "2027-03-30"]);
+  assert.deepStrictEqual(mesic(d.jih.komunal, "06"), ["2027-06-08", "2027-06-15", "2027-06-22", "2027-06-29"]);   // 1. 6. je v PDF bez svozu
+  assert.strictEqual(d.sidliste.komunal.length, 52);
+  assert.deepStrictEqual([d.sever.plast[0], d.sever.plast.at(-1), d.jih.papir.length], ["2027-01-01", "2027-12-31", 13]);
+  assert.deepStrictEqual([mesic(d.sever.bio, "01"), mesic(d.sever.bio, "02"), mesic(d.sever.bio, "12")], [["2027-01-05"], ["2027-02-02"], ["2027-12-07"]]);
+  assert.ok(d.sever.bio.includes("2027-03-02") && d.sever.bio.includes("2027-11-30"));
 });
 
 test("build-pages: text s </script> z cizích dat neuteče z JSON-LD", () => {
