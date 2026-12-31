@@ -1,5 +1,5 @@
 {
- "_popis": "Pravidelné kroužky, tréninky a cvičení v Pečkách. Jen to, co pořadatel sám zveřejnil, časy 1:1 ze zdroje. Osobní kontakty cvičitelů se sem nepřepisují, odkazuje se na stránku oddílu (D-031). komu: deti | vsichni | dospeli. Termín bez konce má do: \"\". vekOd a vekDo (u aktivity nebo u termínu) jsou čísla pro filtr na stránce, jen kde věk pořadatel uvádí; ročníky se přepočítávají na věk ve školním roce (D-034).",
+ "_popis": "Pravidelné kroužky, tréninky a cvičení v Pečkách. Jen to, co pořadatel sám zveřejnil, časy 1:1 ze zdroje. Osobní kontakty cvičitelů se sem nepřepisují, odkazuje se na stránku oddílu (D-031). komu: deti | vsichni | dospeli. Termín bez konce má do: \"\". vekOd a vekDo (u aktivity nebo u termínu) jsou čísla pro filtr na stránce, jen kde věk pořadatel uvádí; ročníky se přepočítávají na věk ve školním roce (D-034). pozn u termínu je poznámka k času: je na kartě a v přehledu po dnech, na úzkém displeji se v přehledu neukazuje.",
  "obdobi": "školní rok 2026/2027",
  "platiDo": "2027-06-30",
  "aktivity": [
@@ -339,10 +339,11 @@
       "čt"
      ],
      "od": "13:00",
-     "do": "16:00"
+     "do": "16:00",
+     "pozn": "hodiny tenisu v rozvrhu sokolovny"
     }
    ],
-   "pozn": "Časy jsou hodiny tenisu v rozvrhu sokolovny, konkrétní čas tréninku se domlouvá s trenérem.",
+   "pozn": "Konkrétní čas tréninku se domlouvá s trenérem.",
    "url": "https://www.tenispecky.cz/o-nas/",
    "zdroj": "tenispecky.cz; sokolpecky.cz, rozvrh sokolovny 2026/2027",
    "zkontrolovano": "2026-12-30"

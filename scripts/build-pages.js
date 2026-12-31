@@ -72,7 +72,7 @@ const CSS_KROUZKY = `.terminy{margin:6px 0;padding-left:18px}
 button.btn{background:none;cursor:pointer;margin:0}
 details.den{border-bottom:1px solid var(--line)}details.den summary{cursor:pointer;padding:8px 0;font:600 19px/1.15 var(--display)}details.den summary small{font:400 14px/1 var(--body);color:var(--muted);margin-left:6px}
 .rozvrh{list-style:none;margin:0 0 10px;padding:0}.rozvrh li{padding:5px 0;border-top:1px solid var(--line)}.rozvrh strong{display:inline-block;min-width:104px;font-variant-numeric:tabular-nums}
-@media (max-width:640px){.rozvrh strong{min-width:92px}.rozvrh .uzke-ne{display:none}}   /* na mobilu jen jedno z dvojice pořadatel a místo */
+@media (max-width:640px){.rozvrh strong{min-width:92px}.rozvrh .uzke-ne{display:none}}   /* na mobilu jen jedno z dvojice pořadatel a místo a bez poznámky k času */
 `;
 
 const SKRIPT_KROUZKY = `<script>
@@ -266,7 +266,7 @@ ${V.okoli.length ? `<h2>Kousek za Pečkami</h2><ul class="list">${V.okoli.map(ka
     const slugPodniku = id => (podniky.find(p => p.id === id) || {}).slug;
     const zdrojK = x => `<div class="muted">zdroj: ${esc(x.zdroj)}, ověřeno ${esc(x.zkontrolovano)}</div>`;
     const odkazyK = x => `<div class="links">${x.url ? `<a href="${esc(x.url)}" rel="noopener" target="_blank">Podrobnosti a kontakt</a>` : ""}${slugPodniku(x.podnik) ? `<a href="/podnik/${slugPodniku(x.podnik)}/">${esc(x.poradatel)} v katalogu</a>` : ""}</div>`;
-    const terminK = (t, k) => `<li data-dny="${t.dny.map(slug).join(" ")}" data-od="${vek(k, t)[0]}" data-do="${vek(k, t)[1]}"><strong>${t.dny.join(", ")} ${t.do ? `${t.od}–${t.do}` : `od ${t.od}`}</strong>${[t.skupina, t.misto].filter(Boolean).map(x => " · " + esc(x)).join("")}</li>`;
+    const terminK = (t, k) => `<li data-dny="${t.dny.map(slug).join(" ")}" data-od="${vek(k, t)[0]}" data-do="${vek(k, t)[1]}"><strong>${t.dny.join(", ")} ${t.do ? `${t.od}–${t.do}` : `od ${t.od}`}</strong>${[t.skupina, t.pozn, t.misto].filter(Boolean).map(x => " · " + esc(x)).join("")}</li>`;
     const kartaK = k => `<li class="card" id="k-${esc(k.id)}" data-kdo="${slug(k.poradatel)}"><h3>${esc(k.nazev)}</h3><div class="muted">${esc([k.poradatel, k.misto].filter(Boolean).join(" · "))}</div>${k.pro ? `<div>${esc(k.pro)}</div>` : ""}<ul class="terminy">${k.terminy.map(t => terminK(t, k)).join("")}</ul>${k.nabor ? `<p><strong>Nábor:</strong> ${esc(k.nabor)}</p>` : ""}${k.pozn ? `<p class="muted">${esc(k.pozn)}</p>` : ""}${odkazyK(k)}${zdrojK(k)}</li>`;
     const skupinaK = (h, komu) => { const v = krouzky.aktivity.filter(k => k.komu === komu); return v.length ? `<section data-skupina><h2>${h}</h2><ul class="list">${v.map(kartaK).join("")}</ul></section>` : ""; };
     const DEN = { po: "pondělí", út: "úterý", st: "středa", čt: "čtvrtek", pá: "pátek", so: "sobota", ne: "neděle" };
@@ -281,7 +281,7 @@ ${V.okoli.length ? `<h2>Kousek za Pečkami</h2><ul class="list">${V.okoli.map(ka
     const jeAdresa = m => /\d/.test(m || "");
     const uzke = (skryt, x) => x ? `<span${skryt ? ' class="uzke-ne"' : ""}> · ${esc(x)}</span>` : "";
     const radkyDne = d => krouzky.aktivity.flatMap(k => k.terminy.filter(t => t.dny.includes(d)).map(t => ({ k, t }))).sort((a, b) => minut(a.t.od) - minut(b.t.od) || a.k.nazev.localeCompare(b.k.nazev, "cs"));
-    const prehledK = `<section id="po-dnech"><h2>Přehled po dnech</h2>${DNY_K.map(d => [d, radkyDne(d)]).filter(([, r]) => r.length).map(([d, r]) => `<details class="den" data-den="${slug(d)}"><summary>${DEN[d][0].toUpperCase() + DEN[d].slice(1)} <small data-pocet>${terminu(r.length)}</small></summary><ul class="rozvrh">${r.map(({ k, t }) => `<li data-dny="${slug(d)}" data-od="${vek(k, t)[0]}" data-do="${vek(k, t)[1]}" data-kdo="${slug(k.poradatel)}"><strong>${t.do ? `${t.od}–${t.do}` : `od ${t.od}`}</strong> <a href="#k-${esc(k.id)}">${esc(k.nazev)}</a><span class="muted">${t.skupina ? " · " + esc(t.skupina) : ""}${uzke(!jeAdresa(t.misto || k.misto), k.poradatel)}${uzke(jeAdresa(t.misto || k.misto), t.misto || k.misto)}</span></li>`).join("")}</ul></details>`).join("")}</section>`;
+    const prehledK = `<section id="po-dnech"><h2>Přehled po dnech</h2>${DNY_K.map(d => [d, radkyDne(d)]).filter(([, r]) => r.length).map(([d, r]) => `<details class="den" data-den="${slug(d)}"><summary>${DEN[d][0].toUpperCase() + DEN[d].slice(1)} <small data-pocet>${terminu(r.length)}</small></summary><ul class="rozvrh">${r.map(({ k, t }) => `<li data-dny="${slug(d)}" data-od="${vek(k, t)[0]}" data-do="${vek(k, t)[1]}" data-kdo="${slug(k.poradatel)}"><strong>${t.do ? `${t.od}–${t.do}` : `od ${t.od}`}</strong> <a href="#k-${esc(k.id)}">${esc(k.nazev)}</a><span class="muted">${t.skupina ? " · " + esc(t.skupina) : ""}${uzke(true, t.pozn)}${uzke(!jeAdresa(t.misto || k.misto), k.poradatel)}${uzke(jeAdresa(t.misto || k.misto), t.misto || k.misto)}</span></li>`).join("")}</ul></details>`).join("")}</section>`;
     const kBody = `<h1>Kroužky a sport v Pečkách</h1><p class="lead">Pravidelné kroužky, tréninky a cvičení podle rozvrhů, které pořadatelé sami zveřejnili, na ${esc(krouzky.obdobi)}. Kontakt, cenu a volná místa najdete na stránce pořadatele. Chybí tu váš kroužek nebo se změnil čas? <a href="/?akce">Pošlete nám to</a>.</p>
 ${filtrK}
 ${prehledK}

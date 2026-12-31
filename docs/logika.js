@@ -60,7 +60,7 @@
       ["poruchy", d.poruchy.filter(p => shoda(g, p.co, p.kdo, p.pozn, p.telefon))],
       ["oznameni", d.oznameni.filter(o => stavOznameni(o, iso).aktualni && shoda(g, o.nazev, o.text))],
       ["svoz", shoda(g, d.svoz) ? [d.svoz] : []],
-      ["krouzky", (d.krouzky || []).filter(k => shoda(g, k.nazev, k.poradatel, k.pro, k.misto, k.terminy.map(t => t.skupina || "").join(" "), "krouzek krouzky trenink sport cviceni", k.komu === "deti" ? "deti mladez" : ""))],
+      ["krouzky", (d.krouzky || []).filter(k => shoda(g, k.nazev, k.poradatel, k.pro, k.misto, k.terminy.map(t => (t.skupina || "") + " " + (t.pozn || "")).join(" "), "krouzek krouzky trenink sport cviceni", k.komu === "deti" ? "deti mladez" : ""))],
       ["akce", akce], ["podniky", podniky],
       ["vylety", d.vylety.filter(m => shoda(g, m.nazev, m.obec, m.popis, m.kategorie)).sort((a, b) => (a.km ?? 99) - (b.km ?? 99))]
     ];

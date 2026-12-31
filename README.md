@@ -189,7 +189,7 @@ Zapisuje se jen to, co pořadatel sám zveřejnil (Sokol, TJ Spartak, Vzděláva
 {
  "id": "sokol-predskolaci", "nazev": "Předškoláci", "poradatel": "Sokol Pečky", "podnik": "pecky-11407",
  "komu": "deti", "pro": "děti 4–6 let", "misto": "sokolovna",
- "terminy": [{ "dny": ["po"], "od": "17:00", "do": "18:00", "skupina": "nepovinné", "misto": "nepovinné" }],
+ "terminy": [{ "dny": ["po"], "od": "17:00", "do": "18:00", "skupina": "nepovinné", "pozn": "nepovinné", "misto": "nepovinné" }],
  "nabor": "", "pozn": "", "url": "stránka oddílu s kontaktem", "zdroj": "sokolpecky.cz", "zkontrolovano": "2026-12-30"
 }
 ```
@@ -197,6 +197,7 @@ Zapisuje se jen to, co pořadatel sám zveřejnil (Sokol, TJ Spartak, Vzděláva
 `komu` je `deti`, `vsichni` nebo `dospeli`. Termín bez známého konce má `"do": ""`. Jména, e-maily a telefony
 cvičitelů a lektorů se nepřepisují, karta odkazuje na stránku pořadatele. Ceny a volná místa se taky nepřepisují
 (mění se). Více skupin téhož kroužku je jedna karta s více termíny. Co nemá zveřejněný čas, patří do `bezRozvrhu`.
+`pozn` u termínu je poznámka k času (není to skupina); v přehledu po dnech se na úzkém displeji neukazuje.
 Stránka má nahoře přehled po dnech (termíny podle času, generuje se z týchž dat). Filtr podle dne, věku
 a pořadatele (výběr se zapisuje do adresy, např.
 `/krouzky/?den=po&vek=6&poradatel=sokol-pecky`) čte pro věk nepovinná čísla `vekOd` a `vekDo` u aktivity nebo u termínu (termín má přednost).

@@ -17,7 +17,7 @@ děti i dospělé vždy. Na stránce je to napsané pod filtrem. Důvod: filtr n
 že se nehodí.
 **Co filtr neumí:** část Bez zveřejněného rozvrhu se dnem ani věkem nefiltruje (nemá je).
 **Přehled po dnech (doplněno týž den):** nad kartami je rozbalovací přehled, pod každým dnem termíny podle času
-s odkazem na kartu. Dnešní den je rozbalený, filtr přehled skrývá stejně jako karty; po zrušení filtru zůstane rozbalený zase jen dnešek. Na displeji do 640 px ukáže řádek přehledu jen jedno z dvojice pořadatel a místo, aby se termín vešel na dva řádky: obvykle místo (pořadatel je na kartě kroužku), a kde je místem jen adresa s číslem popisným, tak pořadatele. Styly stránky kroužků jsou
+s odkazem na kartu. Dnešní den je rozbalený, filtr přehled skrývá stejně jako karty; po zrušení filtru zůstane rozbalený zase jen dnešek. Na displeji do 640 px ukáže řádek přehledu jen jedno z dvojice pořadatel a místo, aby se termín vešel na dva řádky: obvykle místo (pořadatel je na kartě kroužku), a kde je místem jen adresa s číslem popisným, tak pořadatele. Poznámka k času (pole pozn u termínu, zatím jen tenisová škola) se na úzkém displeji v přehledu neukazuje, na kartě zůstává. Styly stránky kroužků jsou
 od té doby jen v ní, ne ve společném CSS všech podstránek.
 **Pořadatel (doplněno týž den):** třetí výběr se všemi pořadateli na stránce, i s těmi bez zveřejněného rozvrhu (AFK Pečky). Do adresy se
 zapisuje jako `poradatel=sokol-pecky`. Karty v části Bez zveřejněného rozvrhu se řídí jen tímto výběrem.
