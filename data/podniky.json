@@ -5068,7 +5068,18 @@
    ],
    "firmyUrl": "https://www.firmy.cz/detail/355732-pecky-mestsky-urad-pecky.html",
    "zdroj": "pecky.cz",
-   "zkontrolovano": "2026-12-30"
+   "zkontrolovano": "2026-12-30",
+   "vyjimky": [
+    {
+     "od": "2026-12-31",
+     "do": "2027-01-01",
+     "otevreno": [],
+     "text": "",
+     "zdroj": "pecky.cz",
+     "zdrojUrl": "https://pecky.cz/default/report/510243_vanocni-svatky-2026-2027-provozni-doba-mestskeho-uradu-pecky",
+     "zkontrolovano": "2026-12-31"
+    }
+   ]
   },
   {
    "id": "firmy-2537115",
@@ -5152,6 +5163,17 @@
    "slouceno": [
     "firmy-2537117",
     "firmy-2537112"
+   ],
+   "vyjimky": [
+    {
+     "od": "2026-12-31",
+     "do": "2027-01-01",
+     "otevreno": [],
+     "text": "",
+     "zdroj": "pecky.cz",
+     "zdrojUrl": "https://pecky.cz/default/report/510243_vanocni-svatky-2026-2027-provozni-doba-mestskeho-uradu-pecky",
+     "zkontrolovano": "2026-12-31"
+    }
    ]
   },
   {

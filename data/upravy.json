@@ -682,7 +682,19 @@
    "pozn": "Úřední dny pondělí a středa, ostatní dny po dohodě."
   },
   "zdroj": "pecky.cz",
-  "zkontrolovano": "2026-12-30"
+  "zkontrolovano": "2026-12-30",
+  "vyjimky": [
+   {
+    "od": "2026-12-31",
+    "do": "2027-01-01",
+    "otevreno": [],
+    "text": "",
+    "zdroj": "pecky.cz",
+    "zdrojUrl": "https://pecky.cz/default/report/510243_vanocni-svatky-2026-2027-provozni-doba-mestskeho-uradu-pecky",
+    "zkontrolovano": "2026-12-31"
+   }
+  ],
+  "_duvod_svatky": "Příloha „Provozní doba.docx“ u oznámení města (čteno 31. 12. 2026): „Čtvrtek 31. 12. 2026: ZAVŘENO“, „Pátek 1. 1. 2027: ZAVŘENO“."
  },
  "firmy-2537115": {
   "nazev": "Městský úřad Pečky – odbory",
@@ -742,7 +754,19 @@
    "pozn": "Úřední dny pondělí a středa, ostatní dny po dohodě."
   },
   "zdroj": "pecky.cz",
-  "zkontrolovano": "2026-12-30"
+  "zkontrolovano": "2026-12-30",
+  "vyjimky": [
+   {
+    "od": "2026-12-31",
+    "do": "2027-01-01",
+    "otevreno": [],
+    "text": "",
+    "zdroj": "pecky.cz",
+    "zdrojUrl": "https://pecky.cz/default/report/510243_vanocni-svatky-2026-2027-provozni-doba-mestskeho-uradu-pecky",
+    "zkontrolovano": "2026-12-31"
+   }
+  ],
+  "_duvod_svatky": "Příloha „Provozní doba.docx“ u oznámení města (čteno 31. 12. 2026): „Čtvrtek 31. 12. 2026: ZAVŘENO“, „Pátek 1. 1. 2027: ZAVŘENO“."
  },
  "firmy-12904492": {
   "skryt": true,

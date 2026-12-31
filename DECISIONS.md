@@ -217,8 +217,9 @@ Tyhle a všechna ostatní místa bez výjimky se 1. 1. ukazují podle běžného
 Zapsáno: Zvěrokruh (stránka pečecké prodejny: 31. 12. 9:00–14:00, 1. 1. zavřeno, běžná doba potvrzena), Traficon
 (přehled sítě: 31. 12. řádek „Billa Pečky“ 8:00–12:00, 1. 1. zavřené všechny prodejny), Krby Kurka (dovolená
 21. 12. až 3. 1., běžná doba potvrzena) a COOP, který má podle webu družstva otevřeno i v neděli 7:00–10:30
-(Firmy.cz uvádělo zavřeno). Nezapsáno: městský úřad má sváteční provozní dobu jen v příloze .docx, kterou jsem
-nestahoval; Pečecké služby mají kancelář zavřenou 28. až 31. 12., výjimka by platila jen pár hodin. Weby Lékárny na
+(Firmy.cz uvádělo zavřeno). Městský úřad má sváteční provozní dobu jen v příloze .docx u oznámení města; se souhlasem Tomáše
+staženo a přečteno týž den: 31. 12. a 1. 1. zavřeno, zapsáno jako výjimka u úřadu i u jeho odborů. Nezapsáno:
+Pečecké služby mají kancelář zavřenou 28. až 31. 12., výjimka by platila jen pár hodin. Weby Lékárny na
 náměstí, Pizzy Maximo, veterinární ordinace MVDr. Svobodové, Řeznictví Rabbit, Diana Fish, AB drogerie, Půjčovny
 Pečky, Zahradnictví Skolilová, Siňority, Krby Turyna, Křížova mlýna a Elektroservisu Dvořáček o Novém roce nic
 neuvádějí. Web OC Pečky sváteční dobu centra nemá.
