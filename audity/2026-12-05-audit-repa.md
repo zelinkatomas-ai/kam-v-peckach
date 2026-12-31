@@ -62,7 +62,16 @@ Souběh a výkon proto nejsou téma; riziko je ve správnosti dat a v tom, že s
 - Kde přesně vede hranice svozových zón sever a jih? Popis na webu je orientační.
 - Jsou Fotografka Lenka Čislinská a Malování na obličej Lenka Dušková (stejná adresa i telefon) jeden podnik?
   Totéž MAS Podlipansko a ENERKOM Podlipansko (společný telefon). Rozhodne místní znalost.
-- Manuální a11y průchod a měření kontrastu neproběhly.
+- ~~Manuální a11y průchod a měření kontrastu neproběhly.~~ Změřeno 31. 12. 2026 skriptem
+  `scripts/a11y-v-prohlizeci.js` na 12 stránkách (úvod, Podniky, Akce, Výlety, `/akce/`, `/krouzky/`, `/vikend/`,
+  `/prakticke/`, `/vylety/`, kategorie, podkategorie, podnik), šířka 375 px, světlý i tmavý motiv. Nálezy
+  a opravy: 1) hlavní tlačítko na statických stránkách mělo v tmavém motivu bílý text na světle zelené, kontrast
+  2,3:1; teď bere barvu z tokenu `--accent-ink` jako hlavní aplikace, 7,7:1. 2) Textové odkazy a malá tlačítka
+  v kartách („Odkaz“, „Stránka“, „Nahlásit změnu“, telefony, „mapa“, patička) měly na výšku 18–23 px; dostaly
+  svislé odsazení a po opravě není na měřených stránkách žádný cíl pod 24 px. Jiný text pod 4,5:1 se nenašel,
+  všechny ovládací prvky mají název, obrázky bez `alt` nejsou, každá stránka má jeden `h1`, `main` a `lang="cs"`.
+  Neměřeno: mapa (Leaflet), formulář hlášení v otevřeném stavu, průchod se čtečkou obrazovky. Na čtyřech stránkách
+  přeskakuje úroveň nadpisu o jednu (h1 → h3), ponecháno.
 
 ## Rozhodnutí o dalším postupu
 

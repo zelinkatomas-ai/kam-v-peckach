@@ -9,10 +9,10 @@
 <meta property="og:title" content="Billa – Pečky | Kam v Pečkách"><meta property="og:description" content="Billa: Potraviny a supermarkety, Tř. Jana Švermy 1258, Pečky, tel. 800 153 976, otevírací doba. Kontakty a otevírací doba v katalogu Kam v Pečkách."><meta property="og:url" content="https://kamvpeckach.cz/podnik/billa/"><meta property="og:type" content="website"><meta property="og:locale" content="cs_CZ">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap">
 <style>
-:root{--bg:#F2F4F3;--surface:#fff;--ink:#172226;--muted:#5A6B70;--line:#D5DCDA;--accent:#1E6E63;--accent-soft:#DDEDE9;--display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--body:"Source Sans 3","Segoe UI",Roboto,Arial,sans-serif}
-@media (prefers-color-scheme:dark){:root{--bg:#121819;--surface:#1A2224;--ink:#E4EAE8;--muted:#93A3A7;--line:#2C383B;--accent:#5DBBA9;--accent-soft:#1F3634}}
+:root{--bg:#F2F4F3;--surface:#fff;--ink:#172226;--muted:#5A6B70;--line:#D5DCDA;--accent:#1E6E63;--accent-ink:#fff;--accent-soft:#DDEDE9;--display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--body:"Source Sans 3","Segoe UI",Roboto,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#121819;--surface:#1A2224;--ink:#E4EAE8;--muted:#93A3A7;--line:#2C383B;--accent:#5DBBA9;--accent-ink:#0F1A18;--accent-soft:#1F3634}}
 *{box-sizing:border-box}html{color-scheme:light dark}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body)}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+a{color:var(--accent);text-decoration:none;padding:2px 0}a:hover{text-decoration:underline}   /* svislé odsazení: dotykový cíl aspoň 24 px */
 .wrap{max-width:900px;margin:0 auto;padding:0 20px}
 header{border-bottom:1px solid var(--line);background:var(--surface)}header .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding:16px 20px}
 .brand{font:700 26px/1 var(--display);text-transform:uppercase;color:var(--ink)}.brand span{color:var(--accent)}
@@ -25,7 +25,7 @@ h1{font:700 34px/1.1 var(--display);margin:0 0 6px;text-wrap:balance}h2{font:600
 dl.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:14px 0}dl.facts dt{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.05em;padding-top:3px}dl.facts dd{margin:0;overflow-wrap:anywhere}
 table.hours{border-collapse:collapse;font-variant-numeric:tabular-nums}table.hours th{text-align:left;padding:2px 12px 2px 0;font-weight:600}table.hours td{padding:2px 0;color:var(--muted)}
 .btn{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:6px;padding:8px 14px;font:600 15px/1 var(--display);text-transform:uppercase;letter-spacing:.05em;margin:4px 8px 4px 0}
-.btn.primary{background:var(--accent);color:#fff}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
 .links{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;margin-top:40px}footer .wrap{padding:18px 20px 30px}
 footer .cats{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;padding:0;list-style:none}

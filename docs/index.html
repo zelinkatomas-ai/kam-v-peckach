@@ -42,7 +42,7 @@
 [hidden]{display:none!important}
 html{color-scheme:light dark}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--body);-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-decoration:none}
+a{color:var(--accent);text-decoration:none;padding:3px 0}   /* svislé odsazení: dotykový cíl textového odkazu má aspoň 24 px, řádky se tím neposunou */
 a:hover{text-decoration:underline}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:3px}
 button,input,select{font:inherit;color:inherit}
@@ -116,7 +116,7 @@ select{padding:9px 32px 9px 10px;border:1px solid var(--line-strong);border-radi
 .trip .desc{grid-column:2;max-width:65ch}
 .trip .links{grid-column:2;display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
 .trip .links .approx{color:var(--muted)}
-.trip .links .linkbtn{border:0;background:none;padding:0;color:var(--muted);cursor:pointer;font:inherit;font-size:14px}
+.trip .links .linkbtn{border:0;background:none;padding:3px 0;color:var(--muted);cursor:pointer;font:inherit;font-size:14px}
 .trip .links .linkbtn:hover{color:var(--accent);text-decoration:underline}
 @media (max-width:640px){.trip{grid-template-columns:1fr}.trip .desc,.trip .links{grid-column:1}}
 
@@ -180,7 +180,7 @@ table.svoz tbody tr:last-child th,table.svoz tbody tr:last-child td{border-botto
 /* zvýraznění karty z odkazu */
 .card.hl,.trip.hl,.ev.hl{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .foot .acts{display:flex;gap:12px;flex-wrap:wrap}
-.foot button{border:0;background:none;padding:0;color:var(--muted);cursor:pointer;font:inherit;font-size:12.5px}
+.foot button{border:0;background:none;padding:3px 0;color:var(--muted);cursor:pointer;font:inherit;font-size:12.5px}
 .foot button:hover{color:var(--accent);text-decoration:underline}
 
 /* formulář hlášení */
@@ -217,7 +217,7 @@ main .wrap{padding:18px 20px 40px}
 .contacts{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:15px;font-variant-numeric:tabular-nums;margin:0}
 .contacts dt{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
 .contacts dd{margin:0;min-width:0;overflow-wrap:anywhere}
-.desc{color:var(--muted);font-size:14.5px;margin:0;max-width:60ch}
+.desc{color:var(--muted);font-size:14.5px;margin:0;max-width:60ch}details.desc summary{padding:2px 0}
 .hours{font-size:14px;font-variant-numeric:tabular-nums}
 .vyj{border-left:3px solid var(--warn);padding:2px 0 2px 10px;margin:8px 0;font-size:14px}.vyj small{display:block;color:var(--muted);font-size:12.5px}
 .hours table{border-collapse:collapse}
