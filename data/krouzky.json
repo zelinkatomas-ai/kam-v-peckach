@@ -339,11 +339,10 @@
       "čt"
      ],
      "od": "13:00",
-     "do": "16:00",
-     "skupina": "hodiny tenisu v rozvrhu sokolovny"
+     "do": "16:00"
     }
    ],
-   "pozn": "Konkrétní čas tréninku se domlouvá s trenérem.",
+   "pozn": "Časy jsou hodiny tenisu v rozvrhu sokolovny, konkrétní čas tréninku se domlouvá s trenérem.",
    "url": "https://www.tenispecky.cz/o-nas/",
    "zdroj": "tenispecky.cz; sokolpecky.cz, rozvrh sokolovny 2026/2027",
    "zkontrolovano": "2026-12-30"
