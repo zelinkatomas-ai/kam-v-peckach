@@ -851,8 +851,8 @@
     "Prodej drogerie a chemie"
    ],
    "firmyUrl": "https://www.firmy.cz/detail/12725691-bozena-andresova-pecky.html",
-   "zdroj": "Firmy.cz",
-   "zkontrolovano": "2026-09-13",
+   "zdroj": "ab-drogerie.cz; Firmy.cz",
+   "zkontrolovano": "2026-12-31",
    "slouceno": [
     "firmy-12725691"
    ]
@@ -1262,8 +1262,8 @@
     "Čistírny peří"
    ],
    "firmyUrl": "https://www.firmy.cz/detail/13074255-cistirna-peri-mares-pecky.html",
-   "zdroj": "Firmy.cz",
-   "zkontrolovano": "2026-09-13"
+   "zdroj": "peri-mares.cz; Firmy.cz",
+   "zkontrolovano": "2026-12-31"
   },
   {
    "id": "firmy-13343570",
@@ -1866,8 +1866,8 @@
     "Prodej spotřební elektroniky a elektrotechniky"
    ],
    "firmyUrl": "https://www.firmy.cz/detail/13949400-elektroservis-pecky-pecky.html",
-   "zdroj": "Firmy.cz",
-   "zkontrolovano": "2026-09-13"
+   "zdroj": "e-shop provozovatele; Firmy.cz",
+   "zkontrolovano": "2026-12-31"
   },
   {
    "id": "firmy-13984959",
@@ -1933,8 +1933,8 @@
     "On-line prodej elektrosoučástek"
    ],
    "firmyUrl": "https://www.firmy.cz/detail/13984959-elektroservispecky-cz-pecky.html",
-   "zdroj": "Firmy.cz",
-   "zkontrolovano": "2026-09-13"
+   "zdroj": "e-shop provozovatele; Firmy.cz",
+   "zkontrolovano": "2026-12-31"
   },
   {
    "id": "firmy-143150",
@@ -2271,7 +2271,7 @@
     "pá": [
      [
       "7:00",
-      "15:00"
+      "16:30"
      ]
     ],
     "so": [],
@@ -2281,8 +2281,8 @@
     50.090807,
     15.029252
    ],
-   "zdroj": "katalog firem pecky.cz; Firmy.cz",
-   "zkontrolovano": "2026-09-13",
+   "zdroj": "femont-vtz.cz; katalog firem pecky.cz; Firmy.cz",
+   "zkontrolovano": "2026-12-31",
    "firmyUrl": "https://www.firmy.cz/detail/182374-femont-vtz-s-r-o-pecky.html",
    "slouceno": [
     "firmy-182374"
@@ -4180,8 +4180,8 @@
     "Prodej krbů, krbových kamen a pecí"
    ],
    "firmyUrl": "https://www.firmy.cz/detail/12769834-krby-kamna-turyna-pecky.html",
-   "zdroj": "Firmy.cz",
-   "zkontrolovano": "2026-09-13"
+   "zdroj": "krby-turyna.cz; Firmy.cz",
+   "zkontrolovano": "2026-12-31"
   },
   {
    "id": "firmy-13014406",
@@ -4267,8 +4267,8 @@
     50.090099,
     15.0377
    ],
-   "zdroj": "katalog firem pecky.cz; Firmy.cz",
-   "zkontrolovano": "2026-09-13",
+   "zdroj": "krizuvmlyn.cz; katalog firem pecky.cz; Firmy.cz",
+   "zkontrolovano": "2026-12-31",
    "firmyUrl": "https://www.firmy.cz/detail/12956068-krizuv-mlyn-pecky-pecky.html",
    "slouceno": [
     "firmy-2419915",
@@ -7502,13 +7502,13 @@
    "otevreno": {
     "ne": [
      [
-      "8:00",
+      "7:30",
       "11:00"
      ]
     ],
     "so": [
      [
-      "8:00",
+      "7:30",
       "11:00"
      ]
     ],
@@ -7571,8 +7571,8 @@
     "Půjčovny nářadí"
    ],
    "firmyUrl": "https://www.firmy.cz/detail/12923021-pujcovna-pecky-pecky.html",
-   "zdroj": "Firmy.cz",
-   "zkontrolovano": "2026-09-13"
+   "zdroj": "pujcovnapecky.cz; Firmy.cz",
+   "zkontrolovano": "2026-12-31"
   },
   {
    "id": "firmy-13059226",
@@ -8175,7 +8175,7 @@
     "702 244 465"
    ],
    "email": "marketing@rabbit.cz",
-   "web": "https://www.reznictvirabbit.cz",
+   "web": "https://www.reznictvirabbit.cz/vase-reznictvi/pecky.html",
    "kontakt": "",
    "ico": "",
    "popis": "Maloobchodní prodej masných a uzenářských výrobků. Nabízíme vepřovou a vinnou klobásu, jaternice, játrovou zavářku a kuře s nádivkou. Dodáváme drůbeží sekanou, kuřecí prsní řízky a stehna, králičí maso, kabanos, uzenou rolovanou plec, lahůdkovou a uzenou kýtu. Prodáváme také maso na grilování.",
@@ -8231,8 +8231,42 @@
     "Prodej masných výrobků"
    ],
    "firmyUrl": "https://www.firmy.cz/detail/434970-reznictvi-rabbit-pecky.html",
-   "zdroj": "Firmy.cz",
-   "zkontrolovano": "2026-09-13"
+   "zdroj": "reznictvirabbit.cz; Firmy.cz",
+   "zkontrolovano": "2026-12-31",
+   "vyjimky": [
+    {
+     "od": "2026-12-31",
+     "do": "2026-12-31",
+     "otevreno": [
+      [
+       "7:00",
+       "12:00"
+      ]
+     ],
+     "text": "Řeznictví uvádí jen „do 12 h“, začátek je podle běžné doby.",
+     "zdroj": "reznictvirabbit.cz",
+     "zdrojUrl": "https://www.reznictvirabbit.cz/vase-reznictvi/pecky.html",
+     "zkontrolovano": "2026-12-31"
+    },
+    {
+     "od": "2027-01-01",
+     "do": "2027-01-01",
+     "otevreno": [],
+     "text": "",
+     "zdroj": "reznictvirabbit.cz",
+     "zdrojUrl": "https://www.reznictvirabbit.cz/vase-reznictvi/pecky.html",
+     "zkontrolovano": "2026-12-31"
+    },
+    {
+     "od": "2027-01-03",
+     "do": "2027-01-03",
+     "otevreno": [],
+     "text": "V sobotu 2. 1. a v pondělí 4. 1. má podle řeznictví každá prodejna otevřeno jinak, ověřte si to na tel. 702 244 465.",
+     "zdroj": "reznictvirabbit.cz",
+     "zdrojUrl": "https://www.reznictvirabbit.cz/vase-reznictvi/pecky.html",
+     "zkontrolovano": "2026-12-31"
+    }
+   ]
   },
   {
    "id": "firmy-1786423",
@@ -8846,8 +8880,8 @@
     50.097696,
     15.014936
    ],
-   "zdroj": "katalog firem pecky.cz; Firmy.cz",
-   "zkontrolovano": "2026-09-13",
+   "zdroj": "stehovani-hrabak.cz; katalog firem pecky.cz; Firmy.cz",
+   "zkontrolovano": "2026-12-31",
    "firmyUrl": "https://www.firmy.cz/detail/13004840-stehovani-hrabak-s-r-o-pecky-velke-chvalovice.html",
    "slouceno": [
     "firmy-13004840"

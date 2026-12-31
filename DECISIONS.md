@@ -225,6 +225,16 @@ Pečky, Zahradnictví Skolilová, Siňority, Krby Turyna, Křížova mlýna a El
 neuvádějí. Web OC Pečky sváteční dobu centra nemá. RELAY má na stránce pečecké prodejny všední dny od 5:00 (Firmy.cz
 4:30), opraveno; číslo popisné se liší (120 proti 102) a zůstává podle Firmy.cz. EuroOil je potvrzen beze změny.
 Sváteční dobu neuvádí ani jeden. Česká spořitelna má pobočky jen ve vyhledávači, který se bez skriptů nenačte.
+**Třetí průchod 31. 12. 2026, běžná doba:** na týchž webech a na jejich stránkách s kontakty jsem porovnal běžnou
+otevírací dobu s katalogem. Opraveno podle vlastního webu: Půjčovna Pečky (sobota a neděle od 7:30, ne od 8:00)
+a Femont VTZ (pátek do 16:30, ne do 15:00). Řeznictví Rabbit má na stránce pečecké prodejny sváteční dobu: 31. 12.
+do 12 hodin (začátek neuvádí, zapsán podle běžné doby a na kartě je to řečeno), 1. 1. a 3. 1. zavřeno; na 2. 1. a 4. 1.
+píše „podle prodejny“, to výjimka vyjádřit neumí, takže je to jen v textu u 3. 1. Potvrzeno beze změny: AB drogerie,
+Čistírna peří Mareš, Krby Turyna, Křížův mlýn, Stěhování Hrabák, Elektroservis Pečky (oba záznamy). Nepřevzato:
+JABBON uvádí pátek do 16:30, ale stránka má v patičce rok 2017 (stejný důvod jako u Western Saloonu výš). Adresy,
+které se liší od katalogu (RELAY, Křížův mlýn, Stěhování Hrabák), zůstaly beze změny a rozdíl je v `_duvod`.
+Bez otevírací doby na webu: Diana Fish, Zahradnictví Skolilová, Autoslužby U Čerta, Josef Hájek, Stěhování Vais,
+Účetnictví Kopejtková, Veronika Machová, Siňorita, Elektroservis Dvořáček.
 **Ověření:** rozdíl `data/podniky.json` před a po: 10 záznamů, žádný nepřibyl ani neubyl; náhled karet lékaře a pošty.
 
 ## D-027 · 2026-12-30 · Ruční akce a úpravy ve vlastním souboru; tipy přes stávající formulář

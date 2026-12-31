@@ -54,7 +54,44 @@
   "podkategorie": [
    "Řemesla: voda, topení, elektro"
   ],
-  "popis": "Vzduchotechnika a klimatizace."
+  "popis": "Vzduchotechnika a klimatizace.",
+  "otevreno": {
+   "po": [
+    [
+     "7:00",
+     "16:30"
+    ]
+   ],
+   "út": [
+    [
+     "7:00",
+     "16:30"
+    ]
+   ],
+   "st": [
+    [
+     "7:00",
+     "16:30"
+    ]
+   ],
+   "čt": [
+    [
+     "7:00",
+     "16:30"
+    ]
+   ],
+   "pá": [
+    [
+     "7:00",
+     "16:30"
+    ]
+   ],
+   "so": [],
+   "ne": []
+  },
+  "zdroj": "femont-vtz.cz; katalog firem pecky.cz; Firmy.cz",
+  "zkontrolovano": "2026-12-31",
+  "_duvod": "Stránka Kontakt: „Provozní doba: pondělí – pátek: 7.00-16.30 hod“; Firmy.cz mělo pátek do 15:00, platí vlastní web. Čteno 31. 12. 2026."
  },
  "pecky-6497": {
   "podkategorie": [
@@ -78,7 +115,10 @@
   "nazev": "Stěhování Hrabák",
   "podkategorie": [
    "Doprava a stěhování"
-  ]
+  ],
+  "zdroj": "stehovani-hrabak.cz; katalog firem pecky.cz; Firmy.cz",
+  "zkontrolovano": "2026-12-31",
+  "_duvod": "Stránka Kontakty: PO–PÁ 7:00–18:00, SO–NE 8:00–12:00, shoda. Jako adresu firmy uvádí Pečecká 47, katalog Velké Chvalovice 44; neměněno. Čteno 31. 12. 2026."
  },
  "pecky-6502": {
   "podkategorie": [
@@ -88,7 +128,10 @@
  "pecky-6504": {
   "podkategorie": [
    "Zemědělství a chovatelské potřeby"
-  ]
+  ],
+  "zdroj": "krizuvmlyn.cz; katalog firem pecky.cz; Firmy.cz",
+  "zkontrolovano": "2026-12-31",
+  "_duvod": "Stránka Kontakt: PO 7:00–16:00, ÚT 7:00–15:00, ST a ČT 7:00–16:00, PÁ 7:00–14:00, shoda. Adresu uvádí Sladkovského 1117, katalog 73; neměněno, není čím rozhodnout. Čteno 31. 12. 2026."
  },
  "pecky-6505": {
   "podkategorie": [
@@ -1338,5 +1381,139 @@
   "zdroj": "ceproas.cz; Firmy.cz",
   "zkontrolovano": "2026-12-31",
   "_duvod": "Seznam čerpacích stanic na ceproas.cz (31. 12. 2026): Pečky, Chvalovická 1041, po–pá 05:30–21:00, so–ne 06:00–21:00, telefon se shoduje. Sváteční dobu neuvádí."
+ },
+ "firmy-434970": {
+  "web": "https://www.reznictvirabbit.cz/vase-reznictvi/pecky.html",
+  "vyjimky": [
+   {
+    "od": "2026-12-31",
+    "do": "2026-12-31",
+    "otevreno": [
+     [
+      "7:00",
+      "12:00"
+     ]
+    ],
+    "text": "Řeznictví uvádí jen „do 12 h“, začátek je podle běžné doby.",
+    "zdroj": "reznictvirabbit.cz",
+    "zdrojUrl": "https://www.reznictvirabbit.cz/vase-reznictvi/pecky.html",
+    "zkontrolovano": "2026-12-31"
+   },
+   {
+    "od": "2027-01-01",
+    "do": "2027-01-01",
+    "otevreno": [],
+    "text": "",
+    "zdroj": "reznictvirabbit.cz",
+    "zdrojUrl": "https://www.reznictvirabbit.cz/vase-reznictvi/pecky.html",
+    "zkontrolovano": "2026-12-31"
+   },
+   {
+    "od": "2027-01-03",
+    "do": "2027-01-03",
+    "otevreno": [],
+    "text": "V sobotu 2. 1. a v pondělí 4. 1. má podle řeznictví každá prodejna otevřeno jinak, ověřte si to na tel. 702 244 465.",
+    "zdroj": "reznictvirabbit.cz",
+    "zdrojUrl": "https://www.reznictvirabbit.cz/vase-reznictvi/pecky.html",
+    "zkontrolovano": "2026-12-31"
+   }
+  ],
+  "zdroj": "reznictvirabbit.cz; Firmy.cz",
+  "zkontrolovano": "2026-12-31",
+  "_duvod": "Stránka prodejny Pečky - Penny: běžná doba se shoduje (Po–Pá 7:00–18:00, So 7:00–16:00, Ne 7:00–12:00). „Otevírací doba do konce svátků“: Čt 31. 12. do 12 h, Pá 1. 1. zavřeno, So 2. 1. podle prodejny, Ne 3. 1. zavřeno, Po 4. 1. podle prodejny, od 5. 1. běžná doba. Začátek 31. 12. stránka neuvádí, je podle běžné doby. Odkaz změněn na stránku prodejny. Čteno 31. 12. 2026."
+ },
+ "firmy-12923021": {
+  "otevreno": {
+   "ne": [
+    [
+     "7:30",
+     "11:00"
+    ]
+   ],
+   "so": [
+    [
+     "7:30",
+     "11:00"
+    ]
+   ],
+   "po": [
+    [
+     "7:30",
+     "11:00"
+    ],
+    [
+     "14:00",
+     "17:30"
+    ]
+   ],
+   "út": [
+    [
+     "7:30",
+     "11:00"
+    ],
+    [
+     "14:00",
+     "17:30"
+    ]
+   ],
+   "st": [
+    [
+     "7:30",
+     "11:00"
+    ],
+    [
+     "14:00",
+     "17:30"
+    ]
+   ],
+   "čt": [
+    [
+     "7:30",
+     "11:00"
+    ],
+    [
+     "14:00",
+     "17:30"
+    ]
+   ],
+   "pá": [
+    [
+     "7:30",
+     "11:00"
+    ],
+    [
+     "14:00",
+     "17:30"
+    ]
+   ]
+  },
+  "zdroj": "pujcovnapecky.cz; Firmy.cz",
+  "zkontrolovano": "2026-12-31",
+  "_duvod": "Úvodní stránka: pondělí až pátek 7:30–11:00 a 14:00–17:30 (shoda), sobota a neděle 7:30–11:00; Firmy.cz mělo víkend od 8:00, platí vlastní web. Čteno 31. 12. 2026."
+ },
+ "firmy-2127803": {
+  "zdroj": "ab-drogerie.cz; Firmy.cz",
+  "zkontrolovano": "2026-12-31",
+  "_duvod": "Úvodní stránka: v pracovní dny 8:00–17:00, v sobotu 8:00–11:00, shoda s katalogem. Čteno 31. 12. 2026."
+ },
+ "firmy-13074255": {
+  "zdroj": "peri-mares.cz; Firmy.cz",
+  "zkontrolovano": "2026-12-31",
+  "_duvod": "Stránka pobočky Pečky: po–pá 8.30–16.30, so 8.00–10.00, shoda s katalogem. Čteno 31. 12. 2026."
+ },
+ "firmy-12769834": {
+  "zdroj": "krby-turyna.cz; Firmy.cz",
+  "zkontrolovano": "2026-12-31",
+  "_duvod": "Stránka prodejny: Po–Pá 9–17, So 9–12, adresa Petra Bezruče 476, shoda s katalogem. Čteno 31. 12. 2026."
+ },
+ "firmy-13949400": {
+  "zdroj": "e-shop provozovatele; Firmy.cz",
+  "zkontrolovano": "2026-12-31",
+  "_duvod": "E-shop na adrese v poli web: „Provozní doba: Po - Pá od 8:00h - 17:00h, So - od 8:00h - 11:00h“, shoda s katalogem. Čteno 31. 12. 2026."
+ },
+ "firmy-13984959": {
+  "zdroj": "e-shop provozovatele; Firmy.cz",
+  "zkontrolovano": "2026-12-31",
+  "_duvod": "E-shop na adrese v poli web: „Provozní doba: Po - Pá od 8:00h - 17:00h, So - od 8:00h - 11:00h“, shoda s katalogem. Čteno 31. 12. 2026."
  }
 }
