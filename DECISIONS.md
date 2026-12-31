@@ -3,6 +3,29 @@
 Krátké záznamy: datum, rozhodnutí, důvod, ověření. Nové přidávej nahoru. Záznamy do 2026-10-25 jsou doplněné
 zpětně 2026-12-05 z historie repa a poznámek k projektu.
 
+## D-037 · 2026-12-31 · O svátku platí jen potvrzená otevírací doba
+**Rozhodnutí:** Web zná dny pracovního klidu podle zákona č. 245/2000 Sb.: 1. 1., Velký pátek, Velikonoční pondělí,
+1. 5., 8. 5., 5. 7., 6. 7., 28. 9., 28. 10., 17. 11., 24. až 26. 12. (`svatek` v `docs/logika.js`, Velikonoce se
+počítají). Na takový den se týdenní rozvrh nepoužije. Místo, které má na svátek zapsanou výjimku (D-026), se
+ukazuje podle ní. Ostatní místa nemají štítek „otevřeno“ ani „zavřeno“ a filtr „Otevřeno teď“ je nevybere.
+**Co čtenář uvidí:** karta místa s rozvrhem a jeho statická stránka mají dva týdny předem řádek „1. 1. (Nový rok):
+na svátek nemáme otevírací dobu potvrzenou, běžný rozvrh platit nemusí.“ Úvodní stránka má ve svátek větu, že stav
+„otevřeno“ ukazujeme jen u míst, která sváteční dobu zveřejnila, a stejnou poznámku má počet záznamů při zapnutém
+filtru. Víkendová stránka jmenuje svátek, který do víkendu padne.
+**Důvod:** Dosud se místo bez výjimky ukazovalo o svátku podle běžného dne (omezení zapsané v D-028 a D-030), takže
+1. 1. by web tvrdil „otevřeno“ u obchodů, které mají zavřeno. Nevědět je menší chyba než poslat člověka ke
+zamčeným dveřím.
+**Co neděláme a proč:** Neodvozujeme „zavřeno“ ze zákona o prodejní době (č. 223/2016 Sb.). Zákaz platí jen
+v některé svátky, jen pro prodejny nad 200 m² a s výjimkami (lékárny, čerpací stanice), a prodejní plochu v datech
+nemáme. Neplatí ani pro restaurace a služby. Zavřeno o svátku proto píšeme jen tam, kde to provozovatel zveřejnil.
+Rozvrh nenecháváme platit ani místům, která mají v ten den běžně zavřeno, pravidlo je jedno pro všechny.
+Strukturovaná data stránek (JSON-LD) svátky neobsahují, stejně jako výjimky.
+**Cena:** O svátku je filtr „Otevřeno teď“ skoro prázdný, dokud někdo sváteční doby nezapíše. Výjimky se dál
+zadávají ručně.
+**Ověření:** test (svátky 2026 až 2028 včetně Velikonoc, 1. 1. 2027 bez výjimky a s výjimkou, běžný pátek);
+v náhledu s časem nastaveným na 1. 1. 2027 10:00: žádné místo se štítkem „otevřeno“, osm se „zavřeno“ podle
+výjimek, 60 karet s řádkem o svátku; karta a stránka Pepca na 375 px i na desktopu.
+
 ## D-036 · 2026-12-31 · Akce z webů pořadatelů se doplňují ručně
 **Zjištění:** Build hlásil, že v příštích 14 dnech není v datech žádná akce přímo v Pečkách. Prošel jsem weby
 pořadatelů: kalendář a kulturní akce na pecky.cz, knihovna (pececko.cz), Sokol, Vzdělávací centrum, Pečecká

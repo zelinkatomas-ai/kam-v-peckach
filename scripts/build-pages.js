@@ -4,7 +4,7 @@
 // Volá se ze scripts/build.js.
 const fs = require("fs");
 const path = require("path");
-const { stavOznameni, praha } = require("../docs/logika.js");
+const { stavOznameni, praha, plusDny, svatek, svatkyBezVyjimky } = require("../docs/logika.js");
 const { vikend } = require("./akce.js");
 const { vek, vekText, DNY: DNY_K } = require("./krouzky.js");
 
@@ -30,6 +30,7 @@ const SEO_NAMES = {
 // výjimky z rozvrhu, které ještě neskončily; s plným datem, protože stránka se generuje jednou denně
 const cz = iso => `${+iso.slice(8, 10)}. ${+iso.slice(5, 7)}. ${iso.slice(0, 4)}`;
 const vyjimkyHtml = p => (p.vyjimky || []).filter(v => v.do >= praha().iso).map(v => `<p><strong>${v.od === v.do ? cz(v.od) : cz(v.od) + " – " + cz(v.do)}: ${(v.otevreno || []).length ? "otevřeno " + v.otevreno.map(s => s.join("–")).join(", ") : "zavřeno"}.</strong> ${esc(v.text || "")} <span class="muted">Zdroj: ${v.zdrojUrl ? `<a href="${esc(v.zdrojUrl)}" rel="noopener" target="_blank">${esc(v.zdroj)}</a>` : esc(v.zdroj || "")}${v.zkontrolovano ? ", ověřeno " + esc(v.zkontrolovano) : ""}.</span></p>`).join("");
+const svatkyHtml = p => { const s = svatkyBezVyjimky(p, praha().iso, 14); return s.length ? `<p><strong>${s.map(x => `${cz(x.iso)} (${esc(x.nazev)})`).join(", ")}:</strong> na svátek nemáme otevírací dobu potvrzenou, běžný rozvrh platit nemusí.</p>` : ""; };
 function hoursRows(h) {
   if (!h) return "";
   const rows = DAYS.filter(d => h[d] !== undefined).map(d => `<tr><th>${DAY_NAME[d]}</th><td>${h[d].length ? h[d].map(s => s.join("–")).join(", ") : "zavřeno"}</td></tr>`).join("");
@@ -174,7 +175,7 @@ function businessPage(p, cats) {
 <p class="lead">${esc(p.podkategorie.join(", "))} · <a href="/${catSlug}/">${esc(SEO_NAMES[p.kategorie] || p.kategorie)} v Pečkách</a></p>
 ${p.popis ? `<p>${esc(p.popis)}</p>` : ""}
 <dl class="facts">${facts}</dl>
-${p.otevreno ? `<h2>Otevírací doba</h2>${vyjimkyHtml(p)}${hoursRows(p.otevreno)}` : `${vyjimkyHtml(p)}<p class="muted">Otevírací dobu zatím neznáme. Pokud ji víte, nahlaste ji v katalogu.</p>`}
+${p.otevreno ? `<h2>Otevírací doba</h2>${vyjimkyHtml(p)}${svatkyHtml(p)}${hoursRows(p.otevreno)}` : `${vyjimkyHtml(p)}<p class="muted">Otevírací dobu zatím neznáme. Pokud ji víte, nahlaste ji v katalogu.</p>`}
 <p><a class="btn primary" href="/#p${esc(p.id)}">Otevřít v katalogu</a><a class="btn" href="${mapy(p)}" rel="noopener" target="_blank">Ukázat na mapě</a></p>
 <p class="muted">Zdroj: ${esc(p.zdroj || "")}${p.zkontrolovano ? `, ověřeno ${esc(p.zkontrolovano)}` : ""}.</p>`;
   return page({ title, description, canonical, body, jsonld, crumbs: [{ text: "Kam v Pečkách", href: "/" }, { text: SEO_NAMES[p.kategorie] || p.kategorie, href: `/${catSlug}/` }, { text: p.nazev }] });
@@ -250,10 +251,11 @@ module.exports = function buildPages(data, akce, vylety, prakticke, krouzky) {
   const kdyV = a => { const d = a.zacatek.slice(0, 10); return d < V.pa ? (a.konec ? `probíhá do ${dm(a.konec)}` : "probíhá") : `${DEN[new Date(d + "T12:00:00Z").getUTCDay()]} ${dm(d)}${a.zacatek.length > 10 && !a.zacatek.endsWith("T00:00") ? " " + a.zacatek.slice(11) : ""}`; };
   const kartaV = a => `<li class="card"><h3>${a.zruseno ? "Zrušeno: " : ""}${a.url ? `<a href="${esc(a.url)}" rel="noopener" target="_blank">${esc(a.nazev)}</a>` : esc(a.nazev)}</h3><div><strong>${kdyV(a)}</strong> · ${esc([a.misto, a.obec].filter((x, i, arr) => x && arr.indexOf(x) === i).join(", "))}</div>${a.poznamka ? `<p>${esc(a.poznamka)}</p>` : ""}${a.popis ? `<p class="muted">${esc(a.popis.slice(0, 220))}</p>` : ""}<div class="muted">zdroj: ${esc(a.zdroj || "")}${a.overeno ? ", ověřeno " + esc(a.overeno) : ""}</div></li>`;
   const zmenyV = podniky.map(p => ({ p, v: (p.vyjimky || []).filter(v => v.od <= V.ne && v.do >= V.od) })).filter(x => x.v.length);
+  const svV = [V.pa, plusDny(V.pa, 1), V.ne].filter(d => d >= V.od && svatek(d)).map(d => `${dm(d)} (${svatek(d)})`).join(", ");
   const rozsah = `${dm(V.pa)} – ${cz(V.ne)}`;
   const vBodyV = `<h1>Víkend v Pečkách ${rozsah}</h1><p class="lead">Od pátku ${dm(V.pa)} do neděle ${dm(V.ne)}: akce přímo v Pečkách, změny otevírací doby a co se koná v okolních obcích. Stránka se obnovuje každý den, další víkend na ní najdete od pondělí.</p>
 <h2>V Pečkách</h2>${V.pecky.length ? `<ul class="list">${V.pecky.map(kartaV).join("")}</ul>` : `<p>Na tento víkend v Pečkách žádnou akci nemáme. Víte o nějaké? <a href="/?akce">Pošlete nám ji</a>.</p>`}
-${zmenyV.length ? `<h2>Změny otevírací doby</h2><ul class="list">${zmenyV.map(x => `<li class="card"><h3><a href="/podnik/${x.p.slug}/">${esc(x.p.nazev)}</a></h3>${vyjimkyHtml({ vyjimky: x.v })}</li>`).join("")}</ul><p class="muted">Jen změny, které provozovatelé zveřejnili a my je ověřili. O státním svátku si otevírací dobu ostatních míst ověřte.</p>` : ""}
+${zmenyV.length ? `<h2>Změny otevírací doby</h2><ul class="list">${zmenyV.map(x => `<li class="card"><h3><a href="/podnik/${x.p.slug}/">${esc(x.p.nazev)}</a></h3>${vyjimkyHtml({ vyjimky: x.v })}</li>`).join("")}</ul><p class="muted">Jen změny, které provozovatelé zveřejnili a my je ověřili.</p>` : ""}${svV ? `<p class="muted">Svátek: ${svV}. Kdo sváteční dobu nezveřejnil, u toho ji neznáme a běžný rozvrh platit nemusí.</p>` : ""}
 ${V.okoli.length ? `<h2>Kousek za Pečkami</h2><ul class="list">${V.okoli.map(kartaV).join("")}</ul>` : ""}
 <p><a class="btn primary" href="/akce/">Všechny akce</a><a class="btn" href="/?akce">Poslat akci nebo změnu</a><a class="btn" href="/prakticke/">Svoz, uzavírky a poruchy</a></p>
 <p class="muted">Akce z kalendáře Pečeckého regionu a aktualit města Pečky, staženo ${esc(akce.aktualizovano || "")}.</p>`;

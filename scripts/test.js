@@ -112,6 +112,18 @@ test("otevírací doba: potvrzená výjimka má přednost před týdenním rozvr
   assert.strictEqual(L.otevrenoTed({ otevreno: null }, L.praha(new Date("2026-12-31T09:00:00+01:00"))), null);
 });
 
+test("otevírací doba: o svátku bez potvrzené výjimky rozvrh neplatí", () => {
+  for (const [iso, n] of [["2027-01-01", "Nový rok"], ["2027-03-26", "Velký pátek"], ["2027-03-29", "Velikonoční pondělí"], ["2026-04-06", "Velikonoční pondělí"], ["2028-04-14", "Velký pátek"], ["2027-12-24", "Štědrý den"]])
+    assert.strictEqual(L.svatek(iso), n, iso);
+  for (const iso of ["2027-01-02", "2027-03-28", "2027-12-31"]) assert.strictEqual(L.svatek(iso), null, iso);
+  const obchod = { otevreno: { pá: [["8:00", "18:00"]] } }, novyRok = L.praha(new Date("2027-01-01T10:00:00+01:00"));
+  assert.strictEqual(L.otevrenoTed(obchod, novyRok), null, "pátek 8–18, ale je svátek: nevíme");
+  assert.strictEqual(L.otevrenoTed({ ...obchod, vyjimky: [{ od: "2027-01-01", do: "2027-01-01", otevreno: [["9:00", "12:00"]] }] }, novyRok), true, "potvrzená sváteční doba platí");
+  assert.strictEqual(L.otevrenoTed(obchod, L.praha(new Date("2027-01-08T10:00:00+01:00"))), true, "další pátek zase běžný rozvrh");
+  assert.deepStrictEqual(L.svatkyBezVyjimky(obchod, "2026-12-31", 14), [{ iso: "2027-01-01", nazev: "Nový rok" }]);
+  assert.deepStrictEqual(L.svatkyBezVyjimky({ otevreno: null }, "2026-12-31", 14), [], "bez rozvrhu není co upřesňovat");
+});
+
 test("aplikace: jméno L patří mapě (Leaflet), logika se jmenuje LG", () => {
   // 30. 12. 2026 přestala fungovat mapa, protože `const L` v aplikaci překrylo knihovnu Leaflet
   const html = fs.readFileSync(path.join(__dirname, "..", "docs", "index.html"), "utf8");

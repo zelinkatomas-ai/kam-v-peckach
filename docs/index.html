@@ -365,12 +365,14 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
     const vyj = (p.vyjimky||[]).filter(v => v.do >= t.iso && v.od <= LG.plusDny(t.iso, 14))
       .map(v => `<div class="vyj"><strong>${vyjObdobi(v)}: ${esc(vyjStav(v))}.</strong> ${esc(v.text||"")}<small>${vyjZdroj(v)}</small></div>`).join("");
     if(!h) return vyj;
+    const sv = LG.svatkyBezVyjimky(p, t.iso, 14);
+    const svH = sv.length ? `<div class="vyj"><strong>${sv.map(s => `${dm(s.iso)} (${esc(s.nazev)})`).join(", ")}:</strong> na svátek nemáme otevírací dobu potvrzenou, běžný rozvrh platit nemusí.</div>` : "";
     const today = t.den;
     const rows = ["po","út","st","čt","pá","so","ne"].filter(d=>h[d]!==undefined).map(d => {
       const v = (h[d]||[]).length ? h[d].map(s=>s.join("–")).join(", ") : "zavřeno";
       return `<tr class="${d===today?"today":""}"><td>${d}</td><td>${esc(v)}</td></tr>`;
     }).join("");
-    return vyj + `<div class="hours"><table>${rows}</table>${h.pozn?`<div class="desc">${esc(h.pozn)}</div>`:""}</div>`;
+    return vyj + svH + `<div class="hours"><table>${rows}</table>${h.pozn?`<div class="desc">${esc(h.pozn)}</div>`:""}</div>`;
   }
   const uMista = p => { const t = today(), v = AK.filter(a => a.podnik === p.id && !a.zruseno && (a.konec||a.zacatek).slice(0,10) >= t).slice(0,3); return v.length ? `<p class="desc"><strong>Nejbližší akce:</strong> ${v.map(a => `<a href="/?akce#a${esc(a.id)}">${dm(a.zacatek)} ${esc(a.nazev)}</a>`).join(", ")}</p>` : ""; };
   function card(p){
@@ -413,7 +415,7 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
   function render(){
     const list = filtered(), q = dotaz(state.q), sk = new Map(q ? list.map(p => [p, LG.skorePodniku(p, q)]) : []);
     list.sort((a,b) => state.sort==="ulice" ? (streetOf(a.adresa).localeCompare(streetOf(b.adresa),"cs") || a.nazev.localeCompare(b.nazev,"cs")) : ((sk.get(b)||0) - (sk.get(a)||0) || a.nazev.localeCompare(b.nazev,"cs")));
-    $("#count").textContent = list.length===P.length ? `${P.length} záznamů` : `${list.length} z ${P.length} záznamů`;
+    $("#count").textContent = (list.length===P.length ? `${P.length} záznamů` : `${list.length} z ${P.length} záznamů`) + (state.open && LG.svatek(today()) ? " · dnes je svátek, jen místa s potvrzenou sváteční dobou" : "");
     const el = $("#list");
     if(!list.length){ el.innerHTML = `<div class="empty">Nic se nenašlo. Zkuste kratší dotaz nebo jinou kategorii.</div>`; return; }
     if(state.kat){ el.innerHTML = `<div class="grid">${list.map(card).join("")}</div>`; return; }
@@ -657,7 +659,7 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
     // kroužky podle dne: odkazy na filtr stránky /krouzky/, jen dny, kdy se něco koná
     const dnesD = DAYN[new Date(t+"T12:00").getDay()].slice(0,2), celyDen = d => DAYN.find(n => n.startsWith(d)), kolikK = d => KR.filter(k => k.terminy.some(x => x.dny.includes(d))).length, kr = n => n + (n === 1 ? " kroužek" : n < 5 ? " kroužky" : " kroužků");
     const hDny = KR.length ? `<div class="cal dny"><span>Kroužky a sport podle dne:</span>${"po út st čt pá so ne".split(" ").filter(kolikK).map(d => `<a href="/krouzky/?den=${LG.norm(d)}#po-dnech" aria-label="Kroužky a sport: ${d===dnesD ? "dnes, " : ""}${celyDen(d)}, ${kr(kolikK(d))}"${d===dnesD ? ` aria-current="date"` : ""}>${d===dnesD ? "dnes" : d}<small>${kolikK(d)}</small></a>`).join("")}</div>` : "";
-    const hTyden = (`<section class="prak" id="tyden"><h2 class="group-h sdatem">Dnes v Pečkách <span>${esc(fmtCz(t))}</span></h2>
+    const hTyden = (`<section class="prak" id="tyden"><h2 class="group-h sdatem">Dnes v Pečkách <span>${esc(fmtCz(t))}</span></h2>${LG.svatek(t) ? `<p class="desc" style="margin:0 0 8px">Dnes je svátek (${esc(LG.svatek(t))}). Stav „otevřeno“ ukazujeme jen u míst, která sváteční dobu zveřejnila.</p>` : ""}
       ${rPecky.length ? nejvys(rPecky, 5) : `<div class="empty" style="padding:16px 0">V Pečkách na příštích sedm dní žádnou akci nemáme.</div>`}
       ${U.potom && !U.tyden.length ? `<p class="desc" style="margin:10px 0 0">Další akce v Pečkách: ${esc(dm(U.potom.zacatek))} <a href="/?akce#a${esc(U.potom.id)}">${esc(U.potom.nazev)}</a></p>` : ""}
       ${U.okoli.length ? `<h2 class="group-h" style="margin-top:26px">Dnes kousek za Pečkami</h2>${nejvys(U.okoli.map(radek), 5)}` : ""}

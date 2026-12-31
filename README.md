@@ -60,6 +60,7 @@ Statický web bez serveru. Celý veřejný web je složka `docs/` (`index.html`,
   před rozvrhem (D-026). Příklad:
   `"vyjimky": [{"od": "2026-12-23", "do": "2027-01-03", "otevreno": [], "text": "…", "zdroj": "pececko.cz", "zdrojUrl": "https://…", "zkontrolovano": "2026-12-30"}]`.
   `otevreno: []` znamená zavřeno, jinak časy jako v rozvrhu (`[["8:00","11:00"]]`). Prošlé výjimky se nezobrazují.
+  O svátku se rozvrh nepoužije: kdo nemá na ten den výjimku, nemá stav „otevřeno“ ani „zavřeno“ (D-037).
 - `rucne: true`: záznam se při novém importu z pecky.cz nepřepíše. Pole `otevreno`, `poznamka`, `zkontrolovano` a `aktualne` se zachovají vždy.
 - Nové záznamy z jiných zdrojů dávejte `id` s jiným prefixem než `pecky-` (třeba `fb-kadernictvi-tesoro`).
 - `kontaktEmail` v hlavičce souboru: adresa, kam chodí „Nahlásit změnu“ a „Přidat podnik“. Prázdná = odkazy se nezobrazí.

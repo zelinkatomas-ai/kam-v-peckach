@@ -83,10 +83,25 @@
   const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + (m || 0); };
   // Potvrzená výjimka (svátky, dovolená) má přednost před týdenním rozvrhem.
   const vyjimka = (p, iso) => (p.vyjimky || []).find(v => v.od <= iso && iso <= v.do) || null;
+  // Dny pracovního klidu podle zákona č. 245/2000 Sb.: pevná data, Velký pátek a Velikonoční pondělí.
+  const SVATKY = { "01-01": "Nový rok", "05-01": "Svátek práce", "05-08": "Den vítězství", "07-05": "Den Cyrila a Metoděje", "07-06": "Den upálení mistra Jana Husa", "09-28": "Den české státnosti",
+    "10-28": "Den vzniku samostatného československého státu", "11-17": "Den boje za svobodu a demokracii", "12-24": "Štědrý den", "12-25": "1. svátek vánoční", "12-26": "2. svátek vánoční" };
+  function svatek(iso) {
+    if (SVATKY[iso.slice(5)]) return SVATKY[iso.slice(5)];
+    // velikonoční neděle v gregoriánském kalendáři (Meeus, Jones, Butcher)
+    const y = +iso.slice(0, 4), F = Math.floor, a = y % 19, b = F(y / 100), c = y % 100, g = F((b - F((b + 8) / 25) + 1) / 3),
+      h = (19 * a + b - F(b / 4) - g + 15) % 30, l = (32 + 2 * (b % 4) + 2 * F(c / 4) - h - c % 4) % 7, m = F((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114;
+    const ned = `${y}-${String(F(n / 31)).padStart(2, "0")}-${String(n % 31 + 1).padStart(2, "0")}`;
+    return iso === plusDny(ned, -2) ? "Velký pátek" : iso === plusDny(ned, 1) ? "Velikonoční pondělí" : null;
+  }
+  // Svátky ode dneška do `dni` dnů, na které místo s rozvrhem nemá potvrzenou výjimku.
+  const svatkyBezVyjimky = (p, iso, dni) => !p.otevreno ? [] : Array.from({ length: dni + 1 }, (_, i) => plusDny(iso, i))
+    .filter(d => svatek(d) && !vyjimka(p, d)).map(d => ({ iso: d, nazev: svatek(d) }));
   // Dnešní časy: pole rozsahů, [] = zavřeno, null = nevíme.
   function dnesOtevreno(p, t) {
     const v = vyjimka(p, t.iso);
     if (v) return v.otevreno || [];
+    if (svatek(t.iso)) return null;   // o svátku týdenní rozvrh neplatí, dokud sváteční dobu nepotvrdí výjimka
     return p.otevreno ? (p.otevreno[t.den] || []) : null;
   }
   function otevrenoTed(p, t) {
@@ -113,6 +128,6 @@
     return { dnes: m.filter(a => den(a) <= iso), tyden: m.filter(a => den(a) > iso && den(a) <= lim),
       potom: m.find(a => den(a) > lim && !a.zruseno) || null, okoli: v.filter(a => !mistni(a) && den(a) <= iso) };
   }
-  const L = { norm, dotaz, shoda, skorePodniku, mistni, hledej, praha, plusDny, toMin, vyjimka, dnesOtevreno, otevrenoTed, stavOznameni, uvod };
+  const L = { norm, dotaz, shoda, skorePodniku, mistni, hledej, praha, plusDny, toMin, vyjimka, svatek, svatkyBezVyjimky, dnesOtevreno, otevrenoTed, stavOznameni, uvod };
   if (typeof module !== "undefined") module.exports = L; else root.PECKY_LOGIKA = L;
 })(this);
