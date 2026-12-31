@@ -97,9 +97,9 @@ aktivní živnost, takže v katalogu zůstávají; řešily se jen odkazy.
   2026 prodloužená do 23. 11. 2027 a má poštovní záznamy. Podle pravidla výše zůstává a zkontroluje se znovu.
 - Filip Korec: beze změny. Web vrací chybu 404, doména je jeho a registrovaná do 28. 9. 2027. Doména nemá poštovní
   záznam, takže e-mail reality@filipkorec.cz možná nefunguje; neověřovalo se to.
-- Asian WOK: beze změny. Bistro v OC podle ocpecky.cz existuje (otevírací doba souhlasí), odkaz vede na web
-  sítě Asian Wok, která pobočku v Pečkách ani telefon z katalogu neuvádí. Jestli bistro k síti patří, z webu
-  poznat nejde.
+- Asian WOK: odkaz odstraněn (rozhodl Tomáš 31. 12. 2026). Bistro v OC podle ocpecky.cz existuje (otevírací
+  doba souhlasí), odkaz převzatý z Firmy.cz ale vedl na web sítě Asian Wok, která pobočku v Pečkách ani telefon
+  z katalogu neuvádí. Jestli bistro k síti patří, z webu poznat nejde.
 ARES slouží jen k ověření existence firmy, údaje se z něj do katalogu nepřebírají.
 
 ## D-031 · 2026-12-30 · Kroužky a sport podle rozvrhů, které oddíly samy zveřejnily

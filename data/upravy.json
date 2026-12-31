@@ -958,5 +958,9 @@
   "web": "https://www.zasilkovna.cz/pobocky/pecky-tr-jana-svermy-1258",
   "adresa": "Tř. Jana Švermy 1258, Pečky",
   "_duvod": "31. 12. 2026: stará stránka výdejního místa u Zásilkovny neexistuje. V seznamu výdejních míst na zasilkovna.cz je box veden jako Z-BOX Pečky, Tř. Jana Švermy 1258; odkaz a číslo popisné jsou odtud."
+ },
+ "oc-asian-wok": {
+  "web": "",
+  "_duvod": "31. 12. 2026: odkaz asianwok.cz (převzatý z Firmy.cz) vede na web sítě Asian Wok, která pobočku v Pečkách ani telefon z katalogu neuvádí; jestli bistro k síti patří, z webu poznat nejde. Odstraněn odkaz, ostatní údaje beze změny."
  }
 }
