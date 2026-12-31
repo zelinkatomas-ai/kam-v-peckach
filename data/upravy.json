@@ -1288,5 +1288,55 @@
    }
   ],
   "_duvod": "Úvodní stránka krbykurka.cz (31. 12. 2026): „Ve dnech 21.12. - 3.1. 2027 bude naše prodejna z důvodu dovolené UZAVŘENA“. Běžná otevírací doba na téže stránce se shoduje s katalogem."
+ },
+ "firmy-13107284": {
+  "web": "https://www.relay.cz/prodejny/pecky",
+  "otevreno": {
+   "po": [
+    [
+     "5:00",
+     "18:00"
+    ]
+   ],
+   "út": [
+    [
+     "5:00",
+     "18:00"
+    ]
+   ],
+   "st": [
+    [
+     "5:00",
+     "18:00"
+    ]
+   ],
+   "čt": [
+    [
+     "5:00",
+     "18:00"
+    ]
+   ],
+   "pá": [
+    [
+     "5:00",
+     "18:00"
+    ]
+   ],
+   "so": [
+    [
+     "6:30",
+     "13:00"
+    ]
+   ],
+   "ne": []
+  },
+  "zdroj": "relay.cz; Firmy.cz",
+  "zkontrolovano": "2026-12-31",
+  "_duvod": "Stránka prodejny Pečky vlakové nádraží na relay.cz (31. 12. 2026): pondělí až pátek 05.00–18.00, sobota 06.30–13.00, neděle zavřeno; Firmy.cz mělo všední dny od 4:30, platí vlastní web (D-028). Telefon se shoduje. Adresu uvádí J. A. Komenského 120, katalog podle Firmy.cz 102; neměněno, není čím rozhodnout. Sváteční dobu stránka neuvádí."
+ },
+ "firmy-13468514": {
+  "zdroj": "ceproas.cz; Firmy.cz",
+  "zkontrolovano": "2026-12-31",
+  "_duvod": "Seznam čerpacích stanic na ceproas.cz (31. 12. 2026): Pečky, Chvalovická 1041, po–pá 05:30–21:00, so–ne 06:00–21:00, telefon se shoduje. Sváteční dobu neuvádí."
  }
 }

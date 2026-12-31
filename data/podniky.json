@@ -2164,8 +2164,8 @@
     "Čerpací stanice"
    ],
    "firmyUrl": "https://www.firmy.cz/detail/13468514-eurooil-pecky.html",
-   "zdroj": "Firmy.cz",
-   "zkontrolovano": "2026-09-13"
+   "zdroj": "ceproas.cz; Firmy.cz",
+   "zkontrolovano": "2026-12-31"
   },
   {
    "id": "firmy-741415",
@@ -7736,38 +7736,38 @@
     "739 542 302"
    ],
    "email": "info@lagardere-tr.cz",
-   "web": "https://www.relay.cz",
+   "web": "https://www.relay.cz/prodejny/pecky",
    "kontakt": "",
    "ico": "",
    "popis": "Provoz trafiky. Prodej tiskovin a tabákových výrobků.",
    "otevreno": {
     "po": [
      [
-      "4:30",
+      "5:00",
       "18:00"
      ]
     ],
     "út": [
      [
-      "4:30",
+      "5:00",
       "18:00"
      ]
     ],
     "st": [
      [
-      "4:30",
+      "5:00",
       "18:00"
      ]
     ],
     "čt": [
      [
-      "4:30",
+      "5:00",
       "18:00"
      ]
     ],
     "pá": [
      [
-      "4:30",
+      "5:00",
       "18:00"
      ]
     ],
@@ -7787,8 +7787,8 @@
     "Trafiky a prodej tiskovin"
    ],
    "firmyUrl": "https://www.firmy.cz/detail/13107284-relay-pecky.html",
-   "zdroj": "Firmy.cz",
-   "zkontrolovano": "2026-09-13"
+   "zdroj": "relay.cz; Firmy.cz",
+   "zkontrolovano": "2026-12-31"
   },
   {
    "id": "firmy-485563",

@@ -222,7 +222,9 @@ staženo a přečteno týž den: 31. 12. a 1. 1. zavřeno, zapsáno jako výjimk
 Pečecké služby mají kancelář zavřenou 28. až 31. 12., výjimka by platila jen pár hodin. Weby Lékárny na
 náměstí, Pizzy Maximo, veterinární ordinace MVDr. Svobodové, Řeznictví Rabbit, Diana Fish, AB drogerie, Půjčovny
 Pečky, Zahradnictví Skolilová, Siňority, Krby Turyna, Křížova mlýna a Elektroservisu Dvořáček o Novém roce nic
-neuvádějí. Web OC Pečky sváteční dobu centra nemá.
+neuvádějí. Web OC Pečky sváteční dobu centra nemá. RELAY má na stránce pečecké prodejny všední dny od 5:00 (Firmy.cz
+4:30), opraveno; číslo popisné se liší (120 proti 102) a zůstává podle Firmy.cz. EuroOil je potvrzen beze změny.
+Sváteční dobu neuvádí ani jeden. Česká spořitelna má pobočky jen ve vyhledávači, který se bez skriptů nenačte.
 **Ověření:** rozdíl `data/podniky.json` před a po: 10 záznamů, žádný nepřibyl ani neubyl; náhled karet lékaře a pošty.
 
 ## D-027 · 2026-12-30 · Ruční akce a úpravy ve vlastním souboru; tipy přes stávající formulář
