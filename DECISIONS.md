@@ -257,7 +257,8 @@ podle jeho webu Dobřichov 177, čp. ověřeno v RÚIAN), Vše pro školy a kanc
 hlavní web téže firmy uvádí 7:30, ten platí pro záznam Kenast) a Masáže Pohodička (Po–Pá 19:00–21:00, živnost
 podle ARES trvá). Nezapsáno: Vzdělávací centrum Pečecka a ZUŠ (úřední hodiny kanceláře a podatelny; karta by
 ukazovala „zavřeno“ v době, kdy běží kroužky a výuka). Účetnictví Piknerovi zůstává beze změny, dokud adresu
-v Dobřichově nepotvrdí ARES, který 31. 12. neodpovídal. MANVER má podle vlastního webu sídlo i provozovnu v Kolíně.
+v Dobřichově nepotvrdí ARES, který 31. 12. neodpovídal. MANVER má podle vlastního webu i ARES sídlo a provozovnu v Kolíně (Klejnarská 92), záznam je proto se souhlasem
+Tomáše skrytý (`skryt` v `data/upravy.json`, zdrojová data zůstávají).
 **Ověření:** rozdíl `data/podniky.json` před a po: 10 záznamů, žádný nepřibyl ani neubyl; náhled karet lékaře a pošty.
 
 ## D-027 · 2026-12-30 · Ruční akce a úpravy ve vlastním souboru; tipy přes stávající formulář

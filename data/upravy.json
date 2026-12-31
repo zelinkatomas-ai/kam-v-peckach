@@ -363,7 +363,9 @@
   "podkategorie": [
    "Výroba a průmysl"
   ],
-  "kategorie": "Firmy a výroba"
+  "kategorie": "Firmy a výroba",
+  "skryt": true,
+  "_duvod": "Firma už v Pečkách není: vlastní web (manver.cz/kontakt.html) i ARES uvádějí sídlo a provozovnu Klejnarská 92, Kolín IV. Adresu Chvalovická 693 měl jen katalog firem města. Čteno 31. 12. 2026, skryto se souhlasem Tomáše."
  },
  "pecky-6512": {
   "nazev": "Elektroinstalace Koníček",
