@@ -108,7 +108,73 @@
  "pecky-6500": {
   "podkategorie": [
    "Počítače, internet a IT"
-  ]
+  ],
+  "otevreno": {
+   "po": [
+    [
+     "7:30",
+     "12:00"
+    ],
+    [
+     "12:30",
+     "16:00"
+    ]
+   ],
+   "út": [
+    [
+     "7:30",
+     "12:00"
+    ],
+    [
+     "12:30",
+     "16:00"
+    ]
+   ],
+   "st": [
+    [
+     "7:30",
+     "12:00"
+    ],
+    [
+     "12:30",
+     "16:00"
+    ]
+   ],
+   "čt": [
+    [
+     "7:30",
+     "12:00"
+    ],
+    [
+     "12:30",
+     "16:00"
+    ]
+   ],
+   "pá": [
+    [
+     "7:30",
+     "12:00"
+    ],
+    [
+     "12:30",
+     "16:00"
+    ]
+   ]
+  },
+  "vyjimky": [
+   {
+    "od": "2026-12-22",
+    "do": "2027-01-03",
+    "otevreno": [],
+    "text": "Otevírá znovu v pondělí 4. 1. 2027.",
+    "zdroj": "kkcomp.cz",
+    "zdrojUrl": "https://www.kkcomp.cz/kontakt",
+    "zkontrolovano": "2026-12-31"
+   }
+  ],
+  "zdroj": "kkcomp.cz; katalog firem pecky.cz; Firmy.cz",
+  "zkontrolovano": "2026-12-31",
+  "_duvod": "„Otevírací doba: Po - Pá: 7:30-12:00 12:30-16:00 hod.“, prodejna Chvalovická 1076. Aktualita: „od 22. 12. 2026 do 31. 12. 2026 máme zavřeno. Budeme se na vás těšit od 4. 1. 2027“. Zdroj: https://www.kkcomp.cz/kontakt, čteno 31. 12. 2026."
  },
  "pecky-6501": {
   "kategorie": "Služby",
@@ -142,7 +208,46 @@
  "pecky-6505": {
   "podkategorie": [
    "Zemědělství a chovatelské potřeby"
-  ]
+  ],
+  "otevreno": {
+   "po": [
+    [
+     "7:30",
+     "15:30"
+    ]
+   ],
+   "út": [
+    [
+     "7:30",
+     "15:30"
+    ]
+   ],
+   "st": [
+    [
+     "7:30",
+     "15:30"
+    ]
+   ],
+   "čt": [
+    [
+     "7:30",
+     "15:30"
+    ]
+   ],
+   "pá": [
+    [
+     "7:30",
+     "15:30"
+    ]
+   ],
+   "so": [],
+   "ne": [],
+   "pozn": "O víkendu po domluvě."
+  },
+  "adresa": "Ke Hřišti 1, Velké Chvalovice, Pečky",
+  "zdroj": "bartakmf.cz; katalog firem pecky.cz; Firmy.cz",
+  "zkontrolovano": "2026-12-31",
+  "_duvod": "„Pondělí–pátek 7:30–15:30, Sobota–neděle zavřeno, po domluvě“, adresa Ke Hřišti 1, Velké Chvalovice. Zdroj: https://www.bartakmf.cz/kontakt/, čteno 31. 12. 2026."
  },
  "pecky-6506": {
   "podkategorie": [
@@ -153,12 +258,95 @@
   "podkategorie": [
    "Výroba a průmysl"
   ],
-  "kategorie": "Firmy a výroba"
+  "kategorie": "Firmy a výroba",
+  "otevreno": {
+   "po": [
+    [
+     "6:30",
+     "14:00"
+    ]
+   ],
+   "út": [
+    [
+     "6:30",
+     "14:00"
+    ]
+   ],
+   "st": [
+    [
+     "6:30",
+     "14:00"
+    ]
+   ],
+   "čt": [
+    [
+     "6:30",
+     "14:00"
+    ]
+   ],
+   "pá": [
+    [
+     "6:30",
+     "14:00"
+    ]
+   ],
+   "so": [],
+   "ne": []
+  },
+  "vyjimky": [
+   {
+    "od": "2027-01-01",
+    "do": "2027-01-01",
+    "otevreno": [],
+    "text": "Web firmy uvádí: svátky zavřeno.",
+    "zdroj": "bertrams.cz",
+    "zdrojUrl": "https://bertrams.cz/kontakt/",
+    "zkontrolovano": "2026-12-31"
+   }
+  ],
+  "zdroj": "bertrams.cz; katalog firem pecky.cz; Firmy.cz",
+  "zkontrolovano": "2026-12-31",
+  "_duvod": "„Po–Pá 6:30 – 14:00, So: zavřeno, Ne: zavřeno, Svátky zavřeno“. Zdroj: https://bertrams.cz/kontakt/, čteno 31. 12. 2026."
  },
  "pecky-6508": {
   "podkategorie": [
    "Kancelář a nábytek"
-  ]
+  ],
+  "otevreno": {
+   "po": [
+    [
+     "7:30",
+     "16:00"
+    ]
+   ],
+   "út": [
+    [
+     "7:30",
+     "16:00"
+    ]
+   ],
+   "st": [
+    [
+     "7:30",
+     "16:00"
+    ]
+   ],
+   "čt": [
+    [
+     "7:30",
+     "16:00"
+    ]
+   ],
+   "pá": [
+    [
+     "7:30",
+     "16:00"
+    ]
+   ]
+  },
+  "zdroj": "kenast.cz; katalog firem pecky.cz; Firmy.cz",
+  "zkontrolovano": "2026-12-31",
+  "_duvod": "„Otevírací doba: PO – PÁ 7:30 – 16:00“, adresa J. A. Komenského 258 se shoduje. Zdroj: https://kenast.cz/kontakt/, čteno 31. 12. 2026."
  },
  "pecky-6509": {
   "podkategorie": [
@@ -228,7 +416,42 @@
  "pecky-6519": {
   "podkategorie": [
    "Řemesla a stavebnictví"
-  ]
+  ],
+  "otevreno": {
+   "po": [
+    [
+     "8:00",
+     "16:00"
+    ]
+   ],
+   "út": [
+    [
+     "8:00",
+     "16:00"
+    ]
+   ],
+   "st": [
+    [
+     "8:00",
+     "16:00"
+    ]
+   ],
+   "čt": [
+    [
+     "8:00",
+     "16:00"
+    ]
+   ],
+   "pá": [
+    [
+     "8:00",
+     "16:00"
+    ]
+   ]
+  },
+  "zdroj": "vasetruhlarna.com; katalog firem pecky.cz; Firmy.cz",
+  "zkontrolovano": "2026-12-31",
+  "_duvod": "„Otevírací doba: Po-pá 8:00 - 16:00“, adresa Žerotínova 281 se shoduje. Zdroj: https://www.vasetruhlarna.com/kontakty/, čteno 31. 12. 2026."
  },
  "pecky-6520": {
   "nazev": "Ing. František Rulík – projekce staveb",
@@ -359,7 +582,53 @@
   "podkategorie": [
    "Počítače, internet a IT"
   ],
-  "popis": "Internet, televize, telefon."
+  "popis": "Internet, televize, telefon.",
+  "otevreno": {
+   "po": [
+    [
+     "8:00",
+     "16:00"
+    ]
+   ],
+   "út": [
+    [
+     "8:00",
+     "16:00"
+    ]
+   ],
+   "st": [
+    [
+     "8:00",
+     "16:00"
+    ]
+   ],
+   "čt": [
+    [
+     "8:00",
+     "16:00"
+    ]
+   ],
+   "pá": [
+    [
+     "8:00",
+     "16:00"
+    ]
+   ]
+  },
+  "vyjimky": [
+   {
+    "od": "2026-12-22",
+    "do": "2027-01-03",
+    "otevreno": [],
+    "text": "V případě potřeby volejte 313 105 555.",
+    "zdroj": "jirivana.net",
+    "zdrojUrl": "https://www.jirivana.net/kontakt",
+    "zkontrolovano": "2026-12-31"
+   }
+  ],
+  "zdroj": "jirivana.net; katalog firem pecky.cz; Firmy.cz",
+  "zkontrolovano": "2026-12-31",
+  "_duvod": "Provozovna Tř. 5. května 357: „Otevírací doba: Po - Pá 8:00 - 16:00“. „Vánoční otevírací doba: 22. 12. 2026 - 3. 1. 2027 ZAVŘENO, v případě potřeby volejte tel.: 313 105 555“. Zdroj: https://www.jirivana.net/kontakt, čteno 31. 12. 2026."
  },
  "pecky-6489": {
   "kategorie": "Město a instituce",
@@ -1539,5 +1808,215 @@
   "zdroj": "e-shop provozovatele; Firmy.cz",
   "zkontrolovano": "2026-12-31",
   "_duvod": "E-shop na adrese v poli web: „Provozní doba: Po - Pá od 8:00h - 17:00h, So - od 8:00h - 11:00h“, shoda s katalogem. Čteno 31. 12. 2026."
+ },
+ "firmy-13977153": {
+  "otevreno": {
+   "po": [
+    [
+     "11:00",
+     "14:30"
+    ],
+    [
+     "15:00",
+     "18:30"
+    ]
+   ],
+   "út": [
+    [
+     "11:00",
+     "14:30"
+    ],
+    [
+     "15:00",
+     "18:30"
+    ]
+   ],
+   "st": [
+    [
+     "11:00",
+     "14:30"
+    ],
+    [
+     "15:00",
+     "18:30"
+    ]
+   ],
+   "čt": [
+    [
+     "11:00",
+     "14:30"
+    ],
+    [
+     "15:00",
+     "18:30"
+    ]
+   ],
+   "pá": [
+    [
+     "11:00",
+     "14:30"
+    ],
+    [
+     "15:00",
+     "18:30"
+    ]
+   ],
+   "so": [],
+   "ne": []
+  },
+  "vyjimky": [
+   {
+    "od": "2027-01-01",
+    "do": "2027-01-03",
+    "otevreno": [],
+    "text": "",
+    "zdroj": "hrochoviny.cz",
+    "zdrojUrl": "https://hrochoviny.cz/pages/oteviraci-doba",
+    "zkontrolovano": "2026-12-31"
+   },
+   {
+    "od": "2027-01-09",
+    "do": "2027-01-11",
+    "otevreno": [],
+    "text": "V lednu má prodejna otevřeno jen v některé dny.",
+    "zdroj": "hrochoviny.cz",
+    "zdrojUrl": "https://hrochoviny.cz/pages/oteviraci-doba",
+    "zkontrolovano": "2026-12-31"
+   },
+   {
+    "od": "2027-01-15",
+    "do": "2027-01-18",
+    "otevreno": [],
+    "text": "V lednu má prodejna otevřeno jen v některé dny.",
+    "zdroj": "hrochoviny.cz",
+    "zdrojUrl": "https://hrochoviny.cz/pages/oteviraci-doba",
+    "zkontrolovano": "2026-12-31"
+   },
+   {
+    "od": "2027-01-23",
+    "do": "2027-01-26",
+    "otevreno": [],
+    "text": "V lednu má prodejna otevřeno jen v některé dny.",
+    "zdroj": "hrochoviny.cz",
+    "zdrojUrl": "https://hrochoviny.cz/pages/oteviraci-doba",
+    "zkontrolovano": "2026-12-31"
+   }
+  ],
+  "zdroj": "hrochoviny.cz; Firmy.cz",
+  "zkontrolovano": "2026-12-31",
+  "_duvod": "Běžný týden pondělí až pátek 11:00–14:30 · 15:00–18:30, sobota a neděle zavřeno. „V lednu máme otevřeno jen v některé dny“: zavřeno 1.–3. 1., 9.–11. 1., 15.–18. 1., 23.–26. 1., 30.–31. 1., ostatní dny otevřeno. Zdroj: https://hrochoviny.cz/pages/oteviraci-doba, čteno 31. 12. 2026."
+ },
+ "firmy-2129240": {
+  "otevreno": {
+   "po": [
+    [
+     "8:00",
+     "12:00"
+    ],
+    [
+     "13:00",
+     "16:00"
+    ]
+   ],
+   "út": [
+    [
+     "8:00",
+     "12:00"
+    ],
+    [
+     "13:00",
+     "16:00"
+    ]
+   ],
+   "st": [],
+   "čt": [
+    [
+     "8:00",
+     "12:00"
+    ],
+    [
+     "13:00",
+     "16:00"
+    ]
+   ],
+   "pá": [
+    [
+     "8:00",
+     "12:00"
+    ],
+    [
+     "13:00",
+     "16:00"
+    ]
+   ],
+   "so": [],
+   "ne": []
+  },
+  "zdroj": "nykos.cz; Firmy.cz",
+  "zkontrolovano": "2026-12-31",
+  "_duvod": "„Pondělí – Úterý 8:00 – 12:00 13:00 – 16:00, Středa zavřeno, Čtvrtek – Pátek 8:00 – 12:00 13:00 – 16:00, Sobota zavřeno, Neděle zavřeno“, prodejna Fügnerova 1158. Zdroj: https://www.nykos.cz/, čteno 31. 12. 2026."
+ },
+ "firmy-12980136": {
+  "otevreno": {
+   "pá": [
+    [
+     "9:00",
+     "17:00"
+    ]
+   ],
+   "pozn": "Jiný den po domluvě."
+  },
+  "vyjimky": [
+   {
+    "od": "2026-12-19",
+    "do": "2027-01-07",
+    "otevreno": [],
+    "text": "Prodejní sklad otevře znovu v pátek 8. 1. 2027.",
+    "zdroj": "keramickecentrum.cz",
+    "zdrojUrl": "https://www.keramickecentrum.cz/kontakt",
+    "zkontrolovano": "2026-12-31"
+   }
+  ],
+  "zdroj": "keramickecentrum.cz; Firmy.cz",
+  "zkontrolovano": "2026-12-31",
+  "_duvod": "„Prodejní sklad Pečky, Sportovní 1029, otevřeno Pátek 9.00 - 17.00 (jiný den po domluvě)“. Vánoční doba: „PRODEJNÍ SKLAD PEČKY: 18.12. - OTEVŘENO, OTEVŘENO AŽ 8.1.2027“. Zdroj: https://www.keramickecentrum.cz/kontakt, čteno 31. 12. 2026."
+ },
+ "firmy-13249553": {
+  "otevreno": {
+   "po": [
+    [
+     "8:00",
+     "16:00"
+    ]
+   ],
+   "út": [
+    [
+     "8:00",
+     "16:00"
+    ]
+   ],
+   "st": [
+    [
+     "8:00",
+     "16:00"
+    ]
+   ],
+   "čt": [
+    [
+     "8:00",
+     "16:00"
+    ]
+   ],
+   "pá": [
+    [
+     "8:00",
+     "16:00"
+    ]
+   ],
+   "pozn": "Nebo dle dohody."
+  },
+  "zdroj": "vasizamecnici.cz; Firmy.cz",
+  "zkontrolovano": "2026-12-31",
+  "_duvod": "„OTEVÍRACÍ DOBA Po - Pá: 08:00 - 16:00 hod. / dle dohody“, provozovna Žerotínova 281 se shoduje. Zdroj: https://www.vasizamecnici.cz/kontakt, čteno 31. 12. 2026."
  }
 }

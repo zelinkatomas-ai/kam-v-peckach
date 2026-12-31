@@ -483,7 +483,7 @@
    "podkategorie": [
     "Zemědělství a chovatelské potřeby"
    ],
-   "adresa": "Velké Chvalovice, Pečky",
+   "adresa": "Ke Hřišti 1, Velké Chvalovice, Pečky",
    "psc": "289 11",
    "telefony": [
     "321 786 566",
@@ -494,13 +494,47 @@
    "kontakt": "Jana Pecháčková",
    "ico": "25104870",
    "popis": "Prodej a servis zemědělských strojů značek Massey Ferguson a Amazone.",
-   "otevreno": null,
+   "otevreno": {
+    "po": [
+     [
+      "7:30",
+      "15:30"
+     ]
+    ],
+    "út": [
+     [
+      "7:30",
+      "15:30"
+     ]
+    ],
+    "st": [
+     [
+      "7:30",
+      "15:30"
+     ]
+    ],
+    "čt": [
+     [
+      "7:30",
+      "15:30"
+     ]
+    ],
+    "pá": [
+     [
+      "7:30",
+      "15:30"
+     ]
+    ],
+    "so": [],
+    "ne": [],
+    "pozn": "O víkendu po domluvě."
+   },
    "gps": [
     50.098976,
     15.013962
    ],
-   "zdroj": "katalog firem pecky.cz; Firmy.cz",
-   "zkontrolovano": "2026-09-13",
+   "zdroj": "bartakmf.cz; katalog firem pecky.cz; Firmy.cz",
+   "zkontrolovano": "2026-12-31",
    "firmyUrl": "https://www.firmy.cz/detail/269486-bartak-mf-pecky.html",
    "slouceno": [
     "firmy-269486"
@@ -553,16 +587,60 @@
    "kontakt": "",
    "ico": "",
    "popis": "Výroba nerezových komínových systémů.",
-   "otevreno": null,
+   "otevreno": {
+    "po": [
+     [
+      "6:30",
+      "14:00"
+     ]
+    ],
+    "út": [
+     [
+      "6:30",
+      "14:00"
+     ]
+    ],
+    "st": [
+     [
+      "6:30",
+      "14:00"
+     ]
+    ],
+    "čt": [
+     [
+      "6:30",
+      "14:00"
+     ]
+    ],
+    "pá": [
+     [
+      "6:30",
+      "14:00"
+     ]
+    ],
+    "so": [],
+    "ne": []
+   },
    "gps": [
     50.087345,
     15.028785
    ],
-   "zdroj": "katalog firem pecky.cz; Firmy.cz",
-   "zkontrolovano": "2026-09-13",
+   "zdroj": "bertrams.cz; katalog firem pecky.cz; Firmy.cz",
+   "zkontrolovano": "2026-12-31",
    "firmyUrl": "https://www.firmy.cz/detail/160204-bertrams-pecky-spol-s-r-o-pecky.html",
    "slouceno": [
     "firmy-160204"
+   ],
+   "vyjimky": [
+    {
+     "od": "2027-01-01",
+     "do": "2027-01-01",
+     "otevreno": [],
+     "text": "Web firmy uvádí: svátky zavřeno.",
+     "zdroj": "bertrams.cz",
+     "zdrojUrl": "https://bertrams.cz/kontakt/",
+     "zkontrolovano": "2026-12-31"
+    }
    ]
   },
   {
@@ -1369,13 +1447,44 @@
    "kontakt": "David Kejda",
    "ico": "",
    "popis": "Truhlářská výroba.",
-   "otevreno": null,
+   "otevreno": {
+    "po": [
+     [
+      "8:00",
+      "16:00"
+     ]
+    ],
+    "út": [
+     [
+      "8:00",
+      "16:00"
+     ]
+    ],
+    "st": [
+     [
+      "8:00",
+      "16:00"
+     ]
+    ],
+    "čt": [
+     [
+      "8:00",
+      "16:00"
+     ]
+    ],
+    "pá": [
+     [
+      "8:00",
+      "16:00"
+     ]
+    ]
+   },
    "gps": [
     50.088027,
     15.024139
    ],
-   "zdroj": "katalog firem pecky.cz; Firmy.cz",
-   "zkontrolovano": "2026-09-13",
+   "zdroj": "vasetruhlarna.com; katalog firem pecky.cz; Firmy.cz",
+   "zkontrolovano": "2026-12-31",
    "firmyUrl": "https://www.firmy.cz/detail/12827517-david-kejda-vase-truhlarna-pecky.html",
    "slouceno": [
     "firmy-12827517"
@@ -2594,7 +2703,60 @@
    "kontakt": "",
    "ico": "",
    "popis": "Prémiové potraviny z Itálie, Španělska, Francie a mnohem více. Potraviny, které jinde nenajdete.",
-   "otevreno": null,
+   "otevreno": {
+    "po": [
+     [
+      "11:00",
+      "14:30"
+     ],
+     [
+      "15:00",
+      "18:30"
+     ]
+    ],
+    "út": [
+     [
+      "11:00",
+      "14:30"
+     ],
+     [
+      "15:00",
+      "18:30"
+     ]
+    ],
+    "st": [
+     [
+      "11:00",
+      "14:30"
+     ],
+     [
+      "15:00",
+      "18:30"
+     ]
+    ],
+    "čt": [
+     [
+      "11:00",
+      "14:30"
+     ],
+     [
+      "15:00",
+      "18:30"
+     ]
+    ],
+    "pá": [
+     [
+      "11:00",
+      "14:30"
+     ],
+     [
+      "15:00",
+      "18:30"
+     ]
+    ],
+    "so": [],
+    "ne": []
+   },
    "gps": [
     50.090089,
     15.028683
@@ -2603,8 +2765,46 @@
     "Prodej potravin"
    ],
    "firmyUrl": "https://www.firmy.cz/detail/13977153-hrochoviny-pecky.html",
-   "zdroj": "Firmy.cz",
-   "zkontrolovano": "2026-09-13"
+   "zdroj": "hrochoviny.cz; Firmy.cz",
+   "zkontrolovano": "2026-12-31",
+   "vyjimky": [
+    {
+     "od": "2027-01-01",
+     "do": "2027-01-03",
+     "otevreno": [],
+     "text": "",
+     "zdroj": "hrochoviny.cz",
+     "zdrojUrl": "https://hrochoviny.cz/pages/oteviraci-doba",
+     "zkontrolovano": "2026-12-31"
+    },
+    {
+     "od": "2027-01-09",
+     "do": "2027-01-11",
+     "otevreno": [],
+     "text": "V lednu má prodejna otevřeno jen v některé dny.",
+     "zdroj": "hrochoviny.cz",
+     "zdrojUrl": "https://hrochoviny.cz/pages/oteviraci-doba",
+     "zkontrolovano": "2026-12-31"
+    },
+    {
+     "od": "2027-01-15",
+     "do": "2027-01-18",
+     "otevreno": [],
+     "text": "V lednu má prodejna otevřeno jen v některé dny.",
+     "zdroj": "hrochoviny.cz",
+     "zdrojUrl": "https://hrochoviny.cz/pages/oteviraci-doba",
+     "zkontrolovano": "2026-12-31"
+    },
+    {
+     "od": "2027-01-23",
+     "do": "2027-01-26",
+     "otevreno": [],
+     "text": "V lednu má prodejna otevřeno jen v některé dny.",
+     "zdroj": "hrochoviny.cz",
+     "zdrojUrl": "https://hrochoviny.cz/pages/oteviraci-doba",
+     "zkontrolovano": "2026-12-31"
+    }
+   ]
   },
   {
    "id": "firmy-622336",
@@ -2734,16 +2934,78 @@
    "kontakt": "Ing.Karel Krištoufek",
    "ico": "66766621",
    "popis": "Prodej a servis výpočetní techniky.",
-   "otevreno": null,
+   "otevreno": {
+    "po": [
+     [
+      "7:30",
+      "12:00"
+     ],
+     [
+      "12:30",
+      "16:00"
+     ]
+    ],
+    "út": [
+     [
+      "7:30",
+      "12:00"
+     ],
+     [
+      "12:30",
+      "16:00"
+     ]
+    ],
+    "st": [
+     [
+      "7:30",
+      "12:00"
+     ],
+     [
+      "12:30",
+      "16:00"
+     ]
+    ],
+    "čt": [
+     [
+      "7:30",
+      "12:00"
+     ],
+     [
+      "12:30",
+      "16:00"
+     ]
+    ],
+    "pá": [
+     [
+      "7:30",
+      "12:00"
+     ],
+     [
+      "12:30",
+      "16:00"
+     ]
+    ]
+   },
    "gps": [
     50.093532,
     15.027861
    ],
-   "zdroj": "katalog firem pecky.cz; Firmy.cz",
-   "zkontrolovano": "2026-09-13",
+   "zdroj": "kkcomp.cz; katalog firem pecky.cz; Firmy.cz",
+   "zkontrolovano": "2026-12-31",
    "firmyUrl": "https://www.firmy.cz/detail/151547-kkcomp-ing-karel-kristoufek-prodej-a-servis-vypocetni-techniky-pecky.html",
    "slouceno": [
     "firmy-151547"
+   ],
+   "vyjimky": [
+    {
+     "od": "2026-12-22",
+     "do": "2027-01-03",
+     "otevreno": [],
+     "text": "Otevírá znovu v pondělí 4. 1. 2027.",
+     "zdroj": "kkcomp.cz",
+     "zdrojUrl": "https://www.kkcomp.cz/kontakt",
+     "zkontrolovano": "2026-12-31"
+    }
    ]
   },
   {
@@ -3153,7 +3415,51 @@
    "kontakt": "",
    "ico": "",
    "popis": "Prodej železářských potřeb.",
-   "otevreno": null,
+   "otevreno": {
+    "po": [
+     [
+      "8:00",
+      "12:00"
+     ],
+     [
+      "13:00",
+      "16:00"
+     ]
+    ],
+    "út": [
+     [
+      "8:00",
+      "12:00"
+     ],
+     [
+      "13:00",
+      "16:00"
+     ]
+    ],
+    "st": [],
+    "čt": [
+     [
+      "8:00",
+      "12:00"
+     ],
+     [
+      "13:00",
+      "16:00"
+     ]
+    ],
+    "pá": [
+     [
+      "8:00",
+      "12:00"
+     ],
+     [
+      "13:00",
+      "16:00"
+     ]
+    ],
+    "so": [],
+    "ne": []
+   },
    "gps": [
     50.08805,
     15.028511
@@ -3162,8 +3468,8 @@
     "Železářství"
    ],
    "firmyUrl": "https://www.firmy.cz/detail/2129240-jaroslav-nykodym-pecky.html",
-   "zdroj": "Firmy.cz",
-   "zkontrolovano": "2026-09-13"
+   "zdroj": "nykos.cz; Firmy.cz",
+   "zkontrolovano": "2026-12-31"
   },
   {
    "id": "firmy-13045960",
@@ -3371,16 +3677,58 @@
    "kontakt": "",
    "ico": "05560209",
    "popis": "Internet, televize, telefon.",
-   "otevreno": null,
+   "otevreno": {
+    "po": [
+     [
+      "8:00",
+      "16:00"
+     ]
+    ],
+    "út": [
+     [
+      "8:00",
+      "16:00"
+     ]
+    ],
+    "st": [
+     [
+      "8:00",
+      "16:00"
+     ]
+    ],
+    "čt": [
+     [
+      "8:00",
+      "16:00"
+     ]
+    ],
+    "pá": [
+     [
+      "8:00",
+      "16:00"
+     ]
+    ]
+   },
    "gps": [
     50.09021,
     15.030169
    ],
-   "zdroj": "katalog firem pecky.cz; Firmy.cz",
-   "zkontrolovano": "2026-09-13",
+   "zdroj": "jirivana.net; katalog firem pecky.cz; Firmy.cz",
+   "zkontrolovano": "2026-12-31",
    "firmyUrl": "https://www.firmy.cz/detail/13461935-jirivana-net-pecky.html",
    "slouceno": [
     "firmy-13461935"
+   ],
+   "vyjimky": [
+    {
+     "od": "2026-12-22",
+     "do": "2027-01-03",
+     "otevreno": [],
+     "text": "V případě potřeby volejte 313 105 555.",
+     "zdroj": "jirivana.net",
+     "zdrojUrl": "https://www.jirivana.net/kontakt",
+     "zkontrolovano": "2026-12-31"
+    }
    ]
   },
   {
@@ -3864,13 +4212,44 @@
    "kontakt": "Milan Staněk",
    "ico": "",
    "popis": "Prodej kancelářského nábytku, vybavení pro školy a školky, tiskáren a kopírek, kancelářské techniky.",
-   "otevreno": null,
+   "otevreno": {
+    "po": [
+     [
+      "7:30",
+      "16:00"
+     ]
+    ],
+    "út": [
+     [
+      "7:30",
+      "16:00"
+     ]
+    ],
+    "st": [
+     [
+      "7:30",
+      "16:00"
+     ]
+    ],
+    "čt": [
+     [
+      "7:30",
+      "16:00"
+     ]
+    ],
+    "pá": [
+     [
+      "7:30",
+      "16:00"
+     ]
+    ]
+   },
    "gps": [
     50.090609,
     15.029869
    ],
-   "zdroj": "katalog firem pecky.cz; Firmy.cz",
-   "zkontrolovano": "2026-09-13",
+   "zdroj": "kenast.cz; katalog firem pecky.cz; Firmy.cz",
+   "zkontrolovano": "2026-12-31",
    "firmyUrl": "https://www.firmy.cz/detail/641479-kenast-vse-pro-vasi-kancelar-a-skolu-pecky.html",
    "slouceno": [
     "firmy-641479"
@@ -3893,7 +4272,15 @@
    "kontakt": "",
    "ico": "",
    "popis": "Internetový prodej materiálů, technologií a pomůcek pro keramické dílny. V nabídce máme keramické vypalovací pece, hrnčířské kruhy, hlíny, keramické glazury, barvy nebo pigmenty. Dále zde naleznete suroviny, pecní příslušenství - pecní sloupky, stojany, podložky a jiné.",
-   "otevreno": null,
+   "otevreno": {
+    "pá": [
+     [
+      "9:00",
+      "17:00"
+     ]
+    ],
+    "pozn": "Jiný den po domluvě."
+   },
    "gps": [
     50.086775,
     15.026342
@@ -3902,8 +4289,19 @@
     "On-line prodej hobby potřeb"
    ],
    "firmyUrl": "https://www.firmy.cz/detail/12980136-keramickecentrum-cz-pecky.html",
-   "zdroj": "Firmy.cz",
-   "zkontrolovano": "2026-09-13"
+   "zdroj": "keramickecentrum.cz; Firmy.cz",
+   "zkontrolovano": "2026-12-31",
+   "vyjimky": [
+    {
+     "od": "2026-12-19",
+     "do": "2027-01-07",
+     "otevreno": [],
+     "text": "Prodejní sklad otevře znovu v pátek 8. 1. 2027.",
+     "zdroj": "keramickecentrum.cz",
+     "zdrojUrl": "https://www.keramickecentrum.cz/kontakt",
+     "zkontrolovano": "2026-12-31"
+    }
+   ]
   },
   {
    "id": "firmy-192771",
@@ -9844,7 +10242,39 @@
    "kontakt": "",
    "ico": "",
    "popis": "Nabízíme zámečnické práce. Provádíme oplocení, nesené a pojezdové brány či schodiště včetně garážových vrat. Dále zhotovujeme přístřešky, zábradlí a popelnicové systémy. Zabýváme se zasklíváním lodžií a zakázkovou kovovýrobou. Na objednávku zajišťujeme prodej hutního materiálu.",
-   "otevreno": null,
+   "otevreno": {
+    "po": [
+     [
+      "8:00",
+      "16:00"
+     ]
+    ],
+    "út": [
+     [
+      "8:00",
+      "16:00"
+     ]
+    ],
+    "st": [
+     [
+      "8:00",
+      "16:00"
+     ]
+    ],
+    "čt": [
+     [
+      "8:00",
+      "16:00"
+     ]
+    ],
+    "pá": [
+     [
+      "8:00",
+      "16:00"
+     ]
+    ],
+    "pozn": "Nebo dle dohody."
+   },
    "gps": [
     50.088027,
     15.024139
@@ -9853,8 +10283,8 @@
     "Výroba vrat a bran"
    ],
    "firmyUrl": "https://www.firmy.cz/detail/13249553-vasi-zamecnici-pecky.html",
-   "zdroj": "Firmy.cz",
-   "zkontrolovano": "2026-09-13"
+   "zdroj": "vasizamecnici.cz; Firmy.cz",
+   "zkontrolovano": "2026-12-31"
   },
   {
    "id": "firmy-13876840",

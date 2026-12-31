@@ -190,6 +190,8 @@ sjede na sekci „Aktuální uzavírky a odstávky“ níž. Oznámení, kterém
 zůstává jen v té sekci. **Důvod:** jednorázová odstávka by jinak stála na prvním místě ještě týden po termínu.
 Cena: uzavírka bez uvedeného konce je nahoře jen do dne začátku. Ověřeno v náhledu na zkušebních oznámeních,
 která se neukládala; v den nasazení město žádné omezení nehlásilo.
+**Doplněno 31. 12. 2026:** změn otevírací doby bylo o svátcích přes dvacet a akce by zůstaly schované pod „Zobrazit
+další“. Nahoře jsou proto nejvýš tři změny (jednodenní před dlouhými uzavírkami), pak akce a zbylé změny až za nimi.
 
 ## D-028 · 2026-12-30 · Kontrola klíčových míst podle jejich vlastních webů
 **Rozhodnutí:** U míst, která lidé hledají nejčastěji (úřad, pošta, lékaři, lékárny, veterináři, obchody), se
@@ -239,6 +241,16 @@ Stěhování Hrabák má adresu Pečecká 47, Velké Chvalovice (vlastní web, s
 ukazovaly). Křížův mlýn má Sladkovského 1117 podle vlastního webu, v registru existuje i čp. 73 z katalogu města.
 Bez otevírací doby na webu: Diana Fish, Zahradnictví Skolilová, Autoslužby U Čerta, Josef Hájek, Stěhování Vais,
 Účetnictví Kopejtková, Veronika Machová, Siňorita, Elektroservis Dvořáček.
+**Čtvrtý průchod 31. 12. 2026, místa bez otevírací doby:** 109 míst má vlastní web a v katalogu žádnou dobu. Načetl
+jsem úvodní stránku a stránku s kontakty u 98 z nich (bez bankomatů, dobíjecích stanic a webů, které se místa
+netýkají). Dobu pečecké provozovny uvádí 24 webů. Zapsáno deset, kde je doba jednoznačná a adresa sedí s katalogem:
+BARTÁK MF, Bertrams, Vaše truhlárna, Hrochoviny, KKcomp, železářství Nykodým, JiriVana.NET, Kenast, prodejní sklad
+Keramického centra a Vaši zámečníci, spolu s vánočními a lednovými uzavírkami, které weby uvádějí. Dny, které web
+nejmenuje (víkend u „Po–Pá“), v rozvrhu nejsou. Nezapsáno a proč: účetnictví Piknerovi (web uvádí adresu
+v Dobřichově, katalog Tř. 5. května 186), MANVER (web mluví o osobním odběru v Kolíně), Restaurace U Stříkačky
+(stránka na eatbu.com bez data, nejde poznat, jestli je aktuální), Western Saloon (viz výš), Co2shop (doba
+„nepravidelná“), Euro Autoškola (doba kanceláře v Kolíně), Penny (obecná doba sítě, ne prodejny), školy a školka
+(provozní doba není otevírací doba pro veřejnost). Zbylých 73 webů dobu neuvádí.
 **Ověření:** rozdíl `data/podniky.json` před a po: 10 záznamů, žádný nepřibyl ani neubyl; náhled karet lékaře a pošty.
 
 ## D-027 · 2026-12-30 · Ruční akce a úpravy ve vlastním souboru; tipy přes stávající formulář

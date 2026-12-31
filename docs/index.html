@@ -643,7 +643,10 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
     const oz = ozVse.filter(o => ozStav(o).aktualni && (!q || hitText(q, o.nazev, o.text))), ozStarsi = q ? [] : ozVse.filter(o => !ozStav(o).aktualni);
     // uzavírka nebo odstávka jako první řádek, jen s jistým termínem; nepotvrzené zůstávají v sekci níž, kam řádek sjede
     const omez = o => `<a class="radek zmena" href="#omezeni" data-rychle="omezeni"><span>${esc(o.nazev)} <small>· ${esc([o.od ? "od " + dm(o.od) : "", o.do ? "do " + dm(o.do) : ""].filter(Boolean).join(" ") || "zveřejněno " + dm(o.zverejneno||""))} · zdroj: ${esc(o.zdroj)}</small></span></a>`;
-    const rPecky = [...oz.filter(o => !ozStav(o).nejiste).map(omez), ...P.filter(p => LG.vyjimka(p, t)).map(zmena), ...U.dnes.map(radek), ...U.tyden.map(radek)];
+    // změn otevírací doby bývá o svátcích hodně: nahoře nejvýš tři (jednodenní první), pak akce, zbylé změny až za nimi
+    const jeDlouha = p => { const v = LG.vyjimka(p, t); return v.od !== v.do; };
+    const zm = P.filter(p => LG.vyjimka(p, t)).sort((a, b) => jeDlouha(a) - jeDlouha(b)).map(zmena);
+    const rPecky = [...oz.filter(o => !ozStav(o).nejiste).map(omez), ...zm.slice(0, 3), ...U.dnes.map(radek), ...U.tyden.map(radek), ...zm.slice(3)];
     const stareAkce = !(Date.now() - Date.parse((A.aktualizovano||"").replace(" ","T")+"Z") < 48*3600000);
     const hRychle = `<nav class="rychle" aria-label="Rychlé volby"><button type="button" data-rychle="svoz">Svoz</button><button type="button" data-rychle="poruchy">Poruchy</button><button type="button" data-rychle="otevreno" title="Podniky a služby, které mají právě otevřeno">Otevřeno</button><button type="button" data-rychle="deti" title="Akce, místa a výlety pro děti">S dětmi</button></nav>`;
     // kroužky podle dne: odkazy na filtr stránky /krouzky/, jen dny, kdy se něco koná
