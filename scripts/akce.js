@@ -1,6 +1,6 @@
 // Složí akce pro web: stažené (data/akce.json) + ruční (data/akce-rucni.json), a vypíše, co má člověk zkontrolovat.
 // Ruční soubor crawler nepřepisuje, takže doplněná akce, oprava i zrušení přežijí každý další import.
-const { norm, mistni, stavOznameni, plusDny } = require("../docs/logika.js");
+const { norm, mistni, stavOznameni, plusDny, svatek, vyjimka } = require("../docs/logika.js");
 
 const DATUM = /^\d{4}-\d\d-\d\d(T\d\d:\d\d)?$/;
 // klíče s podtržítkem jsou poznámky pro nás a na web nejdou
@@ -35,6 +35,9 @@ function keKontrole({ akce, aktualizovano, oznameni, podniky, rucni }, dnes, ted
   for (const o of oznameni) { const s = stavOznameni(o, dnes); if (s.aktualni && s.nejiste) out.push(`Oznámení „${o.nazev}“: termín uplynul a konec není vyplněný (${o.id}).`); }
   for (const a of (rucni.akce || [])) if ((a.konec || a.zacatek).slice(0, 10) >= dnes && a.overeno < plusDny(dnes, -30)) out.push(`Ruční akce „${a.nazev}“ byla naposledy ověřena ${a.overeno}.`);
   for (const id of Object.keys(rucni.upravy || {})) if (!akce.some(a => a.id === id) && !(rucni.upravy[id].skryt)) out.push(`Úprava akce ${id} v data/akce-rucni.json už nemá ke komu patřit, jde smazat.`);
+  // svátek do 14 dnů: kolik míst s rozvrhem na něj má potvrzenou dobu (D-037); ostatní budou ten den bez stavu
+  const sRozvrhem = podniky.filter(p => p.otevreno);
+  for (let i = 0; i <= 14; i++) { const d = plusDny(dnes, i), s = svatek(d); if (s) out.push(`${d} je svátek (${s}): sváteční dobu má potvrzenou ${sRozvrhem.filter(p => vyjimka(p, d)).length} z ${sRozvrhem.length} míst s rozvrhem.`); }
   for (const p of podniky) for (const v of (p.vyjimky || [])) if (v.do < dnes) out.push(`Výjimka otevírací doby u „${p.nazev}“ skončila ${v.do}, jde smazat z data/upravy.json.`);
   return out;
 }

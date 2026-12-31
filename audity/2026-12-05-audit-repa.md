@@ -44,7 +44,7 @@ Souběh a výkon proto nejsou téma; riziko je ve správnosti dat a v tom, že s
 | A-08 | P2 **opraveno** 30. 12. | Riziková logika bez testu: slučování duplicit a převod otevírací doby (`parseOpening`) v `import.js`. | Chyba se pozná až na webu (viz A-03). | Vyčlenit obě funkce do exportu a přidat dva testy. | S | `node --test` má testy pro obě. |
 | A-09 | P2 | Soukromý Gmail je ve veřejném `docs/data.js` (`kontaktEmail`) jako záloha formuláře. | Adresu posbírají roboti na spam. | Zapnout Cloudflare Email Routing a dát tam `info@kamvpeckach.cz`. | S | `data.js` neobsahuje gmail.com. |
 | A-10 | P2 **opraveno** s A-05 | Denní commit mění zhruba 33 souborů, hlavně kvůli zapečenému „dnes“ a seznamu akcí; repo má po 104 commitech 8,7 MB. | Repo roste a ruční push častěji narazí na konflikt (stalo se 2026-10-25). | Vyřeší z větší části A-05. Workflow před pushem `git pull --rebase`. | S | Denní commit mění jen `akce.*`, `oznameni.json`, `/akce/`, `/prakticke/`. |
-| A-11 | P2 **zčásti** (`renderPrZona`, `#prZona`, `tbPrakticke` smazány s hledáním na úvodní stránce) | Mrtvý kód po předělání Praktických v `docs/index.html`: `renderPrZona`, `openStatus`, `relDay` (částečně), výběr `#prZona`, `tbPrakticke`, parametr `compact` v `akceCard`, styly `.zdravi` a `.next`. `build.js` zapisuje `data.js` dvakrát. | Asi 40 řádků, které je třeba číst a které nic nedělají. | Smazat. | S | `grep` na uvedené názvy nic nenajde, stránka se chová stejně. |
+| A-11 | P2 **opraveno** 31. 12. (zbylé styly `.next` a `.zdravi`, parametr `compact` a první zápis `data.js` smazány; `relDay` se používá v tabulce svozu a zůstává) | Mrtvý kód po předělání Praktických v `docs/index.html`: `renderPrZona`, `openStatus`, `relDay` (částečně), výběr `#prZona`, `tbPrakticke`, parametr `compact` v `akceCard`, styly `.zdravi` a `.next`. `build.js` zapisuje `data.js` dvakrát. | Asi 40 řádků, které je třeba číst a které nic nedělají. | Smazat. | S | `grep` na uvedené názvy nic nenajde, stránka se chová stejně. |
 | A-12 | P3 **opraveno** 30. 12. | Leaflet se načítá z cdnjs bez kontrolního součtu (`index.html:294`). | Kompromitovaná CDN by mohla podstrčit jiný skript. Malá pravděpodobnost. | Přidat `integrity` a `crossorigin`. | S | Značka má `integrity`. |
 | A-13 | P3 **zčásti** 30. 12. (`llms.txt` a `BreadcrumbList` hotové; `Organization` vynecháno, web provozuje soukromá osoba; Bing a RSS zbývají) | SEO/GEO checklist ze sady: chybí `llms.txt` (404), JSON-LD `BreadcrumbList` na podstránkách (drobečky jsou jen vizuální), `Organization`, RSS akcí, registrace v Bing Webmaster. | Menší viditelnost pro AI vyhledávání a Bing. | `llms.txt` a `BreadcrumbList` generovat v `build-pages.js`; Bing zaregistrovat ručně. RSS až s newsletterem. | S | `/llms.txt` vrací 200, podstránka obsahuje `BreadcrumbList`. |
 
@@ -71,7 +71,8 @@ Souběh a výkon proto nejsou téma; riziko je ve správnosti dat a v tom, že s
   svislé odsazení a po opravě není na měřených stránkách žádný cíl pod 24 px. Jiný text pod 4,5:1 se nenašel,
   všechny ovládací prvky mají název, obrázky bez `alt` nejsou, každá stránka má jeden `h1`, `main` a `lang="cs"`.
   Neměřeno: mapa (Leaflet), formulář hlášení v otevřeném stavu, průchod se čtečkou obrazovky. Na čtyřech stránkách
-  přeskakuje úroveň nadpisu o jednu (h1 → h3), ponecháno.
+  přeskakovala úroveň nadpisu o jednu (h1 → h3); opraveno týž den, karta hned pod hlavním nadpisem má `h2` se
+  stejným vzhledem.
 
 ## Rozhodnutí o dalším postupu
 

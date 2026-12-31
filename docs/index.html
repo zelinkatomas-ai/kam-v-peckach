@@ -111,7 +111,7 @@ select{padding:9px 32px 9px 10px;border:1px solid var(--line-strong);border-radi
 .trip{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:grid;grid-template-columns:64px 1fr;gap:4px 14px;min-width:0}
 .trip .km{font:600 22px/1 var(--display);font-variant-numeric:tabular-nums}
 .trip .km small{display:block;font:400 12px/1.3 var(--body);color:var(--muted);margin-top:3px}
-.trip h3{margin:0;font:600 20px/1.15 var(--display);text-wrap:balance}
+.trip h2,.trip h3{margin:0;font:600 20px/1.15 var(--display);text-wrap:balance}
 .trip .obec{color:var(--muted);font-size:14px}
 .trip .desc{grid-column:2;max-width:65ch}
 .trip .links{grid-column:2;display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
@@ -139,13 +139,6 @@ select{padding:9px 32px 9px 10px;border:1px solid var(--line-strong);border-radi
 .prak{margin:0 0 30px;scroll-margin-top:86px}
 .prak .src{font-size:12.5px;color:var(--muted);margin:8px 0 0}
 .prak .src a{color:var(--muted)}
-.next{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.next .card{border-top:4px solid var(--c,var(--accent))}
-.next .kind{font:600 13px/1 var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.next .when{font:700 30px/1.05 var(--display);margin:4px 0 2px}
-.next .rel{color:var(--accent);font-weight:600;font-size:14px}
-.next .rel.today{color:var(--warn)}
-.next .more{font-size:13px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
 .rychle{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 24px}
 .rychle button{background:none;cursor:pointer;border:1px solid var(--accent);color:var(--accent);border-radius:6px;padding:11px 2px;font:600 15px/1.1 var(--display);letter-spacing:.03em}
 .rychle button:hover{background:var(--accent-soft)}
@@ -161,9 +154,6 @@ select{padding:9px 32px 9px 10px;border:1px solid var(--line-strong);border-radi
 .cal.dny a:hover,.cal.dny a[aria-current]{background:var(--accent-soft);text-decoration:none}.cal.dny a[aria-current]{font-weight:600}.cal.dny small{color:var(--muted);font-weight:400;font-size:12.5px;margin-left:3px}
 .status{display:inline-block;border-radius:4px;padding:2px 8px;font-size:13px;font-weight:600}
 .status.open{background:var(--accent-soft);color:var(--accent)}.status.closed{background:var(--warn-soft);color:var(--warn)}
-.zdravi{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
-.zdravi .card{padding:10px 14px;gap:4px}.zdravi h3{font-size:18px}
-.zdravi .today{font-size:14px;color:var(--muted)}
 .svoz-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px}
 table.svoz{border-collapse:collapse;width:100%;min-width:640px;font-variant-numeric:tabular-nums}
 table.svoz th,table.svoz td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
@@ -515,7 +505,7 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
     }).sort((a,b)=>denAkce(a,t).localeCompare(denAkce(b,t)) || jePecky(b)-jePecky(a) || a.zacatek.localeCompare(b.zacatek));
   }
   const hitA = (a, q) => hitText(q, a.nazev, a.misto, a.obec, a.popis, (a.kategorie||[]).join(" "));
-  function akceCard(a, compact){
+  function akceCard(a){
     const hasTime = a.zacatek.length > 10 && !(a.zacatek.endsWith("T00:00") && a.konec && a.konec.slice(0,10)!==a.zacatek.slice(0,10));
     const end = a.konec ? (a.konec.slice(0,10)!==a.zacatek.slice(0,10) ? `do ${+a.konec.slice(8,10)}. ${+a.konec.slice(5,7)}.` : (a.konec.length>10 ? `do ${a.konec.slice(11)}` : "")) : "";
     const pm = a.podnik && P.find(p => p.id === a.podnik);
@@ -523,10 +513,10 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
     const chips = (a.kategorie||[]).map(k=>`<span class="chip">${esc(k)}</span>`).join("");
     return `<article class="ev" id="a${esc(a.id)}">
       <div class="time">${hasTime ? esc(a.zacatek.slice(11)) : "celý den"}${end?`<small>${esc(end)}</small>`:""}</div>
-      <div><h3>${a.zruseno?`<span class="chip hours-closed">zrušeno</span> `:""}${a.url?`<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.nazev)}</a>`:esc(a.nazev)}</h3>${kde?`<div class="where">${kde}${compact?` · <span>${esc(fmtCz(a.zacatek.slice(0,10)))}</span>`:""}</div>`:""}</div>
+      <div><h3>${a.zruseno?`<span class="chip hours-closed">zrušeno</span> `:""}${a.url?`<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.nazev)}</a>`:esc(a.nazev)}</h3>${kde?`<div class="where">${kde}</div>`:""}</div>
       ${a.poznamka?`<p class="desc"><strong>${esc(a.poznamka)}</strong></p>`:""}
-      ${a.popis && !compact?`<p class="desc">${esc(a.popis)}</p>`:""}
-      ${chips && !compact?`<div class="chips">${chips}</div>`:""}
+      ${a.popis?`<p class="desc">${esc(a.popis)}</p>`:""}
+      ${chips?`<div class="chips">${chips}</div>`:""}
       <div class="foot"><span>zdroj: ${esc(a.zdroj||"")}${a.overeno?`, ověřeno ${esc(a.overeno)}`:""}</span><span class="acts"><button type="button" data-link="a${esc(a.id)}" title="Zkopírovat odkaz">Odkaz</button><a href="${gcal(a)}" target="_blank" rel="noopener">Přidat do kalendáře</a></span></div>
     </article>`;
   }
@@ -571,7 +561,7 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
   }
   const hitV = (m, q) => hitText(q, m.nazev, m.obec, m.popis, m.kategorie);
   const fmtKm = k => k==null ? "" : k<1 ? `${Math.round(k*100)*10} m` : `${k.toFixed(1).replace(".",",")} km`;
-  function tripCard(m){
+  function tripCard(m, H = "h3"){
     const mapy = `https://mapy.cz/turisticka?q=${encodeURIComponent(m.nazev+", "+m.obec)}${m.gps?`&x=${m.gps[1]}&y=${m.gps[0]}&z=16`:""}`;
     const links = [
       `<a href="${mapy}" target="_blank" rel="noopener">Mapy.cz ↗</a>`,
@@ -581,7 +571,7 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
     ].filter(Boolean).join("");
     return `<article class="trip" id="v${esc(m.id)}">
       <div class="km">${fmtKm(m.km)}<small>od nádraží</small></div>
-      <div><h3>${esc(m.nazev)}</h3><div class="obec">${esc(m.obec)} · ${esc(m.kategorie)}</div></div>
+      <div><${H}>${esc(m.nazev)}</${H}><div class="obec">${esc(m.obec)} · ${esc(m.kategorie)}</div></div>
       <p class="desc">${esc(m.popis)}</p>
       <div class="links">${links}<button type="button" class="linkbtn" data-link="v${esc(m.id)}" title="Zkopírovat odkaz">Odkaz</button></div>
     </article>`;
@@ -589,7 +579,7 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
   function renderVylety(){
     const list = vylFiltered();
     $("#count").textContent = `${list.length} míst`;
-    $("#list").innerHTML = list.length ? `<div class="grid">${list.map(tripCard).join("")}</div>` : `<div class="empty">V tomto okruhu nic není. Zkuste větší vzdálenost.</div>`;
+    $("#list").innerHTML = list.length ? `<div class="grid">${list.map(m => tripCard(m, "h2")).join("")}</div>` : `<div class="empty">V tomto okruhu nic není. Zkuste větší vzdálenost.</div>`;
     updateMap();
   }
   function renderVylTabs(){
@@ -694,7 +684,7 @@ footer nav.seo{width:100%;font-size:13.5px;line-height:1.8}footer nav.seo span{c
       krouzky: v => `<section class="prak"><h2 class="group-h">Kroužky a sport</h2>${v.slice(0,6).map(k => `<a class="radek" href="/krouzky/#k-${esc(k.id)}"><span class="kdy">${esc("po út st čt pá so ne".split(" ").filter(d => k.terminy.some(x => x.dny.includes(d))).join(", "))}</span><span>${esc(k.nazev)} <small>· ${esc([k.pro, k.poradatel].filter(Boolean).join(" · "))}</small></span></a>`).join("")}<div class="cal"><a class="btn" href="/krouzky/">Všechny kroužky a sport (${KR.length})</a></div></section>`,
       akce: v => `<section class="prak"><h2 class="group-h">Akce</h2>${akceByDay(v.slice(0,6))}${vic(v.length, 6, "akce", "Všechny nalezené akce")}</section>`,
       podniky: v => `<section class="prak"><h2 class="group-h">Podniky a služby</h2><div class="grid">${v.slice(0,12).map(card).join("")}</div>${vic(v.length, 12, "podniky", "Všechny nalezené podniky")}</section>`,
-      vylety: v => `<section class="prak"><h2 class="group-h">Výlety</h2><div class="grid">${v.slice(0,6).map(tripCard).join("")}</div>${vic(v.length, 6, "vylety", "Všechna nalezená místa")}</section>`
+      vylety: v => `<section class="prak"><h2 class="group-h">Výlety</h2><div class="grid">${v.slice(0,6).map(m => tripCard(m)).join("")}</div>${vic(v.length, 6, "vylety", "Všechna nalezená místa")}</section>`
     };
     const svozText = "svoz odpadu odpad popelnice kalendář " + sv.druhy.map(d=>d.nazev).join(" ") + " " + sv.zony.map(z=>z.nazev).join(" ");
     const out = LG.hledej(state.q, {poruchy: PR.poruchy, oznameni: PR.oznameni.polozky||[], svoz: svozText, krouzky: KR, akce: AK, podniky: P, vylety: VM}, t).map(([typ, v]) => html[typ](v));

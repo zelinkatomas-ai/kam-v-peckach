@@ -21,7 +21,8 @@ nemáme. Neplatí ani pro restaurace a služby. Zavřeno o svátku proto píšem
 Rozvrh nenecháváme platit ani místům, která mají v ten den běžně zavřeno, pravidlo je jedno pro všechny.
 Strukturovaná data stránek (JSON-LD) svátky neobsahují, stejně jako výjimky.
 **Cena:** O svátku je filtr „Otevřeno teď“ skoro prázdný, dokud někdo sváteční doby nezapíše. Výjimky se dál
-zadávají ručně.
+zadávají ručně. Build proto 14 dní předem vypíše v „Ke kontrole“, že se blíží svátek a kolik míst s rozvrhem na
+něj má potvrzenou dobu.
 **Ověření:** test (svátky 2026 až 2028 včetně Velikonoc, 1. 1. 2027 bez výjimky a s výjimkou, běžný pátek);
 v náhledu s časem nastaveným na 1. 1. 2027 10:00: žádné místo se štítkem „otevřeno“, osm se „zavřeno“ podle
 výjimek, 60 karet s řádkem o svátku; karta a stránka Pepca na 375 px i na desktopu.

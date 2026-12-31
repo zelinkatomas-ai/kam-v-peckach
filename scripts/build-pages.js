@@ -56,7 +56,7 @@ nav.crumbs{font-size:14px;color:var(--muted);margin:18px 0 6px}nav.crumbs a{colo
 h1{font:700 34px/1.1 var(--display);margin:0 0 6px;text-wrap:balance}h2{font:600 22px/1.1 var(--display);text-transform:uppercase;letter-spacing:.04em;margin:28px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
 .lead{color:var(--muted);max-width:70ch;margin:0 0 18px}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:0;padding:0;list-style:none}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}.card h3{margin:0 0 4px;font:600 19px/1.15 var(--display)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}.card h3,.card h2{margin:0 0 4px;font:600 19px/1.15 var(--display)}.card h2{text-transform:none;letter-spacing:0;padding:0;border:0}   /* karta hned pod h1 má h2, ať úrovně nadpisů nepřeskakují */
 .card .muted,.muted{color:var(--muted);font-size:14px}.card dl{margin:6px 0 0;font-size:15px}.card dd{margin:0}
 dl.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:14px 0}dl.facts dt{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.05em;padding-top:3px}dl.facts dd{margin:0;overflow-wrap:anywhere}
 table.hours{border-collapse:collapse;font-variant-numeric:tabular-nums}table.hours th{text-align:left;padding:2px 12px 2px 0;font-weight:600}table.hours td{padding:2px 0;color:var(--muted)}
@@ -143,7 +143,7 @@ ${[jsonld, crumbs && crumbs.length > 1 && { "@context": "https://schema.org", "@
 
 function businessCard(p) {
   const tel = (p.telefony || []).map(t => `<a href="tel:${t.replace(/\s+/g, "")}">${esc(t)}</a>`).join(", ");
-  return `<li class="card"><h3><a href="/podnik/${p.slug}/">${esc(p.nazev)}</a></h3>
+  return `<li class="card"><h2><a href="/podnik/${p.slug}/">${esc(p.nazev)}</a></h2>
   <div class="muted">${esc((p.podkategorie || []).join(", "))}</div>
   ${p.adresa ? `<div>${esc(p.adresa)}</div>` : ""}
   ${tel ? `<div>${tel}</div>` : ""}
@@ -229,7 +229,7 @@ module.exports = function buildPages(data, akce, vylety, prakticke, krouzky) {
   // výlety
   const mista = (vylety.mista || []);
   const vBody = `<h1>Výlety z Peček</h1><p class="lead">Kam se vydat z Peček pěšky, na kole nebo vlakem o jednu stanici dál: památky, příroda, stezky a rozhledny v okolí. Vzdálenosti jsou od nádraží Pečky.</p>
-<ul class="list">${mista.map(m => `<li class="card"><h3>${esc(m.nazev)}</h3><div class="muted">${esc(m.obec)} · ${esc(m.kategorie)}</div><p>${esc(m.popis)}</p><div class="links">${m.wiki ? `<a href="${esc(m.wiki)}" rel="noopener" target="_blank">Wikipedie</a>` : ""}${m.web ? `<a href="${esc(m.web)}" rel="noopener" target="_blank">web</a>` : ""}<a href="https://mapy.cz/turisticka?q=${encodeURIComponent(m.nazev + ", " + m.obec)}" rel="noopener" target="_blank">Mapy.cz</a></div></li>`).join("")}</ul>
+<ul class="list">${mista.map(m => `<li class="card"><h2>${esc(m.nazev)}</h2><div class="muted">${esc(m.obec)} · ${esc(m.kategorie)}</div><p>${esc(m.popis)}</p><div class="links">${m.wiki ? `<a href="${esc(m.wiki)}" rel="noopener" target="_blank">Wikipedie</a>` : ""}${m.web ? `<a href="${esc(m.web)}" rel="noopener" target="_blank">web</a>` : ""}<a href="https://mapy.cz/turisticka?q=${encodeURIComponent(m.nazev + ", " + m.obec)}" rel="noopener" target="_blank">Mapy.cz</a></div></li>`).join("")}</ul>
 <p><a class="btn primary" href="/?vylety">Otevřít s mapou a filtry</a></p>`;
   emit("vylety/index.html", page({ title: "Výlety a zajímavosti v okolí Peček | Kam v Pečkách", description: `Tipy na výlet z Peček: ${mista.slice(0, 5).map(m => m.nazev).join(", ")} a další. Památky, příroda, stezky a rozhledny do 6 km od nádraží.`, canonical: `${BASE}/vylety/`, body: vBody, crumbs: [{ text: "Kam v Pečkách", href: "/" }, { text: "Výlety" }], jsonld: { "@context": "https://schema.org", "@type": "ItemList", name: "Výlety z Peček", itemListElement: mista.map((m, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "TouristAttraction", name: m.nazev, description: m.popis, geo: m.gps ? { "@type": "GeoCoordinates", latitude: m.gps[0], longitude: m.gps[1] } : undefined, url: m.wiki || m.web || undefined } })) } }));
   urls.push({ loc: `${BASE}/vylety/`, priority: "0.7", changefreq: "monthly" });
@@ -239,7 +239,7 @@ module.exports = function buildPages(data, akce, vylety, prakticke, krouzky) {
   const ak = (akce.akce || []).filter(a => (a.konec || a.zacatek).slice(0, 10) >= today).sort((a, b) => a.zacatek.localeCompare(b.zacatek));
   const fmt = a => { const d = new Date(a.zacatek.slice(0, 10) + "T12:00"); return `${d.getDate()}. ${d.getMonth() + 1}.${a.zacatek.length > 10 && !a.zacatek.endsWith("T00:00") ? " " + a.zacatek.slice(11) : ""}`; };
   const aBody = `<h1>Akce v Pečkách a okolí</h1><p class="lead">Nadcházející kulturní, sportovní a společenské akce v Pečkách, Ratenicích, Dobřichově, Plaňanech a dalších obcích Pečecka. Seznam se aktualizuje každý den.</p>
-<ul class="list">${ak.map(a => `<li class="card"><h3>${a.zruseno ? "Zrušeno: " : ""}${a.url ? `<a href="${esc(a.url)}" rel="noopener" target="_blank">${esc(a.nazev)}</a>` : esc(a.nazev)}</h3><div><strong>${fmt(a)}</strong> · ${esc([a.misto, a.obec].filter((x, i, arr) => x && arr.indexOf(x) === i).join(", "))}</div>${a.popis ? `<p class="muted">${esc(a.popis.slice(0, 220))}</p>` : ""}</li>`).join("") || `<li class="card">Zatím žádné nadcházející akce.</li>`}</ul>
+<ul class="list">${ak.map(a => `<li class="card"><h2>${a.zruseno ? "Zrušeno: " : ""}${a.url ? `<a href="${esc(a.url)}" rel="noopener" target="_blank">${esc(a.nazev)}</a>` : esc(a.nazev)}</h2><div><strong>${fmt(a)}</strong> · ${esc([a.misto, a.obec].filter((x, i, arr) => x && arr.indexOf(x) === i).join(", "))}</div>${a.popis ? `<p class="muted">${esc(a.popis.slice(0, 220))}</p>` : ""}</li>`).join("") || `<li class="card">Zatím žádné nadcházející akce.</li>`}</ul>
 <p><a class="btn primary" href="/?akce">Otevřít kalendář s filtry</a></p>`;
   emit("akce/index.html", page({ title: "Akce v Pečkách a okolí | Kam v Pečkách", description: `Co se děje v Pečkách: ${ak.slice(0, 4).map(a => a.nazev).join(", ")}${ak.length > 4 ? " a další" : ""}. Kalendář akcí z Peček a okolních obcí, denně aktualizovaný.`, canonical: `${BASE}/akce/`, body: aBody, crumbs: [{ text: "Kam v Pečkách", href: "/" }, { text: "Akce" }], jsonld: { "@context": "https://schema.org", "@graph": ak.slice(0, 50).map(a => ({ "@type": "Event", name: a.nazev, startDate: a.zacatek, endDate: a.konec || undefined, url: a.url || undefined, description: a.popis || undefined, eventStatus: "https://schema.org/EventScheduled", location: { "@type": "Place", name: a.misto || a.obec, address: { "@type": "PostalAddress", addressLocality: a.obec || "Pečky", addressCountry: "CZ" } } })) } }));
   urls.push({ loc: `${BASE}/akce/`, priority: "0.9", changefreq: "daily" });

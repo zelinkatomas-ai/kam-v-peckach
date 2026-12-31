@@ -124,6 +124,13 @@ test("otevírací doba: o svátku bez potvrzené výjimky rozvrh neplatí", () =
   assert.deepStrictEqual(L.svatkyBezVyjimky({ otevreno: null }, "2026-12-31", 14), [], "bez rozvrhu není co upřesňovat");
 });
 
+test("kontrola při buildu: blížící se svátek a kolik míst na něj má potvrzenou dobu", () => {
+  const podniky = [{ nazev: "A", otevreno: { pá: [] } }, { nazev: "B", otevreno: { pá: [] }, vyjimky: [{ od: "2027-01-01", do: "2027-01-01", otevreno: [] }] }, { nazev: "C", otevreno: null }];
+  const { keKontrole } = require("./akce.js");
+  const k = keKontrole({ akce: [], aktualizovano: "2026-12-31 03:20", oznameni: [], podniky, rucni: {} }, "2026-12-31", Date.parse("2026-12-31T10:00:00Z"));
+  assert.ok(k.includes("2027-01-01 je svátek (Nový rok): sváteční dobu má potvrzenou 1 z 2 míst s rozvrhem."), k.join(" | "));
+});
+
 test("aplikace: jméno L patří mapě (Leaflet), logika se jmenuje LG", () => {
   // 30. 12. 2026 přestala fungovat mapa, protože `const L` v aplikaci překrylo knihovnu Leaflet
   const html = fs.readFileSync(path.join(__dirname, "..", "docs", "index.html"), "utf8");

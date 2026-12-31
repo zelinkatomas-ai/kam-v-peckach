@@ -8,9 +8,7 @@ const buildPages = require("./build-pages.js");
 const src = path.join(__dirname, "..", "data", "podniky.json");
 const out = path.join(__dirname, "..", "docs", "data.js");
 const data = JSON.parse(fs.readFileSync(src, "utf8"));
-// slug pro adresu statické stránky podniku (/podnik/<slug>/); doplní ho buildPages níže, proto se data.js zapisuje až potom
-fs.writeFileSync(out, "// Generováno skriptem scripts/build.js z data/podniky.json – neupravovat ručně.\nwindow.PECKY_DATA = " + JSON.stringify(data) + ";\n", "utf8");
-console.log(`data.js: ${data.podniky.length} záznamů, ${(fs.statSync(out).size / 1024).toFixed(0)} kB`);
+// slug pro adresu statické stránky podniku (/podnik/<slug>/) doplní buildPages níže, proto se data.js zapisuje až potom
 
 // akce.js z data/akce.json (plní scripts/crawl-akce.js)
 const akceSrc = path.join(__dirname, "..", "data", "akce.json");
@@ -43,9 +41,10 @@ const krouzky = fs.existsSync(krSrc) ? require("./krouzky.js").slozKrouzky(JSON.
 if (krouzky) fs.writeFileSync(path.join(__dirname, "..", "docs", "krouzky.js"), "// Generováno skriptem scripts/build.js z data/krouzky.json – neupravovat ručně.\nwindow.PECKY_KROUZKY = " + JSON.stringify(krouzky) + ";\n", "utf8");
 console.log(`krouzky.js: ${krouzky ? krouzky.aktivity.length : 0} aktivit`);
 
-// statické podstránky pro vyhledávače + sitemap; doplní podnikům slug, proto se data.js přepíše znovu
+// statické podstránky pro vyhledávače + sitemap
 const pages = buildPages(data, akce, vyl, prakticke, krouzky);
 fs.writeFileSync(out, "// Generováno skriptem scripts/build.js z data/podniky.json – neupravovat ručně.\nwindow.PECKY_DATA = " + JSON.stringify(data) + ";\n", "utf8");
+console.log(`data.js: ${data.podniky.length} záznamů, ${(fs.statSync(out).size / 1024).toFixed(0)} kB`);
 console.log(`podstránky: ${pages.pages} adres v sitemap.xml`);
 
 // co má zkontrolovat člověk: do konzole a v GitHub Actions i do souhrnu běhu
