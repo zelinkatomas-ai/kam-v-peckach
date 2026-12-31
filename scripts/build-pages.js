@@ -6,7 +6,7 @@ const fs = require("fs");
 const path = require("path");
 const { stavOznameni, praha } = require("../docs/logika.js");
 const { vikend } = require("./akce.js");
-const { vek, DNY: DNY_K } = require("./krouzky.js");
+const { vek, vekText, DNY: DNY_K } = require("./krouzky.js");
 
 const DOCS = path.join(__dirname, "..", "docs");
 const BASE = "https://kamvpeckach.cz";
@@ -281,7 +281,7 @@ ${V.okoli.length ? `<h2>Kousek za Pečkami</h2><ul class="list">${V.okoli.map(ka
     const jeAdresa = m => /\d/.test(m || "");
     const uzke = (skryt, x) => x ? `<span${skryt ? ' class="uzke-ne"' : ""}> · ${esc(x)}</span>` : "";
     const radkyDne = d => krouzky.aktivity.flatMap(k => k.terminy.filter(t => t.dny.includes(d)).map(t => ({ k, t }))).sort((a, b) => minut(a.t.od) - minut(b.t.od) || a.k.nazev.localeCompare(b.k.nazev, "cs"));
-    const prehledK = `<section id="po-dnech"><h2>Přehled po dnech</h2>${DNY_K.map(d => [d, radkyDne(d)]).filter(([, r]) => r.length).map(([d, r]) => `<details class="den" data-den="${slug(d)}"><summary>${DEN[d][0].toUpperCase() + DEN[d].slice(1)} <small data-pocet>${terminu(r.length)}</small></summary><ul class="rozvrh">${r.map(({ k, t }) => `<li data-dny="${slug(d)}" data-od="${vek(k, t)[0]}" data-do="${vek(k, t)[1]}" data-kdo="${slug(k.poradatel)}"><strong>${t.do ? `${t.od}–${t.do}` : `od ${t.od}`}</strong> <a href="#k-${esc(k.id)}">${esc(k.nazev)}</a><span class="muted">${t.skupina ? " · " + esc(t.skupina) : ""}${uzke(true, t.pozn)}${uzke(!jeAdresa(t.misto || k.misto), k.poradatel)}${uzke(jeAdresa(t.misto || k.misto), t.misto || k.misto)}</span></li>`).join("")}</ul></details>`).join("")}</section>`;
+    const prehledK = `<section id="po-dnech"><h2>Přehled po dnech</h2>${DNY_K.map(d => [d, radkyDne(d)]).filter(([, r]) => r.length).map(([d, r]) => `<details class="den" data-den="${slug(d)}"><summary>${DEN[d][0].toUpperCase() + DEN[d].slice(1)} <small data-pocet>${terminu(r.length)}</small></summary><ul class="rozvrh">${r.map(({ k, t }) => `<li data-dny="${slug(d)}" data-od="${vek(k, t)[0]}" data-do="${vek(k, t)[1]}" data-kdo="${slug(k.poradatel)}"><strong>${t.do ? `${t.od}–${t.do}` : `od ${t.od}`}</strong> <a href="#k-${esc(k.id)}">${esc(k.nazev)}</a><span class="muted">${[t.skupina, vekText(k, t)].filter(Boolean).map(x => " · " + esc(x)).join("")}${uzke(true, t.pozn)}${uzke(!jeAdresa(t.misto || k.misto), k.poradatel)}${uzke(jeAdresa(t.misto || k.misto), t.misto || k.misto)}</span></li>`).join("")}</ul></details>`).join("")}</section>`;
     const kBody = `<h1>Kroužky a sport v Pečkách</h1><p class="lead">Pravidelné kroužky, tréninky a cvičení podle rozvrhů, které pořadatelé sami zveřejnili, na ${esc(krouzky.obdobi)}. Kontakt, cenu a volná místa najdete na stránce pořadatele. Chybí tu váš kroužek nebo se změnil čas? <a href="/?akce">Pošlete nám to</a>.</p>
 ${filtrK}
 ${prehledK}

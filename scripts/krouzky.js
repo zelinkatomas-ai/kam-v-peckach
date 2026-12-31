@@ -4,6 +4,16 @@ const DNY = ["po", "út", "st", "čt", "pá", "so", "ne"], CAS = /^\d{1,2}:\d\d$
 // věk pro filtr: termín přebíjí aktivitu; kde číslo chybí, rozhoduje komu (děti do 17 let, dospělí od 18)
 const vek = (a, t = {}) => [t.vekOd ?? a.vekOd ?? (a.komu === "dospeli" ? 18 : 0), t.vekDo ?? a.vekDo ?? (a.komu === "deti" ? 17 : 99)];
 
+// věk do řádku přehledu po dnech, jen z čísel v datech; prázdné, kde věk chybí, kde už věk nebo ročníky říká skupina
+// (ročníky se do řádku nepřepočítávají, pořadatel je uvádí sám), a u hranic 17 a 18, které znamenají jen „děti“ a „dospělí“
+function vekText(a, t = {}) {
+  const od = t.vekOd ?? a.vekOd, d = t.vekDo ?? a.vekDo;
+  if (/\d (let|rok)|ročník/.test(t.skupina || "")) return "";
+  if (od != null && d != null) return `${od}–${d} ${d < 5 ? "roky" : "let"}`;
+  if (od != null) return od === 18 ? "" : `od ${od} let`;
+  return d == null || d === 17 ? "" : `do ${d} let`;
+}
+
 function slozKrouzky(src, podniky) {
   const ids = new Set(podniky.map(p => p.id));
   const verejne = o => Object.fromEntries(Object.entries(o).filter(([k]) => !k.startsWith("_")));
@@ -24,4 +34,4 @@ function slozKrouzky(src, podniky) {
   return { obdobi: src.obdobi || "", platiDo: src.platiDo || "", aktivity, bezRozvrhu };
 }
 
-module.exports = { slozKrouzky, vek, DNY };
+module.exports = { slozKrouzky, vek, vekText, DNY };

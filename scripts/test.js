@@ -221,7 +221,9 @@ test("kroužky: data projdou kontrolou, poznámky nejdou na web a hledání je n
   assert.throws(() => slozKrouzky({ aktivity: [{ ...a, zdroj: "" }] }, podniky), /zdroj/);
   assert.throws(() => slozKrouzky({ aktivity: [a, a] }, podniky), /stejné id/);
   // věk pro filtr na stránce: termín přebíjí aktivitu, bez čísla rozhoduje komu
-  const { vek } = require("./krouzky.js");
+  const { vek, vekText } = require("./krouzky.js");
+  assert.deepStrictEqual([vekText({ vekOd: 6, vekDo: 11 }), vekText({ vekOd: 1, vekDo: 3 }), vekText({ vekOd: 16 }, { vekOd: 55 }), vekText({ vekOd: 4, vekDo: 17 }, { vekOd: 8, vekDo: 12, skupina: "ročníky 2015–2018" }), vekText({ vekOd: 5, vekDo: 10 }, { vekOd: 6, vekDo: 7, skupina: "1. třída ZŠ (6–7 let)" }), vekText({}, { vekDo: 17 }), vekText({}, { vekOd: 18 }), vekText({})],
+    ["6–11 let", "1–3 roky", "od 55 let", "", "", "", "", ""]);
   assert.deepStrictEqual([vek(a), vek(b), vek({ komu: "vsichni", vekOd: 11 }, { vekOd: 55 }), vek({ komu: "vsichni" }, { vekDo: 17 })], [[0, 17], [18, 99], [55, 99], [0, 17]]);
   assert.throws(() => slozKrouzky({ aktivity: [{ ...a, vekOd: 8, vekDo: 6 }] }, podniky), /věk od/);
   assert.throws(() => slozKrouzky({ aktivity: [{ ...a, vekOd: "6" }] }, podniky), /vekOd/);
