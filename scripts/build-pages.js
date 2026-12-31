@@ -57,7 +57,7 @@ h1{font:700 34px/1.1 var(--display);margin:0 0 6px;text-wrap:balance}h2{font:600
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:0;padding:0;list-style:none}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}.card h3{margin:0 0 4px;font:600 19px/1.15 var(--display)}
 .card .muted,.muted{color:var(--muted);font-size:14px}.card dl{margin:6px 0 0;font-size:15px}.card dd{margin:0}
-dl.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:14px 0}dl.facts dt{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.05em;padding-top:3px}dl.facts dd{margin:0}
+dl.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:14px 0}dl.facts dt{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.05em;padding-top:3px}dl.facts dd{margin:0;overflow-wrap:anywhere}
 table.hours{border-collapse:collapse;font-variant-numeric:tabular-nums}table.hours th{text-align:left;padding:2px 12px 2px 0;font-weight:600}table.hours td{padding:2px 0;color:var(--muted)}
 .btn{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:6px;padding:8px 14px;font:600 15px/1 var(--display);text-transform:uppercase;letter-spacing:.05em;margin:4px 8px 4px 0}
 .btn.primary{background:var(--accent);color:#fff}

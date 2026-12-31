@@ -662,6 +662,31 @@
    "firmyUrl": "https://www.firmy.cz/detail/13740111-billa-pecky.html",
    "slouceno": [
     "firmy-13740111"
+   ],
+   "vyjimky": [
+    {
+     "od": "2026-12-31",
+     "do": "2026-12-31",
+     "otevreno": [
+      [
+       "7:00",
+       "17:00"
+      ]
+     ],
+     "text": "Podle vánoční otevírací doby pro všechny prodejny Billa.",
+     "zdroj": "billa.cz",
+     "zdrojUrl": "https://www.billa.cz/vanocni-oteviraci-doba",
+     "zkontrolovano": "2026-12-31"
+    },
+    {
+     "od": "2027-01-01",
+     "do": "2027-01-01",
+     "otevreno": [],
+     "text": "Podle vánoční otevírací doby pro všechny prodejny Billa.",
+     "zdroj": "billa.cz",
+     "zdrojUrl": "https://www.billa.cz/vanocni-oteviraci-doba",
+     "zkontrolovano": "2026-12-31"
+    }
    ]
   },
   {
@@ -4438,7 +4463,7 @@
     "724 332 984"
    ],
    "email": "pecky.trjanasvermy@benu.cz",
-   "web": "https://www.benu.cz",
+   "web": "https://www.benu.cz/pecky-tr-jana-svermy",
    "kontakt": "",
    "ico": "",
    "popis": "Lékárna v obchodním centru u Billy.",
@@ -4486,11 +4511,36 @@
      ]
     ]
    },
-   "zdroj": "pecky.cz, sekce Zdravotnictví; otevírací doba ocpecky.cz; Firmy.cz",
-   "zkontrolovano": "2026-09-13",
+   "zdroj": "benu.cz; pecky.cz, sekce Zdravotnictví; otevírací doba ocpecky.cz; Firmy.cz",
+   "zkontrolovano": "2026-12-31",
    "firmyUrl": "https://www.firmy.cz/detail/13747429-benu-lekarna-pecky.html",
    "slouceno": [
     "firmy-13747429"
+   ],
+   "vyjimky": [
+    {
+     "od": "2026-12-31",
+     "do": "2026-12-31",
+     "otevreno": [
+      [
+       "8:00",
+       "14:00"
+      ]
+     ],
+     "text": "",
+     "zdroj": "benu.cz",
+     "zdrojUrl": "https://www.benu.cz/pecky-tr-jana-svermy",
+     "zkontrolovano": "2026-12-31"
+    },
+    {
+     "od": "2027-01-01",
+     "do": "2027-01-01",
+     "otevreno": [],
+     "text": "",
+     "zdroj": "benu.cz",
+     "zdrojUrl": "https://www.benu.cz/pecky-tr-jana-svermy",
+     "zkontrolovano": "2026-12-31"
+    }
    ]
   },
   {
@@ -6423,8 +6473,8 @@
      ]
     ]
    },
-   "zdroj": "ocpecky.cz; Firmy.cz",
-   "zkontrolovano": "2026-09-13",
+   "zdroj": "pepco.cz; ocpecky.cz; Firmy.cz",
+   "zkontrolovano": "2026-12-31",
    "firmyUrl": "https://www.firmy.cz/detail/13752571-pepco-pecky.html",
    "slouceno": [
     "firmy-13752571"
@@ -7994,59 +8044,84 @@
     "800 767 626"
    ],
    "email": "info@rossmann.cz",
-   "web": "https://www.rossmann.cz",
+   "web": "https://www.rossmann.cz/obsah/prodejny/pecky",
    "kontakt": "",
    "ico": "",
    "popis": "Drogerie a kosmetika v OC Pečky.",
    "otevreno": {
     "po": [
      [
-      "8:00",
+      "9:00",
       "20:00"
      ]
     ],
     "út": [
      [
-      "8:00",
+      "9:00",
       "20:00"
      ]
     ],
     "st": [
      [
-      "8:00",
+      "9:00",
       "20:00"
      ]
     ],
     "čt": [
      [
-      "8:00",
+      "9:00",
       "20:00"
      ]
     ],
     "pá": [
      [
-      "8:00",
+      "9:00",
       "20:00"
      ]
     ],
     "so": [
      [
-      "8:00",
+      "9:00",
       "20:00"
      ]
     ],
     "ne": [
      [
-      "8:00",
+      "9:00",
       "20:00"
      ]
     ]
    },
-   "zdroj": "ocpecky.cz; Firmy.cz",
-   "zkontrolovano": "2026-09-13",
+   "zdroj": "rossmann.cz; ocpecky.cz; Firmy.cz",
+   "zkontrolovano": "2026-12-31",
    "firmyUrl": "https://www.firmy.cz/detail/13740714-rossmann-pecky.html",
    "slouceno": [
     "firmy-13740714"
+   ],
+   "vyjimky": [
+    {
+     "od": "2026-12-31",
+     "do": "2026-12-31",
+     "otevreno": [
+      [
+       "9:00",
+       "14:00"
+      ]
+     ],
+     "text": "",
+     "zdroj": "rossmann.cz",
+     "zdrojUrl": "https://www.rossmann.cz/obsah/prodejny/pecky",
+     "zkontrolovano": "2026-12-31"
+    },
+    {
+     "od": "2027-01-01",
+     "do": "2027-01-01",
+     "otevreno": [],
+     "text": "",
+     "zdroj": "rossmann.cz",
+     "zdrojUrl": "https://www.rossmann.cz/obsah/prodejny/pecky",
+     "zkontrolovano": "2026-12-31"
+    }
    ]
   },
   {
@@ -9041,7 +9116,32 @@
    ],
    "firmyUrl": "https://www.firmy.cz/detail/2601937-tesco-supermarket-pecky.html",
    "zdroj": "Firmy.cz",
-   "zkontrolovano": "2026-09-13"
+   "zkontrolovano": "2026-09-13",
+   "vyjimky": [
+    {
+     "od": "2026-12-31",
+     "do": "2026-12-31",
+     "otevreno": [
+      [
+       "7:00",
+       "18:00"
+      ]
+     ],
+     "text": "",
+     "zdroj": "itesco.cz",
+     "zdrojUrl": "https://www.itesco.cz/prodejny/pe%c4%8dky/chvalovick%c3%a1-483/3",
+     "zkontrolovano": "2026-12-31"
+    },
+    {
+     "od": "2027-01-01",
+     "do": "2027-01-01",
+     "otevreno": [],
+     "text": "",
+     "zdroj": "itesco.cz",
+     "zdrojUrl": "https://www.itesco.cz/prodejny/pe%c4%8dky/chvalovick%c3%a1-483/3",
+     "zkontrolovano": "2026-12-31"
+    }
+   ]
   },
   {
    "id": "firmy-12948971",

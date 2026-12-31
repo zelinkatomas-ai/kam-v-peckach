@@ -182,6 +182,13 @@ se beze změny), Western Saloon (web má poslední novinky z roku 2023, hodiny z
 Rossmann, TETA, BENU, Česká spořitelna, COOP a Asian WOK (stránku konkrétní provozovny jsem nenašel nebo se
 nenačetla), lékaři bez webu. Tyhle zbývají na telefon nebo osobní ověření.
 **Omezení:** Státní svátky web nezná. Kdo nemá na svátek zapsanou výjimku, ukazuje se podle běžného týdne.
+**Doplnění 31. 12. 2026, Silvestr a Nový rok:** výjimky na 31. 12. a 1. 1. dostaly Rossmann, lékárna BENU a Tesco
+podle stránek svých prodejen a Billa podle přehledu vánoční otevírací doby, který platí pro všechny její prodejny
+(Pečky nejsou mezi vyjmenovanými výjimkami; detail pečecké prodejny se bez souhlasu s mapou Google neotevřel).
+Rossmann má podle své stránky otevřeno od 9:00, ne od 8:00, jak uvádí web OC Pečky; platí stránka prodejny.
+Pepco má na stránce prodejny potvrzenou běžnou dobu, sváteční neuvádí, takže výjimku nemá. U Penny, TETA a COOP
+jsem stránku s dobou pečecké prodejny nenašel (Penny a COOP ji na webu nemají vypsanou, odkazy TETA vracejí 404).
+Tyhle a všechna ostatní místa bez výjimky se 1. 1. ukazují podle běžného pátku.
 **Ověření:** rozdíl `data/podniky.json` před a po: 10 záznamů, žádný nepřibyl ani neubyl; náhled karet lékaře a pošty.
 
 ## D-027 · 2026-12-30 · Ruční akce a úpravy ve vlastním souboru; tipy přes stávající formulář
