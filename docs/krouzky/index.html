@@ -35,7 +35,8 @@ footer .cats{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;padding:0;
 button.btn{background:none;cursor:pointer;margin:0}
 details.den{border-bottom:1px solid var(--line)}details.den summary{cursor:pointer;padding:8px 0;font:600 19px/1.15 var(--display)}details.den summary small{font:400 14px/1 var(--body);color:var(--muted);margin-left:6px}
 .rozvrh{list-style:none;margin:0 0 10px;padding:0}.rozvrh li{padding:5px 0;border-top:1px solid var(--line)}.rozvrh strong{display:inline-block;min-width:104px;font-variant-numeric:tabular-nums}
-@media (max-width:640px){.rozvrh strong{min-width:92px}.rozvrh .uzke-ne{display:none}}   /* na mobilu jen jedno z dvojice pořadatel a místo a bez poznámky k času */
+@media (max-width:640px){.rozvrh strong{min-width:92px}.rozvrh .uzke-ne{display:none}
+.rozvrh li{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;padding-bottom:0;border-bottom:5px solid transparent}.rozvrh li[hidden]{display:none}}   /* na mobilu jen jedno z dvojice pořadatel a místo, bez poznámky k času a nejvýš dva řádky (zbytek je na kartě); mezera pod řádkem je rámeček, aby z ní nevykukoval třetí řádek */
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kam v Pečkách","item":"https://kamvpeckach.cz/"},{"@type":"ListItem","position":2,"name":"Kroužky a sport","item":"https://kamvpeckach.cz/krouzky/"}]}</script>
 </head>
