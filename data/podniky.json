@@ -3306,7 +3306,12 @@
       "10:30"
      ]
     ],
-    "ne": []
+    "ne": [
+     [
+      "7:00",
+      "10:30"
+     ]
+    ]
    },
    "gps": [
     50.086242,
@@ -3316,8 +3321,8 @@
     "Prodej potravin"
    ],
    "firmyUrl": "https://www.firmy.cz/detail/2520013-jednota-spotrebni-druzstvo-v-nymburce-coop-pecky.html",
-   "zdroj": "Firmy.cz",
-   "zkontrolovano": "2026-09-13"
+   "zdroj": "jednotanbk.cz; Firmy.cz",
+   "zkontrolovano": "2026-12-31"
   },
   {
    "id": "firmy-13299421",
@@ -4097,8 +4102,19 @@
     "Prodej krbů, krbových kamen a pecí"
    ],
    "firmyUrl": "https://www.firmy.cz/detail/13706546-krby-kurka-pecky.html",
-   "zdroj": "Firmy.cz",
-   "zkontrolovano": "2026-09-13"
+   "zdroj": "krbykurka.cz; Firmy.cz",
+   "zkontrolovano": "2026-12-31",
+   "vyjimky": [
+    {
+     "od": "2026-12-21",
+     "do": "2027-01-03",
+     "otevreno": [],
+     "text": "Dovolená.",
+     "zdroj": "krbykurka.cz",
+     "zdrojUrl": "https://krbykurka.cz",
+     "zkontrolovano": "2026-12-31"
+    }
+   ]
   },
   {
    "id": "firmy-12769834",
@@ -9445,6 +9461,31 @@
    "firmyUrl": "https://www.firmy.cz/detail/13742794-traficon-pecky.html",
    "slouceno": [
     "firmy-13742794"
+   ],
+   "vyjimky": [
+    {
+     "od": "2026-12-31",
+     "do": "2026-12-31",
+     "otevreno": [
+      [
+       "8:00",
+       "12:00"
+      ]
+     ],
+     "text": "",
+     "zdroj": "traficon.cz",
+     "zdrojUrl": "https://www.traficon.cz/novinky/oteviraci-doba-prodejen-na-silvestra-a-novy-rok-2026",
+     "zkontrolovano": "2026-12-31"
+    },
+    {
+     "od": "2027-01-01",
+     "do": "2027-01-01",
+     "otevreno": [],
+     "text": "Na Nový rok jsou podle přehledu zavřené všechny prodejny Traficon.",
+     "zdroj": "traficon.cz",
+     "zdrojUrl": "https://www.traficon.cz/novinky/oteviraci-doba-prodejen-na-silvestra-a-novy-rok-2026",
+     "zkontrolovano": "2026-12-31"
+    }
    ]
   },
   {
@@ -10689,7 +10730,7 @@
     "732 936 737"
    ],
    "email": "info@zverokruh-shop.cz",
-   "web": "https://www.zverokruh-shop.cz",
+   "web": "https://www.zverokruh-shop.cz/pobocky/24",
    "kontakt": "",
    "ico": "",
    "popis": "Chovatelské potřeby a krmiva pro psy, kočky, hlodavce, ptáky a akvaristiku v OC Pečky.",
@@ -10737,11 +10778,36 @@
      ]
     ]
    },
-   "zdroj": "ocpecky.cz; Firmy.cz",
-   "zkontrolovano": "2026-09-13",
+   "zdroj": "zverokruh-shop.cz; ocpecky.cz; Firmy.cz",
+   "zkontrolovano": "2026-12-31",
    "firmyUrl": "https://www.firmy.cz/detail/13743775-zverokruh-pecky.html",
    "slouceno": [
     "firmy-13743775"
+   ],
+   "vyjimky": [
+    {
+     "od": "2026-12-31",
+     "do": "2026-12-31",
+     "otevreno": [
+      [
+       "9:00",
+       "14:00"
+      ]
+     ],
+     "text": "",
+     "zdroj": "zverokruh-shop.cz",
+     "zdrojUrl": "https://www.zverokruh-shop.cz/pobocky/24",
+     "zkontrolovano": "2026-12-31"
+    },
+    {
+     "od": "2027-01-01",
+     "do": "2027-01-01",
+     "otevreno": [],
+     "text": "",
+     "zdroj": "zverokruh-shop.cz",
+     "zdrojUrl": "https://www.zverokruh-shop.cz/pobocky/24",
+     "zkontrolovano": "2026-12-31"
+    }
    ]
   },
   {

@@ -1140,5 +1140,129 @@
   "zdroj": "pepco.cz; ocpecky.cz; Firmy.cz",
   "zkontrolovano": "2026-12-31",
   "_duvod": "31. 12. 2026: stránka prodejny na pepco.cz (https://pepco.cz/shop/pepco-pecky-tr-jana-svermy-1258?id=d23de7f7-0569-41eb-a24e-a3f9e40273ee) potvrzuje Po–Ne 9:00–20:00. Sváteční dobu neuvádí, výjimka proto není. Odkaz v katalogu zůstává na úvodní stránku pepco.cz, adresa stránky prodejny obsahuje dlouhý identifikátor."
+ },
+ "oc-zverokruh": {
+  "web": "https://www.zverokruh-shop.cz/pobocky/24",
+  "zdroj": "zverokruh-shop.cz; ocpecky.cz; Firmy.cz",
+  "zkontrolovano": "2026-12-31",
+  "vyjimky": [
+   {
+    "od": "2026-12-31",
+    "do": "2026-12-31",
+    "otevreno": [
+     [
+      "9:00",
+      "14:00"
+     ]
+    ],
+    "text": "",
+    "zdroj": "zverokruh-shop.cz",
+    "zdrojUrl": "https://www.zverokruh-shop.cz/pobocky/24",
+    "zkontrolovano": "2026-12-31"
+   },
+   {
+    "od": "2027-01-01",
+    "do": "2027-01-01",
+    "otevreno": [],
+    "text": "",
+    "zdroj": "zverokruh-shop.cz",
+    "zdrojUrl": "https://www.zverokruh-shop.cz/pobocky/24",
+    "zkontrolovano": "2026-12-31"
+   }
+  ],
+  "_duvod": "Stránka prodejny Pečky Retail Park (31. 12. 2026): Po–Ne 9:00–20:00 potvrzeno, vánoční otevírací doba 31. 12. 9:00–14:00, 1. 1. 2027 zavřeno. Odkaz změněn z úvodní stránky sítě na stránku prodejny."
+ },
+ "oc-traficon": {
+  "vyjimky": [
+   {
+    "od": "2026-12-31",
+    "do": "2026-12-31",
+    "otevreno": [
+     [
+      "8:00",
+      "12:00"
+     ]
+    ],
+    "text": "",
+    "zdroj": "traficon.cz",
+    "zdrojUrl": "https://www.traficon.cz/novinky/oteviraci-doba-prodejen-na-silvestra-a-novy-rok-2026",
+    "zkontrolovano": "2026-12-31"
+   },
+   {
+    "od": "2027-01-01",
+    "do": "2027-01-01",
+    "otevreno": [],
+    "text": "Na Nový rok jsou podle přehledu zavřené všechny prodejny Traficon.",
+    "zdroj": "traficon.cz",
+    "zdrojUrl": "https://www.traficon.cz/novinky/oteviraci-doba-prodejen-na-silvestra-a-novy-rok-2026",
+    "zkontrolovano": "2026-12-31"
+   }
+  ],
+  "_duvod": "Přehled otevírací doby prodejen Traficon na Silvestra a Nový rok (článek z 28. 12. 2026): řádek „Billa Pečky 8:00 – 12:00“, 1. ledna zavřené všechny prodejny. Běžná doba z něj ověřit nejde, zůstává podle ocpecky.cz."
+ },
+ "firmy-2520013": {
+  "otevreno": {
+   "po": [
+    [
+     "5:30",
+     "17:00"
+    ]
+   ],
+   "út": [
+    [
+     "5:30",
+     "17:00"
+    ]
+   ],
+   "st": [
+    [
+     "5:30",
+     "17:00"
+    ]
+   ],
+   "čt": [
+    [
+     "5:30",
+     "17:00"
+    ]
+   ],
+   "pá": [
+    [
+     "5:30",
+     "17:00"
+    ]
+   ],
+   "so": [
+    [
+     "7:00",
+     "10:30"
+    ]
+   ],
+   "ne": [
+    [
+     "7:00",
+     "10:30"
+    ]
+   ]
+  },
+  "zdroj": "jednotanbk.cz; Firmy.cz",
+  "zkontrolovano": "2026-12-31",
+  "_duvod": "Prodejní síť na jednotanbk.cz (31. 12. 2026): Pečky, Třída 5. května 318, „PO – PÁ 5,30 – 17,00 SO,NE 7,00 – 10,30“. Firmy.cz mělo neděli zavřeno; platí vlastní web (D-028). Sváteční dobu web neuvádí."
+ },
+ "firmy-13706546": {
+  "zdroj": "krbykurka.cz; Firmy.cz",
+  "zkontrolovano": "2026-12-31",
+  "vyjimky": [
+   {
+    "od": "2026-12-21",
+    "do": "2027-01-03",
+    "otevreno": [],
+    "text": "Dovolená.",
+    "zdroj": "krbykurka.cz",
+    "zdrojUrl": "https://krbykurka.cz",
+    "zkontrolovano": "2026-12-31"
+   }
+  ],
+  "_duvod": "Úvodní stránka krbykurka.cz (31. 12. 2026): „Ve dnech 21.12. - 3.1. 2027 bude naše prodejna z důvodu dovolené UZAVŘENA“. Běžná otevírací doba na téže stránce se shoduje s katalogem."
  }
 }

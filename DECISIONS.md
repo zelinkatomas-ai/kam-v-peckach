@@ -213,6 +213,15 @@ Rossmann má podle své stránky otevřeno od 9:00, ne od 8:00, jak uvádí web 
 Pepco má na stránce prodejny potvrzenou běžnou dobu, sváteční neuvádí, takže výjimku nemá. U Penny, TETA a COOP
 jsem stránku s dobou pečecké prodejny nenašel (Penny a COOP ji na webu nemají vypsanou, odkazy TETA vracejí 404).
 Tyhle a všechna ostatní místa bez výjimky se 1. 1. ukazují podle běžného pátku.
+**Druhý průchod 31. 12. 2026 (po D-037):** prošel jsem úvodní stránky dvaceti míst s rozvrhem a vlastním webem.
+Zapsáno: Zvěrokruh (stránka pečecké prodejny: 31. 12. 9:00–14:00, 1. 1. zavřeno, běžná doba potvrzena), Traficon
+(přehled sítě: 31. 12. řádek „Billa Pečky“ 8:00–12:00, 1. 1. zavřené všechny prodejny), Krby Kurka (dovolená
+21. 12. až 3. 1., běžná doba potvrzena) a COOP, který má podle webu družstva otevřeno i v neděli 7:00–10:30
+(Firmy.cz uvádělo zavřeno). Nezapsáno: městský úřad má sváteční provozní dobu jen v příloze .docx, kterou jsem
+nestahoval; Pečecké služby mají kancelář zavřenou 28. až 31. 12., výjimka by platila jen pár hodin. Weby Lékárny na
+náměstí, Pizzy Maximo, veterinární ordinace MVDr. Svobodové, Řeznictví Rabbit, Diana Fish, AB drogerie, Půjčovny
+Pečky, Zahradnictví Skolilová, Siňority, Krby Turyna, Křížova mlýna a Elektroservisu Dvořáček o Novém roce nic
+neuvádějí. Web OC Pečky sváteční dobu centra nemá.
 **Ověření:** rozdíl `data/podniky.json` před a po: 10 záznamů, žádný nepřibyl ani neubyl; náhled karet lékaře a pošty.
 
 ## D-027 · 2026-12-30 · Ruční akce a úpravy ve vlastním souboru; tipy přes stávající formulář
