@@ -8655,7 +8655,18 @@
    "otevreno": null,
    "gps": null,
    "zdroj": "pecky.cz",
-   "zkontrolovano": "2026-09-14"
+   "zkontrolovano": "2026-09-14",
+   "vyjimky": [
+    {
+     "od": "2026-12-31",
+     "do": "2027-01-01",
+     "otevreno": [],
+     "text": "",
+     "zdroj": "pecky.cz",
+     "zdrojUrl": "https://pecky.cz/default/report/508117",
+     "zkontrolovano": "2026-12-31"
+    }
+   ]
   },
   {
    "id": "pecky-6501",

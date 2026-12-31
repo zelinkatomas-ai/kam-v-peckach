@@ -1,5 +1,40 @@
 {
  "_popis": "Ručně ověřené akce a ruční úpravy stažených akcí. Crawler tento soubor nepřepisuje. Repozitář je veřejný: soukromé kontakty odesílatelů sem nepatří. Postup a příklad jsou v README, sekce Akce.",
- "akce": [],
+ "akce": [
+  {
+   "id": "rucni-2027-02-11-vu3v",
+   "nazev": "Letní semestr Virtuální univerzity třetího věku",
+   "zacatek": "2027-02-11T08:30",
+   "konec": "2027-02-11T11:30",
+   "misto": "Městská knihovna Svatopluka Čecha",
+   "obec": "Pečky",
+   "podnik": "pecky-6490",
+   "kategorie": [
+    "kurz"
+   ],
+   "popis": "Dva kurzy po šesti přednáškách: Andy – cestou na posvátné hory Inků (8:30–10:00) a Klenoty barokního sochařství v českých zemích (10:00–11:30). Přednášky jsou jednou za 14 dní ve čtvrtek od 11. února do 22. dubna 2027. Jeden kurz stojí 400 Kč na osobu. Přihlášky do 11. února 2027 osobně v knihovně, e-mailem na knihovna@pececko.cz nebo na telefonu 321 785 566.",
+   "url": "https://www.pececko.cz/letni-semestr-virtualni-univerzity-tretiho-veku-v-pececke-knihovne/",
+   "zdroj": "pececko.cz",
+   "overeno": "2026-12-31",
+   "_duvod": "31. 12. 2026: z webu knihovny. Konec je konec první přednášky, aby akce nevisela dva měsíce na víkendové stránce; další termíny jsou v popisu."
+  },
+  {
+   "id": "rucni-2027-03-13-pececka-desitka",
+   "nazev": "Pečecká desítka – Memoriál Jardy Kvačka",
+   "zacatek": "2027-03-13T08:35",
+   "konec": "2027-03-13T14:30",
+   "misto": "sportovní hala",
+   "obec": "Pečky",
+   "podnik": "pecky-6492",
+   "kategorie": [
+    "běh"
+   ],
+   "popis": "47. ročník silničního běhu na 10 km. Závody dětí a mládeže startují od 8:35, přihlašuje se na místě ve sportovní hale od 8:00. Prezentace na hlavní závod je od 9:45 do 11:10, start ve 12:00. Vyhlášení vítězů je mezi 13:20 a 14:30. Pořadatel si vyhrazuje právo časy posunout.",
+   "url": "http://www.pecky10km.cz/",
+   "zdroj": "pecky10km.cz",
+   "overeno": "2026-12-31",
+   "_duvod": "31. 12. 2026: datum z hlavičky webu pořadatele, časy z jeho časového rozpisu pro rok 2027. Pořadatel píše jen „sportovní hala“; odkaz na Parkhalu v katalogu je náš, jiná sportovní hala v Pečkách není."
+  }
+ ],
  "upravy": {}
 }

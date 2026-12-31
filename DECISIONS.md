@@ -3,6 +3,22 @@
 Krátké záznamy: datum, rozhodnutí, důvod, ověření. Nové přidávej nahoru. Záznamy do 2026-10-25 jsou doplněné
 zpětně 2026-12-05 z historie repa a poznámek k projektu.
 
+## D-036 · 2026-12-31 · Akce z webů pořadatelů se doplňují ručně
+**Zjištění:** Build hlásil, že v příštích 14 dnech není v datech žádná akce přímo v Pečkách. Prošel jsem weby
+pořadatelů: kalendář a kulturní akce na pecky.cz, knihovna (pececko.cz), Sokol, Vzdělávací centrum, Pečecká
+desítka. Na leden 2027 nikdo z nich akci v Pečkách nevypisuje. Kulturní středisko má program jen na Facebooku,
+který strojově nečteme (D-023), takže jeho akce chybět můžou.
+**Rozhodnutí:** Akce, které pořadatel zveřejnil na vlastním webu a v kalendáři regionu ani města nejsou, se
+doplňují ručně do `data/akce-rucni.json` podle D-027, se zdrojem a datem ověření. Časy a místa 1:1 z webu
+pořadatele, popis je naše krátké shrnutí jeho údajů.
+**Doplněno:** Letní semestr Virtuální univerzity třetího věku v knihovně (od 11. 2. 2027, pececko.cz) a Pečecká
+desítka (13. 3. 2027, pecky10km.cz). Parkhala dostala výjimku otevírací doby na 31. 12. a 1. 1. podle oznámení
+města (D-026).
+**Co je naše úvaha, ne údaj pořadatele:** u Pečecké desítky odkaz na Parkhalu v katalogu (pořadatel píše jen
+„sportovní hala“). U univerzity třetího věku je jako konec uvedený konec první přednášky, další termíny jsou
+v popisu; jinak by akce visela dva měsíce na víkendové stránce.
+**Ověření:** build a testy; náhled stránky Akce a karty Parkhaly.
+
 ## D-035 · 2026-12-31 · Svoz odpadu 2027 podle harmonogramu města
 **Rozhodnutí:** `data/prakticke.json` má od 31. 12. 2026 pravidla svozu na rok 2027 místo roku 2026 (jak počítalo
 D-017). Zdroj je PDF „Harmonogram svozu odpadů z domácností 2027“ na pecky.cz (soubor s datem 27. 11. 2026),

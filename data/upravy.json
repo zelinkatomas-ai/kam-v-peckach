@@ -25,7 +25,18 @@
   "kontakt": "J. Najbrt a V. Košnar",
   "popis": "Městská sportovní hala z roku 2000 v parku u fotbalového stadionu: basketbal, volejbal, tenis, florbal, malá kopaná, turnaje a soustředění. Šatny, sprchy, občerstvení.",
   "zdroj": "pecky.cz",
-  "zkontrolovano": "2026-09-14"
+  "zkontrolovano": "2026-09-14",
+  "vyjimky": [
+   {
+    "od": "2026-12-31",
+    "do": "2027-01-01",
+    "otevreno": [],
+    "text": "",
+    "zdroj": "pecky.cz",
+    "zdrojUrl": "https://pecky.cz/default/report/508117",
+    "zkontrolovano": "2026-12-31"
+   }
+  ]
  },
  "pecky-6494": {
   "podkategorie": [
