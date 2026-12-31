@@ -70,6 +70,7 @@ details.den{border-bottom:1px solid var(--line)}details.den summary{cursor:point
     bez.forEach(function (c) { c.hidden = !!kdo && c.dataset.kdo !== kdo; if (!c.hidden) b++; });   // karty bez rozvrhu se řídí jen pořadatelem
     prehled.querySelectorAll("li").forEach(function (t) { t.hidden = !sedi(t) || (!!kdo && t.dataset.kdo !== kdo); });
     prehled.querySelectorAll("details").forEach(function (d) { d.hidden = !d.querySelector("li:not([hidden])"); if (den && !d.hidden) d.open = true; });
+    if (!den && !vek && !kdo) prehled.querySelectorAll("details").forEach(function (d) { d.open = d === dnes; });   // po zrušení filtru zůstane rozbalený jen dnešek
     prehled.hidden = !prehled.querySelector("li:not([hidden])");
     document.querySelectorAll("[data-skupina]").forEach(function (s) { s.hidden = !s.querySelector("li.card:not([hidden])"); });
     stav.textContent = den || vek || kdo ? (n ? "Zobrazeno " + n + " z " + karty.length + " kroužků, u každého jen vyhovující termíny." : kdo && b ? "Kroužek s rozvrhem tomu nevyhovuje žádný. Níže je pořadatel, který časy nezveřejnil." : "Tomu nevyhovuje žádný kroužek.") : "";
