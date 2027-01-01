@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2026-12-31 10:54",
+ "aktualizovano": "2027-01-01 11:04",
  "akce": [
   {
    "id": "mesto-502550",
@@ -14,27 +14,7 @@
    "obrazek": "",
    "zdroj": "Město Pečky",
    "zverejneno": "2026-11-18T08:57",
-   "videno": "2026-12-31"
-  },
-  {
-   "id": "region-1521",
-   "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/vanocni-diskoteka-na-lede-1521_249cs1036.html",
-   "nazev": "Vánoční diskotéka na ledě",
-   "misto": "Sportovní areál Pianka",
-   "kategorie": [
-    "diskotéka",
-    "akce pro celou rodinu",
-    "akce pro děti",
-    "bruslení"
-   ],
-   "obrazek": "http://www.velim.cz/evt_image.php?img=6277&width=500&v=1797524710",
-   "zacatek": "2026-12-29T15:00",
-   "konec": null,
-   "obec": "Velim",
-   "popis": "Vstupné se řídí ceníkem veřejného bruslení.",
-   "vhodne": [],
-   "zdroj": "Pečecký region",
-   "videno": "2026-12-29"
+   "videno": "2027-01-01"
   },
   {
    "id": "region-409",
@@ -103,7 +83,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-31"
+   "videno": "2027-01-01"
   },
   {
    "id": "region-446",
@@ -121,7 +101,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-31"
+   "videno": "2027-01-01"
   },
   {
    "id": "region-474",
@@ -138,7 +118,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-31"
+   "videno": "2027-01-01"
   },
   {
    "id": "region-737",
@@ -155,7 +135,7 @@
    "popis": "Sportovní areál Pianka, Hokejová soutěž Velim",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-31"
+   "videno": "2027-01-01"
   },
   {
    "id": "region-448",
@@ -172,7 +152,24 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-31"
+   "videno": "2027-01-01"
+  },
+  {
+   "id": "region-2460",
+   "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/trikralovy-koncert-v-husove-sboru-v-plananech-2460_467cs194.html",
+   "nazev": "Tříkrálový koncert v Husově sboru v Plaňanech",
+   "misto": "Husův sbor",
+   "kategorie": [
+    "zpěv, sbory"
+   ],
+   "obrazek": "https://www.planany.eu/evt_image.php?img=4447&width=500&v=1798703031",
+   "zacatek": "2027-01-08T17:00",
+   "konec": null,
+   "obec": "Plaňany",
+   "popis": "",
+   "vhodne": [],
+   "zdroj": "Pečecký region",
+   "videno": "2027-01-01"
   },
   {
    "id": "region-727",
@@ -189,7 +186,7 @@
    "popis": "Myslivecký spolek Pečky",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-31"
+   "videno": "2027-01-01"
   },
   {
    "id": "region-738",
@@ -206,7 +203,7 @@
    "popis": "Sportovní areál Pianka, Hokejová soutěž Velim",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-31"
+   "videno": "2027-01-01"
   },
   {
    "id": "region-545",
@@ -224,7 +221,7 @@
    "popis": "Plné vstupné: 250 Kč",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-31"
+   "videno": "2027-01-01"
   },
   {
    "id": "region-739",
@@ -241,7 +238,7 @@
    "popis": "Sportovní areál Pianka, Hokejová soutěž Velim",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-31"
+   "videno": "2027-01-01"
   },
   {
    "id": "region-546",
@@ -258,7 +255,7 @@
    "popis": "Vstupné dobrovolné",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-31"
+   "videno": "2027-01-01"
   },
   {
    "id": "region-740",
@@ -275,7 +272,7 @@
    "popis": "Sportovní areál Pianka, Hokejová soutěž Velim",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-31"
+   "videno": "2027-01-01"
   },
   {
    "id": "mesto-506142",
@@ -290,7 +287,7 @@
    "obrazek": "https://pecky.cz/files/pecky/attachments/506142/MUZIKALOVY-KOKTEJL.jpeg",
    "zdroj": "Město Pečky",
    "zverejneno": "2026-11-30T17:39",
-   "videno": "2026-12-31"
+   "videno": "2027-01-01"
   },
   {
    "id": "region-2405",
@@ -307,7 +304,7 @@
    "popis": "Dne 20. února 2027 se koná hasičský ples. Hasičský ples se uskuteční 20. února 2027 v kulturním domě v Radimi. Jako každý rok na vás čeká příjemná atmosféra, tanec a zábava pro všechny. Připravena bude i bohatá tombola. Podrobnosti a program akce budou zveřejněny později, proto si nezapomeňte zapsat datum do kalendáře.",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2026-12-31"
+   "videno": "2027-01-01"
   }
  ]
 }
