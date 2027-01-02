@@ -1,5 +1,5 @@
 {
- "aktualizovano": "2027-01-01 11:04",
+ "aktualizovano": "2027-01-02 10:23",
  "akce": [
   {
    "id": "mesto-502550",
@@ -14,41 +14,7 @@
    "obrazek": "",
    "zdroj": "Město Pečky",
    "zverejneno": "2026-11-18T08:57",
-   "videno": "2027-01-01"
-  },
-  {
-   "id": "region-409",
-   "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/ohlednuti-se-za-rokem-2026-409_105cs60.html",
-   "nazev": "Ohlédnutí se za rokem 2026",
-   "misto": "Fotbalové hřiště",
-   "kategorie": [
-    "akce pro veřejnost"
-   ],
-   "obrazek": "https://www.chotutice.cz/evt_image.php?img=2318&width=500&v=1768560352",
-   "zacatek": "2026-12-30T17:00",
-   "konec": null,
-   "obec": "Chotutice",
-   "popis": "",
-   "vhodne": [],
-   "zdroj": "Pečecký region",
-   "videno": "2026-12-30"
-  },
-  {
-   "id": "region-2444",
-   "url": "https://www.pececkyregion.cz/aktuality/kalendar-akci/vyhaneni-vanocniho-ducha-2444_465cs194.html",
-   "nazev": "Vyhánění vánočního ducha",
-   "misto": "",
-   "kategorie": [
-    "slavnost"
-   ],
-   "obrazek": "https://www.planany.eu/evt_image.php?img=4411&width=500&v=1796989074",
-   "zacatek": "2026-12-30T17:00",
-   "konec": null,
-   "obec": "Plaňany",
-   "popis": "Ve středu 30.12.2026 od 17:00 se v Plaňanech uskuteční tradiční vyhánění vánočního ducha. Zveme na tradiční vyhánění vánočního ducha, které se uskuteční ve středu 30. prosince od 17 hodin v kostele Husova sboru v Plaňanech. Čeká nás příjemné posezení u svařeného vína a společné zpívání za doprovodu kytary Ondry Čendy Komárka.",
-   "vhodne": [],
-   "zdroj": "Pečecký region",
-   "videno": "2026-12-30"
+   "videno": "2027-01-02"
   },
   {
    "id": "region-744",
@@ -83,7 +49,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2027-01-01"
+   "videno": "2027-01-02"
   },
   {
    "id": "region-446",
@@ -101,7 +67,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2027-01-01"
+   "videno": "2027-01-02"
   },
   {
    "id": "region-474",
@@ -118,7 +84,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2027-01-01"
+   "videno": "2027-01-02"
   },
   {
    "id": "region-737",
@@ -135,7 +101,7 @@
    "popis": "Sportovní areál Pianka, Hokejová soutěž Velim",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2027-01-01"
+   "videno": "2027-01-02"
   },
   {
    "id": "region-448",
@@ -152,7 +118,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2027-01-01"
+   "videno": "2027-01-02"
   },
   {
    "id": "region-2460",
@@ -169,7 +135,7 @@
    "popis": "",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2027-01-01"
+   "videno": "2027-01-02"
   },
   {
    "id": "region-727",
@@ -186,7 +152,7 @@
    "popis": "Myslivecký spolek Pečky",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2027-01-01"
+   "videno": "2027-01-02"
   },
   {
    "id": "region-738",
@@ -203,7 +169,7 @@
    "popis": "Sportovní areál Pianka, Hokejová soutěž Velim",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2027-01-01"
+   "videno": "2027-01-02"
   },
   {
    "id": "region-545",
@@ -221,7 +187,7 @@
    "popis": "Plné vstupné: 250 Kč",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2027-01-01"
+   "videno": "2027-01-02"
   },
   {
    "id": "region-739",
@@ -238,7 +204,7 @@
    "popis": "Sportovní areál Pianka, Hokejová soutěž Velim",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2027-01-01"
+   "videno": "2027-01-02"
   },
   {
    "id": "region-546",
@@ -255,7 +221,7 @@
    "popis": "Vstupné dobrovolné",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2027-01-01"
+   "videno": "2027-01-02"
   },
   {
    "id": "region-740",
@@ -272,7 +238,7 @@
    "popis": "Sportovní areál Pianka, Hokejová soutěž Velim",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2027-01-01"
+   "videno": "2027-01-02"
   },
   {
    "id": "mesto-506142",
@@ -287,7 +253,7 @@
    "obrazek": "https://pecky.cz/files/pecky/attachments/506142/MUZIKALOVY-KOKTEJL.jpeg",
    "zdroj": "Město Pečky",
    "zverejneno": "2026-11-30T17:39",
-   "videno": "2027-01-01"
+   "videno": "2027-01-02"
   },
   {
    "id": "region-2405",
@@ -304,7 +270,7 @@
    "popis": "Dne 20. února 2027 se koná hasičský ples. Hasičský ples se uskuteční 20. února 2027 v kulturním domě v Radimi. Jako každý rok na vás čeká příjemná atmosféra, tanec a zábava pro všechny. Připravena bude i bohatá tombola. Podrobnosti a program akce budou zveřejněny později, proto si nezapomeňte zapsat datum do kalendáře.",
    "vhodne": [],
    "zdroj": "Pečecký region",
-   "videno": "2027-01-01"
+   "videno": "2027-01-02"
   }
  ]
 }
